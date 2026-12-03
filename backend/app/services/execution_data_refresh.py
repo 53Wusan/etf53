@@ -7,6 +7,7 @@ import os
 import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -31,19 +32,106 @@ from app.services.research_data_refresh import (
 )
 
 
-def _history_through(symbol, completed):
-    """Use a complete daily source; reject stale records before publishing."""
-    primary = PublicHistoryProvider().history(symbol, OVERLAP_START, completed)
-    primary.index = pd.to_datetime(primary.index)
-    if pd.Timestamp(completed) in primary.index:
-        return primary
-    fallback = YahooChartProvider().history(symbol, OVERLAP_START, completed)
-    fallback.index = pd.to_datetime(fallback.index)
-    if pd.Timestamp(completed) not in fallback.index:
-        raise MarketDataError(f"{symbol} 两个行情源均缺少 {completed} 完整日线")
-    fallback.attrs["provider"] = YahooChartProvider.name
-    fallback.attrs["source_url"] = f"https://finance.yahoo.com/quote/{symbol}/history/"
-    return fallback
+def _prepare(symbol, history, completed, root, config, active, cutoff):
+    frames, benchmarks, audit = {}, {}, {}
+    if symbol in INPUT_SYMBOLS:
+        base_path = root / "requested_universe_reduction/snapshots" / f"{symbol}_snapshot.csv"
+        if (
+            symbol in config["snapshot_sha256"]
+            and _hash(base_path) != config["snapshot_sha256"][symbol]
+        ):
+            raise RuntimeError(f"{symbol} 冻结原始快照哈希改变")
+        base = _read_csv(base_path)
+        combined, factor = _append_fetched(base, history, symbol, completed)
+        calculated = calculate_inputs(combined, config["indicator_parameters"])
+        frozen = _read_csv(root / "requested_universe_reduction" / f"{symbol}_inputs.csv")
+        for column in frozen.columns:
+            np.testing.assert_allclose(
+                calculated.loc[:FROZEN_CUTOFF, column],
+                frozen[column],
+                atol=1e-8,
+                rtol=0,
+                equal_nan=True,
+            )
+        previous = input_frame(symbol)
+        common = calculated.index.intersection(previous.index)
+        price_error = max(
+            float((calculated.loc[common, c] / previous.loc[common, c] - 1).abs().max())
+            for c in ("open", "close")
+        )
+        score_error = float(
+            (calculated.loc[common, "without_long"] - previous.loc[common, "without_long"])
+            .abs()
+            .max()
+        )
+        if price_error > 0.002 or score_error > 0.1:
+            raise ValueError(
+                f"{symbol} 公共源与已发布快照偏差超限: 价格{price_error:.6g}, 指数{score_error:.6g}"
+            )
+        # Anchor the new adjusted-price numeraire to the most recent immutable
+        # close, not merely the original frozen date. No spurious return at
+        # a provider switch; all subsequent returns retain the new source ratio.
+        continuity = float(
+            previous.iloc[-1].close / combined.loc[previous.index[-1], "adjusted_close"]
+        )
+        combined.loc[combined.index > previous.index[-1], "adjusted_close"] *= continuity
+        committed_extra = common[common > pd.Timestamp(FROZEN_CUTOFF)]
+        combined.loc[committed_extra, "adjusted_close"] = previous.loc[committed_extra, "close"]
+        calculated = calculate_inputs(combined, config["indicator_parameters"])
+        # Do not revise old trades or the formal paper ledger. Preserve all old
+        # signal columns exactly, while recording independent source differences.
+        for column in (
+            "open",
+            "close",
+            "without_long",
+            "without_long_rank",
+            "without_long_partial_rank",
+        ):
+            calculated.loc[common, column] = previous.loc[common, column]
+        calculated["raw_close"] = combined.close
+        frames[symbol] = calculated
+        audit[symbol] = {
+            "adjustment_factor": factor,
+            "overlap_price_relative_error": price_error,
+            "overlap_score_absolute_error": score_error,
+            "continuity_factor": continuity,
+            "preserved_through": cutoff,
+            "new_rows": int((calculated.index > pd.Timestamp(cutoff)).sum()),
+            "source_url": history.attrs.get("source_url"),
+        }
+    if symbol in BENCHMARK_SYMBOLS:
+        base = _read_csv(root / "benchmark_qld_tqqq_soxl" / f"{symbol}_snapshot.csv")
+        benchmarks[symbol], _ = _append_fetched(base, history, symbol, completed)
+        if active:
+            old = _read_csv(active / f"{symbol}_benchmark_snapshot.csv")
+            continuity = float(
+                old.iloc[-1].adjusted_close
+                / benchmarks[symbol].loc[old.index[-1], "adjusted_close"]
+            )
+            benchmarks[symbol].loc[
+                benchmarks[symbol].index > old.index[-1], "adjusted_close"
+            ] *= continuity
+            benchmarks[symbol].loc[old.index, old.columns] = old
+
+    return frames.get(symbol), benchmarks.get(symbol), audit.get(symbol)
+
+
+def _validated_symbol(symbol, completed, root, config, active, cutoff):
+    errors = {}
+    for provider in (PublicHistoryProvider(), YahooChartProvider()):
+        try:
+            history = provider.history(symbol, OVERLAP_START, completed)
+            history.index = pd.to_datetime(history.index)
+            if pd.Timestamp(completed) not in history.index:
+                raise MarketDataError(f"缺少 {completed} 完整日线")
+            if isinstance(provider, YahooChartProvider):
+                history.attrs["source_url"] = f"https://finance.yahoo.com/quote/{symbol}/history/"
+            history.attrs["provider"] = provider.name
+            prepared = _prepare(symbol, history, completed, root, config, active, cutoff)
+            return history, prepared, errors
+        except (MarketDataError, ValueError) as exc:
+            errors[provider.name] = str(exc)
+    return None, None, errors
 
 
 def refresh() -> dict:
@@ -57,106 +145,61 @@ def refresh() -> dict:
         (root.parents[1] / "research/configs/no_yinn_paper_v1.json").read_text(encoding="utf-8")
     )
     symbols = tuple(dict.fromkeys((*INPUT_SYMBOLS, *BENCHMARK_SYMBOLS)))
-    fetched = {}
+    fetched, frames, benchmarks, audit, failures = {}, {}, {}, {}, {}
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures = {
-            pool.submit(_history_through, s, completed): s
-            for s in symbols
+            pool.submit(_validated_symbol, symbol, completed, root, config, active, cutoff): symbol
+            for symbol in symbols
         }
         for future in as_completed(futures):
             symbol = futures[future]
-            fetched[symbol] = future.result()
-    directory = output_root / f"{completed.isoformat()}-public"
-    if directory.exists():
-        raise ValueError("该日期的公共源快照已存在；请检查现有清单，不覆盖已发布数据")
-    frames, benchmarks, audit = {}, {}, {}
-    for symbol in symbols:
-        if symbol in INPUT_SYMBOLS:
-            base_path = root / "requested_universe_reduction/snapshots" / f"{symbol}_snapshot.csv"
-            if (
-                symbol in config["snapshot_sha256"]
-                and _hash(base_path) != config["snapshot_sha256"][symbol]
-            ):
-                raise ValueError(f"{symbol} 冻结原始快照哈希改变")
-            base = _read_csv(base_path)
-            combined, factor = _append_fetched(base, fetched[symbol], symbol, completed)
-            calculated = calculate_inputs(combined, config["indicator_parameters"])
-            frozen = _read_csv(root / "requested_universe_reduction" / f"{symbol}_inputs.csv")
-            for column in frozen.columns:
-                np.testing.assert_allclose(
-                    calculated.loc[:FROZEN_CUTOFF, column],
-                    frozen[column],
-                    atol=1e-8,
-                    rtol=0,
-                    equal_nan=True,
-                )
-            previous = input_frame(symbol)
-            common = calculated.index.intersection(previous.index)
-            price_error = max(
-                float((calculated.loc[common, c] / previous.loc[common, c] - 1).abs().max())
-                for c in ("open", "close")
-            )
-            score_error = float(
-                (calculated.loc[common, "without_long"] - previous.loc[common, "without_long"])
-                .abs()
-                .max()
-            )
-            if price_error > 0.002 or score_error > 0.1:
-                raise ValueError(
-                    f"{symbol} 公共源与已发布快照偏差超限: 价格{price_error:.6g}, 指数{score_error:.6g}"
-                )
-            # Anchor the new adjusted-price numeraire to the most recent immutable
-            # close, not merely the original frozen date. No spurious return at
-            # a provider switch; all subsequent returns retain the new source ratio.
-            continuity = float(
-                previous.iloc[-1].close / combined.loc[previous.index[-1], "adjusted_close"]
-            )
-            combined.loc[combined.index > previous.index[-1], "adjusted_close"] *= continuity
-            committed_extra = common[common > pd.Timestamp(FROZEN_CUTOFF)]
-            combined.loc[committed_extra, "adjusted_close"] = previous.loc[committed_extra, "close"]
-            calculated = calculate_inputs(combined, config["indicator_parameters"])
-            # Do not revise old trades or the formal paper ledger. Preserve all old
-            # signal columns exactly, while recording independent source differences.
-            for column in (
-                "open",
-                "close",
-                "without_long",
-                "without_long_rank",
-                "without_long_partial_rank",
-            ):
-                calculated.loc[common, column] = previous.loc[common, column]
-            calculated["raw_close"] = combined.close
-            frames[symbol] = calculated
-            audit[symbol] = {
-                "adjustment_factor": factor,
-                "overlap_price_relative_error": price_error,
-                "overlap_score_absolute_error": score_error,
-                "continuity_factor": continuity,
-                "preserved_through": cutoff,
-                "new_rows": int((calculated.index > pd.Timestamp(cutoff)).sum()),
-                "source_url": fetched[symbol].attrs.get("source_url"),
+            history, prepared, errors = future.result()
+            if prepared is None:
+                failures[symbol] = errors
+                continue
+            fetched[symbol] = history
+            frame, benchmark, details = prepared
+            if frame is not None:
+                frames[symbol] = frame
+                audit[symbol] = {**details, "rejected_sources": errors}
+            if benchmark is not None:
+                benchmarks[symbol] = benchmark
+
+    if failures:
+        if not frames:
+            raise MarketDataError(f"无可发布的行情: {failures}")
+        # A partial refresh is published separately. The canonical pointer and all
+        # inputs consumed by the ledger retain their last fully validated session.
+        from app.services.execution_research import history_view
+
+        partial = {
+            "status": "partial",
+            "target_date": completed.isoformat(),
+            "last_complete_date": cutoff,
+            "failed_symbols": failures,
+            "items": {},
+        }
+        for symbol in INPUT_SYMBOLS:
+            if symbol not in frames:
+                continue
+            frame = frames[symbol]
+            row, previous = frame.iloc[-1], frame.iloc[-2]
+            partial["items"][symbol] = {
+                "date": completed.isoformat(),
+                "score": float(row.without_long) if np.isfinite(row.without_long) else None,
+                "adjusted_close": float(row.close), "raw_close": float(row.raw_close),
+                "price_change_pct": float((row.close / previous.close - 1) * 100),
+                "previous_score": float(previous.without_long) if np.isfinite(previous.without_long) else None,
+                "history": history_view(symbol, 0, frame=frame),
             }
-        if symbol in BENCHMARK_SYMBOLS:
-            base = _read_csv(root / "benchmark_qld_tqqq_soxl" / f"{symbol}_snapshot.csv")
-            benchmarks[symbol], _ = _append_fetched(base, fetched[symbol], symbol, completed)
-            if active:
-                old = _read_csv(active / f"{symbol}_benchmark_snapshot.csv")
-                continuity = float(
-                    old.iloc[-1].adjusted_close
-                    / benchmarks[symbol].loc[old.index[-1], "adjusted_close"]
-                )
-                benchmarks[symbol].loc[
-                    benchmarks[symbol].index > old.index[-1], "adjusted_close"
-                ] *= continuity
-                benchmarks[symbol].loc[old.index, old.columns] = old
+        return partial
+
     # The frozen reader expects directories named by ISO date. A new date is
     # immutable; stop rather than overwrite an existing published snapshot.
     final_dir = output_root / completed.isoformat()
     if final_dir.exists():
         raise ValueError("最新完整交易日已有快照，不覆盖已发布目录")
     with tempfile.TemporaryDirectory(prefix="stage-public-", dir=output_root) as stage_name:
-        from pathlib import Path
-
         stage = Path(stage_name)
         for symbol, frame in frames.items():
             frame.to_csv(stage / f"{symbol}_inputs.csv", index_label="date")

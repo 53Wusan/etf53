@@ -620,8 +620,9 @@ def dashboard(profile: str = "near_best") -> dict:
     }
 
 
-def history_view(symbol: str, limit: int = 600) -> dict:
-    frame = input_frame(symbol)
+def history_view(symbol: str, limit: int = 600, *, frame: pd.DataFrame | None = None) -> dict:
+    if frame is None:
+        frame = input_frame(symbol)
     f = frame if limit == 0 else frame.tail(limit)
     valid = f.without_long.dropna()
     latest = (

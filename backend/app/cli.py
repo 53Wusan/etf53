@@ -31,7 +31,7 @@ def main() -> None:
 
         from app.services.daily_update import run
         result = run(sync_quotes=args.sync_quotes)
-        if args.account:
+        if args.account and result["status"] == "ok":
             from pathlib import Path
 
             from app.services.shadow_account import update

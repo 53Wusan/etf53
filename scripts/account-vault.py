@@ -34,6 +34,9 @@ else:
     unknown = set(shadow) - allowed
     if unknown:
         raise ValueError("Unexpected account fields; review before public export")
+    refresh = root / "research/output/forward_data/daily_update.json"
+    if refresh.exists() and json.loads(refresh.read_text(encoding="utf8"))["status"] == "partial":
+        shadow["next_open_plan"] = None
     (public/"account.json").write_text(json.dumps(shadow, ensure_ascii=False), encoding="utf8")
     (public/"desk.enc.json").unlink(missing_ok=True)
 print(f"Account data {args.mode} completed; credentials omitted")

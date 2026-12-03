@@ -26,6 +26,16 @@ def run(*, sync_quotes: bool = False) -> dict:
     previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.exists() else {}
     try:
         manifest = refresh()
+        partial_path = root / "daily_partial.json"
+        if manifest.get("status") == "partial":
+            _save(partial_path, manifest)
+            result = {"status": "partial", "data_date": manifest["target_date"],
+                      "last_successful_date": manifest["last_complete_date"],
+                      "failed_symbols": manifest["failed_symbols"], "started_at": started,
+                      "completed_at": datetime.now(timezone.utc).isoformat()}
+            _save(previous_path, result)
+            return result
+        partial_path.unlink(missing_ok=True)
         plans = {}
         for profile in ("rank2", "short"):
             view = dashboard(profile)
@@ -52,6 +62,6 @@ def run(*, sync_quotes: bool = False) -> dict:
     except Exception as exc:
         _save(previous_path, {"status": "failed", "started_at": started,
                              "completed_at": datetime.now(timezone.utc).isoformat(),
-                             "last_successful_date": previous.get("data_date", previous.get("last_successful_date")),
+                             "last_successful_date": previous.get("data_date") if previous.get("status") == "ok" else previous.get("last_successful_date"),
                              "message": str(exc)})
         raise

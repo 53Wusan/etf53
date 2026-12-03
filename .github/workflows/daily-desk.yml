@@ -47,13 +47,15 @@ jobs:
         run: python -m app.cli update-desk --account account/config.json
       - name: Read observed session
         id: snapshot
-        run: python -c "import json,os; d=json.load(open('research/output/forward_data/daily_update.json')); assert d['status']=='ok'; open(os.environ['GITHUB_OUTPUT'],'a').write('data_date='+d['data_date']+'\n')"
+        run: python -c "import json,os; d=json.load(open('research/output/forward_data/daily_update.json')); assert d['status'] in ('ok','partial'); open(os.environ['GITHUB_OUTPUT'],'a').write('status='+d['status']+'\ndata_date='+(d['data_date'] if d['status']=='ok' else '')+'\n')"
       - name: Update independent market brief
         continue-on-error: true
         run: python -m app.services.market_brief
       - name: Encrypt account state
+        if: steps.snapshot.outputs.status == 'ok'
         run: python scripts/account-vault.py lock
       - name: Persist validated snapshots
+        if: steps.snapshot.outputs.status == 'ok'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -80,6 +82,7 @@ jobs:
       - run: python scripts/export-static.py
       - run: python scripts/account-vault.py site
       - name: Send signed Feishu daily digest
+        if: steps.snapshot.outputs.status == 'ok'
         id: feishu
         continue-on-error: true
         env:
@@ -87,6 +90,7 @@ jobs:
           FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
         run: python -m app.services.feishu_digest
       - name: Preserve Feishu delivery receipt
+        if: steps.snapshot.outputs.status == 'ok'
         run: |
           if [ -d research/output/forward_data/feishu_receipts ]; then
             git add research/output/forward_data/feishu_receipts
@@ -122,16 +126,21 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - uses: actions/checkout@v4
+        if: needs.update.outputs.data_date != ''
         with:
           ref: main
       - uses: actions/setup-python@v5
+        if: needs.update.outputs.data_date != ''
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: backend/pyproject.toml
       - run: python scripts/restore-runtime.py
+        if: needs.update.outputs.data_date != ''
       - run: pip install ./backend
+        if: needs.update.outputs.data_date != ''
       - name: Preserve successful publication time
+        if: needs.update.outputs.data_date != ''
         env:
           PYTHONPATH: backend
           OBSERVED_SESSION: ${{ needs.update.outputs.data_date }}

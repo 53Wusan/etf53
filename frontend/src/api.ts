@@ -46,6 +46,10 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     }
     if (url.pathname === '/execution/catalog' && url.searchParams.get('profile') === 'rank2') {
       const account = await staticSnapshot('account.json') as { next_open_plan: unknown; buy_budget_usd: number; positions: Record<string, unknown>; cash_usd: number; data_date: string }
+      if (account.data_date !== value.cutoff) {
+        value.stale = true
+        value.next_open_plan = null
+      }
       if (url.searchParams.get('profile') === 'rank2') {
         if (!value.stale) value.next_open_plan = account.next_open_plan
         value.buy_budget_usd = account.buy_budget_usd

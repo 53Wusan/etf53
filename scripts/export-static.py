@@ -23,14 +23,29 @@ def save(path, value):
     destination.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
 
 
+partial_path = root.parents[2] / "research/output/forward_data/daily_partial.json"
+partial = json.loads(partial_path.read_text(encoding="utf8")) if partial_path.exists() else None
+partial_items = partial["items"] if partial else {}
+
 for profile in ("rank2", "short"):
     catalog = dashboard(profile)
     last = pd.Timestamp(catalog["cutoff"])
     schedule = mcal.get_calendar("NYSE").schedule(start_date=last+pd.Timedelta(days=1), end_date=last+pd.Timedelta(days=14))
     catalog["valid_until"] = (schedule.iloc[0].market_close+pd.Timedelta(minutes=30)).isoformat()
+    if partial:
+        catalog.update(stale=True, next_open_plan=None,
+                       last_completed_session=partial["target_date"],
+                       partial_update={"target_date": partial["target_date"],
+                                       "failed_symbols": sorted(partial["failed_symbols"])})
+        for item in catalog["items"]:
+            updated = partial_items.get(item["symbol"])
+            if updated:
+                item.update({key: value for key, value in updated.items() if key != "history"})
+                item.update(phase="部分更新", action="暂停", reason="组合计划待完整行情")
     save(f"catalog-{profile}.json", catalog)
 for symbol in INPUT_SYMBOLS:
-    save(f"history-{symbol}.json", history_view(symbol, 0))
+    history = partial_items[symbol]["history"] if symbol in partial_items else history_view(symbol, 0)
+    save(f"history-{symbol}.json", history)
     save(f"observation-{symbol}.json", observation_summary(symbol))
 cards = curated_strategies()
 save("strategies.json", cards)

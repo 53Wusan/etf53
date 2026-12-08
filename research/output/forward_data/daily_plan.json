@@ -1,103 +1,143 @@
 {
   "status": "ok",
-  "started_at": "2026-12-05T04:44:24.284388+00:00",
-  "completed_at": "2026-12-05T04:44:34.024592+00:00",
-  "data_date": "2026-12-04",
+  "started_at": "2026-12-08T08:36:52.073789+00:00",
+  "completed_at": "2026-12-08T08:36:59.228933+00:00",
+  "data_date": "2026-12-07",
   "plans": {
     "rank2": {
-      "signal_date": "2026-12-04",
-      "next_open_date": "2026-12-07",
+      "signal_date": "2026-12-07",
+      "next_open_date": "2026-12-08",
       "actions": [],
       "estimate_note": "模拟账户的规则计划；下一开盘成交价未知，数量和资产仅按最新复权收盘估算，不是已成交订单。"
     },
     "short": {
-      "signal_date": "2026-12-04",
-      "next_open_date": "2026-12-07",
+      "signal_date": "2026-12-07",
+      "next_open_date": "2026-12-08",
       "actions": [
         {
-          "date": "2026-12-07",
-          "signal_date": "2026-12-04",
-          "symbol": "FAS",
+          "date": "2026-12-08",
+          "signal_date": "2026-12-07",
+          "symbol": "DFEN",
           "side": "sell",
-          "reason": "横盘无操作退出一笔",
-          "score": -14.4529948563234,
-          "price": 160.98697291990598,
-          "quantity": 20.55215773760818,
-          "gross_hkd": 25807.31135696972,
-          "fee_hkd": 25.80731135696972,
-          "realized_pnl_hkd": 781.5040456127514,
+          "reason": "上涨后回撤",
+          "score": 21.521295284811725,
+          "price": 50.191176287407494,
+          "quantity": 74.58558825826582,
+          "gross_hkd": 29199.599588410758,
+          "fee_hkd": 29.19959958841076,
+          "realized_pnl_hkd": 4170.399988822348,
           "position_quantity": 0.0,
           "position_lots": 0,
           "position_cost_hkd": 0.0,
-          "cash_hkd": 655708.9665193807,
+          "cash_hkd": 660240.3084499795,
           "portfolio_positions": {
             "GDXU": {
               "quantity": 119.28820320471314,
               "lots": 2,
-              "market_value_hkd": 63586.810975380075
+              "market_value_hkd": 62181.83964928705
             },
             "CURE": {
               "quantity": 21.323340971707328,
               "lots": 1,
-              "market_value_hkd": 27520.877647282145
+              "market_value_hkd": 27485.86481138825
             },
-            "DFEN": {
-              "quantity": 74.5855882582658,
+            "TECL": {
+              "quantity": 30.256448468936824,
               "lots": 1,
-              "market_value_hkd": 30770.722360167772
+              "market_value_hkd": 24630.149320198412
             },
             "UPRO": {
               "quantity": 98.16149683213015,
               "lots": 4,
-              "market_value_hkd": 93490.15552632256
+              "market_value_hkd": 90767.28786622194
             }
           },
-          "equity_at_open_hkd": 871077.5330285333
+          "equity_at_open_hkd": 865305.4500970751
         },
         {
-          "date": "2026-12-07",
-          "signal_date": "2026-12-04",
-          "symbol": "TECL",
+          "date": "2026-12-08",
+          "signal_date": "2026-12-07",
+          "symbol": "UPRO",
+          "side": "sell",
+          "reason": "持仓到期退出",
+          "score": -18.702254482921568,
+          "price": 118.54782326334498,
+          "quantity": 21.820815505367072,
+          "gross_hkd": 20177.119403940043,
+          "fee_hkd": 20.177119403940043,
+          "realized_pnl_hkd": -4843.057715463896,
+          "position_quantity": 76.34068132676308,
+          "position_lots": 3,
+          "position_cost_hkd": 75000.0,
+          "cash_hkd": 680397.2507345156,
+          "portfolio_positions": {
+            "GDXU": {
+              "quantity": 119.28820320471314,
+              "lots": 2,
+              "market_value_hkd": 62181.83964928705
+            },
+            "CURE": {
+              "quantity": 21.323340971707328,
+              "lots": 1,
+              "market_value_hkd": 27485.86481138825
+            },
+            "TECL": {
+              "quantity": 30.256448468936824,
+              "lots": 1,
+              "market_value_hkd": 24630.149320198412
+            },
+            "UPRO": {
+              "quantity": 76.34068132676308,
+              "lots": 3,
+              "market_value_hkd": 70590.1684622819
+            }
+          },
+          "equity_at_open_hkd": 865285.2729776712
+        },
+        {
+          "date": "2026-12-08",
+          "signal_date": "2026-12-07",
+          "symbol": "TQQQ",
           "side": "buy",
           "reason": "指数进入恐惧区",
-          "score": -21.821906614048263,
-          "price": 112.00185772585621,
-          "quantity": 28.58815330265879,
+          "score": -17.289561099531287,
+          "price": 47.11092449717103,
+          "quantity": 67.96568551826294,
           "gross_hkd": 24975.02497502498,
           "fee_hkd": 24.975024975022098,
           "realized_pnl_hkd": 0.0,
-          "position_quantity": 28.58815330265879,
+          "position_quantity": 67.96568551826294,
           "position_lots": 1,
           "position_cost_hkd": 25000.0,
-          "cash_hkd": 630708.9665193808,
+          "cash_hkd": 655397.2507345156,
           "portfolio_positions": {
+            "TQQQ": {
+              "quantity": 67.96568551826294,
+              "lots": 1,
+              "market_value_hkd": 24975.024975024975
+            },
             "GDXU": {
               "quantity": 119.28820320471314,
               "lots": 2,
-              "market_value_hkd": 63586.810975380075
+              "market_value_hkd": 62181.83964928705
             },
             "CURE": {
               "quantity": 21.323340971707328,
               "lots": 1,
-              "market_value_hkd": 27520.877647282145
-            },
-            "DFEN": {
-              "quantity": 74.5855882582658,
-              "lots": 1,
-              "market_value_hkd": 30770.722360167772
+              "market_value_hkd": 27485.86481138825
             },
             "TECL": {
-              "quantity": 28.58815330265879,
+              "quantity": 30.256448468936824,
               "lots": 1,
-              "market_value_hkd": 24975.02497502498
+              "market_value_hkd": 24630.149320198412
             },
             "UPRO": {
-              "quantity": 98.16149683213015,
-              "lots": 4,
-              "market_value_hkd": 93490.15552632256
+              "quantity": 76.34068132676308,
+              "lots": 3,
+              "market_value_hkd": 70590.1684622819
             }
           },
-          "equity_at_open_hkd": 871052.5580035583
+          "equity_at_open_hkd": 865260.2979526961
         }
       ],
       "estimate_note": "模拟账户的规则计划；下一开盘成交价未知，数量和资产仅按最新复权收盘估算，不是已成交订单。"
@@ -106,29 +146,70 @@
   "observations": {
     "TQQQ": {
       "symbol": "TQQQ",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -53.748985485073746,
+        "score": -62.72870588053887,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -46.766415210610774,
-            "contribution": -14.029924563183231
+            "value": -61.40939143508535,
+            "contribution": -18.422817430525605
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": -5.473281920298825,
-            "contribution": -1.094656384059765
+            "value": -11.959439532978204,
+            "contribution": -2.391887906595641
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": 2.909025911078979,
-            "contribution": 0.7272564777697448
+            "value": -19.791521250135872,
+            "contribution": -4.947880312533968
+          },
+          {
+            "key": "volatility_state",
+            "weight": 0.1,
+            "value": -95.23809523809524,
+            "contribution": -9.523809523809524
+          },
+          {
+            "key": "urgency",
+            "weight": 0.15,
+            "value": -54.150609969985176,
+            "contribution": -8.122591495497776
+          }
+        ]
+      }
+    },
+    "SOXL": {
+      "symbol": "SOXL",
+      "data_date": "2026-12-07",
+      "status": "ok",
+      "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
+      "latest": {
+        "score": -71.78818734374687,
+        "components": [
+          {
+            "key": "price_position",
+            "weight": 0.3,
+            "value": -84.91898645347705,
+            "contribution": -25.475695936043113
+          },
+          {
+            "key": "momentum",
+            "weight": 0.2,
+            "value": -13.888011929844254,
+            "contribution": -2.777602385968851
+          },
+          {
+            "key": "volume_flow",
+            "weight": 0.25,
+            "value": -13.352994546366332,
+            "contribution": -3.338248636591583
           },
           {
             "key": "volatility_state",
@@ -139,254 +220,213 @@
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": -53.74352026239293,
-            "contribution": -8.061528039358938
-          }
-        ]
-      }
-    },
-    "SOXL": {
-      "symbol": "SOXL",
-      "data_date": "2026-12-04",
-      "status": "ok",
-      "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
-      "latest": {
-        "score": -65.98153441404985,
-        "components": [
-          {
-            "key": "price_position",
-            "weight": 0.3,
-            "value": -76.61920815333968,
-            "contribution": -22.985762446001903
-          },
-          {
-            "key": "momentum",
-            "weight": 0.2,
-            "value": -8.443789150581216,
-            "contribution": -1.6887578301162431
-          },
-          {
-            "key": "volume_flow",
-            "weight": 0.25,
-            "value": 7.313033829893018,
-            "contribution": 1.8282584574732546
-          },
-          {
-            "key": "volatility_state",
-            "weight": 0.1,
-            "value": -92.06349206349208,
-            "contribution": -9.206349206349207
-          },
-          {
-            "key": "urgency",
-            "weight": 0.15,
-            "value": -63.080594867699936,
-            "contribution": -9.46208923015499
+            "value": -62.5122525572732,
+            "contribution": -9.37683788359098
           }
         ]
       }
     },
     "FAS": {
       "symbol": "FAS",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -29.480762875552152,
+        "score": -34.11466615674665,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -5.1330404889680725,
-            "contribution": -1.5399121466904218
+            "value": -7.308432963319202,
+            "contribution": -2.1925298889957605
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": -7.8604611054909554,
-            "contribution": -1.5720922210981911
+            "value": -11.292014504735441,
+            "contribution": -2.2584029009470883
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": -41.039441152009616,
-            "contribution": -10.259860288002404
+            "value": -39.88901364191133,
+            "contribution": -9.972253410477833
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": -64.28571428571428,
-            "contribution": -6.428571428571428
+            "value": -62.69841269841271,
+            "contribution": -6.2698412698412715
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": 11.040999057208538,
-            "contribution": 1.6561498585812806
+            "value": 4.96620003463346,
+            "contribution": 0.7449300051950191
           }
         ]
       }
     },
     "GDXU": {
       "symbol": "GDXU",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -40.87925639445953,
+        "score": -36.42385285038781,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -58.413719869979786,
-            "contribution": -17.524115960993935
+            "value": -59.90491680736862,
+            "contribution": -17.971475042210585
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": 14.787861480344302,
-            "contribution": 2.957572296068861
+            "value": 12.804275285603318,
+            "contribution": 2.560855057120664
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": 24.81698085036223,
-            "contribution": 6.204245212590558
+            "value": 26.64715854932927,
+            "contribution": 6.661789637332317
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": 16.666666666666657,
-            "contribution": 1.6666666666666659
+            "value": 17.46031746031747,
+            "contribution": 1.746031746031747
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": -15.001979091049163,
-            "contribution": -2.2502968636573746
+            "value": -31.64677630423091,
+            "contribution": -4.747016445634636
           }
         ]
       }
     },
     "CONL": {
       "symbol": "CONL",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -86.74330083502699,
+        "score": -85.45601363947594,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -99.16981184272218,
-            "contribution": -29.750943552816654
+            "value": -90.98279597250232,
+            "contribution": -27.294838791750696
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": -30.795188960764612,
-            "contribution": -6.1590377921529225
+            "value": -19.364742332192936,
+            "contribution": -3.8729484664385874
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": -56.211846159778524,
-            "contribution": -14.052961539944631
+            "value": -30.54368383612517,
+            "contribution": -7.635920959031292
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": -100.0,
-            "contribution": -10.0
+            "value": -92.85714285714286,
+            "contribution": -9.285714285714286
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": -78.81576116254685,
-            "contribution": -11.822364174382027
+            "value": -60.677233029809706,
+            "contribution": -9.101584954471456
           }
         ]
       }
     },
     "CURE": {
       "symbol": "CURE",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -16.83190240432769,
+        "score": -9.559079642989731,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": 43.40471732701113,
-            "contribution": 13.021415198103337
+            "value": 45.08913593902709,
+            "contribution": 13.526740781708126
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": 6.091646115465595,
-            "contribution": 1.218329223093119
+            "value": 6.8083867173364805,
+            "contribution": 1.3616773434672962
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": -27.29074958812479,
-            "contribution": -6.822687397031197
+            "value": -22.526637188450756,
+            "contribution": -5.631659297112689
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": -90.47619047619045,
-            "contribution": -9.047619047619046
+            "value": -88.0952380952381,
+            "contribution": -8.80952380952381
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": 53.03918379676571,
-            "contribution": 7.955877569514857
+            "value": 38.08964987933195,
+            "contribution": 5.7134474818997925
           }
         ]
       }
     },
     "LABU": {
       "symbol": "LABU",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": 37.97768429643287,
+        "score": 36.119202961129716,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": 62.30577611054601,
-            "contribution": 18.691732833163805
+            "value": 43.60862993086349,
+            "contribution": 13.082588979259048
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": 33.540084664668626,
-            "contribution": 6.708016932933726
+            "value": 18.179423795710512,
+            "contribution": 3.635884759142103
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": 28.721205136678694,
-            "contribution": 7.180301284169674
+            "value": 5.915391851319669,
+            "contribution": 1.4788479628299172
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": 7.936507936507937,
-            "contribution": 0.7936507936507937
+            "value": -19.841269841269835,
+            "contribution": -1.9841269841269835
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": 52.92156837438816,
-            "contribution": 7.938235256158223
+            "value": 12.204363849246214,
+            "contribution": 1.830654577386932
           }
         ]
       }
@@ -394,117 +434,117 @@
     "NAIL": {
       "symbol": "NAIL",
       "status": "missing",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "latest": null,
       "message": "量价质量不足，暂不展示五项观察"
     },
     "DFEN": {
       "symbol": "DFEN",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": 11.384341556719788,
+        "score": 5.94067007480174,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": 2.6487475358205455,
-            "contribution": 0.7946242607461637
+            "value": -14.710675597584968,
+            "contribution": -4.41320267927549
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": 22.895657036784243,
-            "contribution": 4.579131407356849
+            "value": 9.591967631949341,
+            "contribution": 1.9183935263898684
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": 39.39011862073146,
-            "contribution": 9.847529655182864
+            "value": 16.076672276510173,
+            "contribution": 4.019168069127543
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": 4.761904761904773,
-            "contribution": 0.4761904761904774
+            "value": -30.15873015873015,
+            "contribution": -3.0158730158730154
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": 49.61157770660856,
-            "contribution": 7.441736655991283
+            "value": 14.899649348329026,
+            "contribution": 2.234947402249354
           }
         ]
       }
     },
     "TECL": {
       "symbol": "TECL",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -59.86527810747193,
+        "score": -66.68163099077721,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -56.06746739575471,
-            "contribution": -16.82024021872641
+            "value": -69.04466697414632,
+            "contribution": -20.713400092243898
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": -9.100025032499905,
-            "contribution": -1.820005006499981
+            "value": -15.115323057851754,
+            "contribution": -3.023064611570351
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": 5.411231464624391,
-            "contribution": 1.3528078661560978
+            "value": -14.17607037164903,
+            "contribution": -3.5440175929122577
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": -94.44444444444443,
-            "contribution": -9.444444444444443
+            "value": -95.23809523809524,
+            "contribution": -9.523809523809524
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": -63.047443638575736,
-            "contribution": -9.45711654578636
+            "value": -58.74606845228117,
+            "contribution": -8.811910267842176
           }
         ]
       }
     },
     "UPRO": {
       "symbol": "UPRO",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -38.644319273088804,
+        "score": -49.16927903657,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -18.12794009987617,
-            "contribution": -5.438382029962851
+            "value": -31.75035947471553,
+            "contribution": -9.52510784241466
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": -7.456961141681612,
-            "contribution": -1.4913922283363226
+            "value": -14.285011617608413,
+            "contribution": -2.857002323521683
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": -5.234419055698753,
-            "contribution": -1.3086047639246883
+            "value": -26.96429538167659,
+            "contribution": -6.741073845419147
           },
           {
             "key": "volatility_state",
@@ -515,131 +555,131 @@
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": -25.298478567814083,
-            "contribution": -3.794771785172112
+            "value": -29.693984028770192,
+            "contribution": -4.454097604315528
           }
         ]
       }
     },
     "EDC": {
       "symbol": "EDC",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -53.23436463491104,
+        "score": -62.73144892190214,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -52.54743626914722,
-            "contribution": -15.764230880744165
+            "value": -64.62360178898548,
+            "contribution": -19.387080536695645
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": 0.31133539503240204,
-            "contribution": 0.06226707900648041
+            "value": -7.58364030492251,
+            "contribution": -1.5167280609845022
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": -7.851453242662711,
-            "contribution": -1.9628633106656777
+            "value": -23.411477663058974,
+            "contribution": -5.852869415764744
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": -76.98412698412699,
-            "contribution": -7.6984126984126995
+            "value": -84.12698412698413,
+            "contribution": -8.412698412698413
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": -50.24124298350401,
-            "contribution": -7.536186447525601
+            "value": -57.940196487450805,
+            "contribution": -8.69102947311762
           }
         ]
       }
     },
     "UGL": {
       "symbol": "UGL",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -51.35573267668852,
+        "score": -46.36486765094027,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -53.99970770488673,
-            "contribution": -16.19991231146602
+            "value": -54.56512711437265,
+            "contribution": -16.369538134311796
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": 7.817497589207647,
-            "contribution": 1.5634995178415294
+            "value": 8.939138729870725,
+            "contribution": 1.7878277459741452
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": 14.201205484651993,
-            "contribution": 3.5503013711629983
+            "value": 13.78207528452427,
+            "contribution": 3.4455188211310674
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": -37.30158730158729,
-            "contribution": -3.7301587301587293
+            "value": -26.984126984126974,
+            "contribution": -2.6984126984126977
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": -19.237920836042615,
-            "contribution": -2.8856881254063924
+            "value": -16.162283293681753,
+            "contribution": -2.424342494052263
           }
         ]
       }
     },
     "YINN": {
       "symbol": "YINN",
-      "data_date": "2026-12-04",
+      "data_date": "2026-12-07",
       "status": "ok",
       "message": "五项量价观察，与交易用两项输入指数独立，不参与买卖规则",
       "latest": {
-        "score": -80.8790136562354,
+        "score": -79.3081600820585,
         "components": [
           {
             "key": "price_position",
             "weight": 0.3,
-            "value": -88.48101699123907,
-            "contribution": -26.544305097371723
+            "value": -82.50573965309806,
+            "contribution": -24.751721895929418
           },
           {
             "key": "momentum",
             "weight": 0.2,
-            "value": -34.189248006054,
-            "contribution": -6.8378496012108005
+            "value": -24.49832792614253,
+            "contribution": -4.899665585228506
           },
           {
             "key": "volume_flow",
             "weight": 0.25,
-            "value": -64.71341254140927,
-            "contribution": -16.178353135352317
+            "value": -47.47678108913534,
+            "contribution": -11.869195272283836
           },
           {
             "key": "volatility_state",
             "weight": 0.1,
-            "value": -40.47619047619045,
-            "contribution": -4.047619047619046
+            "value": -26.984126984126974,
+            "contribution": -2.6984126984126977
           },
           {
             "key": "urgency",
             "weight": 0.15,
-            "value": -62.787021842614024,
-            "contribution": -9.418053276392103
+            "value": -26.465034717926102,
+            "contribution": -3.969755207688915
           }
         ]
       }

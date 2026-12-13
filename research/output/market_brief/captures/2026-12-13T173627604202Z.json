@@ -1,0 +1,370 @@
+{
+  "version": "market-context-v2",
+  "status": "partial",
+  "market_date": "2026-12-11",
+  "generated_at_utc": "2026-12-13T17:36:27.604202+00:00",
+  "valid_until": "2026-12-14T21:30:00+00:00",
+  "market_ready": true,
+  "assessment": {
+    "trend": "中期下行",
+    "short_term": "短期回撤",
+    "risk": "偏高",
+    "risk_reasons": [
+      "标普500近5日-3.1%"
+    ],
+    "technology": "科技走势未触发急跌观察线",
+    "summary": "中期下行，短期回撤。纳指100近5日-2.1%，标普500近5日-3.1%；科技走势未触发急跌观察线。"
+  },
+  "quotes": [
+    {
+      "symbol": "SPY",
+      "label": "标普500",
+      "date": "2026-12-11",
+      "fresh": true,
+      "close": 705.2899780273438,
+      "return_1d_pct": 0.2544389520033663,
+      "return_5d_pct": -3.130155824574399,
+      "return_20d_pct": -6.845680661467868,
+      "distance_ma50_pct": -5.825598977221147,
+      "distance_ma200_pct": -3.8119633511348394,
+      "drawdown_252_pct": -9.472595757128833,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/SPY/history/"
+    },
+    {
+      "symbol": "QQQ",
+      "label": "纳指100",
+      "date": "2026-12-11",
+      "fresh": true,
+      "close": 640.5700073242188,
+      "return_1d_pct": 1.2598849266314271,
+      "return_5d_pct": -2.1148769713593363,
+      "return_20d_pct": -6.91689215862702,
+      "distance_ma50_pct": -6.988095783218052,
+      "distance_ma200_pct": -6.522918078364004,
+      "drawdown_252_pct": -15.676746179919466,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/QQQ/history/"
+    },
+    {
+      "symbol": "IWM",
+      "label": "美国小盘",
+      "date": "2026-12-11",
+      "fresh": true,
+      "close": 263.25,
+      "return_1d_pct": -0.3331711151873584,
+      "return_5d_pct": -4.550394615096753,
+      "return_20d_pct": -5.455395168875842,
+      "distance_ma50_pct": -4.260820859763925,
+      "distance_ma200_pct": -5.747934738295124,
+      "drawdown_252_pct": -13.488628740504982,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/IWM/history/"
+    },
+    {
+      "symbol": "RSP",
+      "label": "标普等权",
+      "date": "2026-12-11",
+      "fresh": true,
+      "close": 211.91000366210938,
+      "return_1d_pct": -0.1601867316328054,
+      "return_5d_pct": -3.580851379060457,
+      "return_20d_pct": -3.99148129298188,
+      "distance_ma50_pct": -2.0129153797442623,
+      "distance_ma200_pct": 1.258719793755958,
+      "drawdown_252_pct": -5.113508295040603,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/RSP/history/"
+    },
+    {
+      "symbol": "SOXX",
+      "label": "半导体",
+      "date": "2026-12-11",
+      "fresh": true,
+      "close": 133.75,
+      "return_1d_pct": 3.8915599604366635,
+      "return_5d_pct": -2.7979694278641887,
+      "return_20d_pct": -13.704113001080486,
+      "distance_ma50_pct": -13.742473872312665,
+      "distance_ma200_pct": -17.46749370127042,
+      "drawdown_252_pct": -38.70134353056803,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/SOXX/history/"
+    },
+    {
+      "symbol": "GLD",
+      "label": "黄金ETF",
+      "date": "2026-12-11",
+      "fresh": true,
+      "close": 340.7900085449219,
+      "return_1d_pct": 0.7836972205846671,
+      "return_5d_pct": -1.7641448942326776,
+      "return_20d_pct": -3.9730636314136425,
+      "distance_ma50_pct": -5.319013559414376,
+      "distance_ma200_pct": -14.14641546313623,
+      "drawdown_252_pct": -31.27848099629955,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/GLD/history/"
+    },
+    {
+      "symbol": "UUP",
+      "label": "美元ETF",
+      "date": "2026-12-11",
+      "fresh": true,
+      "close": 30.170000076293945,
+      "return_1d_pct": -0.3303613477286138,
+      "return_5d_pct": 0.5331551022719649,
+      "return_20d_pct": 2.549286193253053,
+      "distance_ma50_pct": 2.834510657448308,
+      "distance_ma200_pct": 6.594779269368978,
+      "drawdown_252_pct": -0.3303613477286138,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/UUP/history/"
+    },
+    {
+      "symbol": "^TNX",
+      "label": "美债10年收益率",
+      "date": "2026-12-11",
+      "fresh": true,
+      "close": 4.882999897003174,
+      "return_1d_pct": -0.9332522771417495,
+      "return_5d_pct": -2.767820460074766,
+      "return_20d_pct": -4.3111945905755515,
+      "distance_ma50_pct": -3.126998378324941,
+      "distance_ma200_pct": 4.695650683550845,
+      "drawdown_252_pct": -8.058745692888136,
+      "change_5d_bp": -13.899993896484375,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/^TNX/history/"
+    }
+  ],
+  "vix": {
+    "date": "2026-12-11",
+    "close": 23.25,
+    "change_5d_pct": 7.291185971389003,
+    "prior252_percentile": 86.11111111111111,
+    "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "excluded_non_session_rows": 16
+  },
+  "breadth_relative_20d_pp": 2.854199368485988,
+  "translation_complete": true,
+  "news": [
+    {
+      "title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
+      "url": "https://www.marketwatch.com/story/what-made-the-fed-change-its-tune-on-inflation-and-start-talking-tough-about-raising-rates-7e07870b?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published_at_utc": "2026-12-13T15:56:00+00:00",
+      "tags": [
+        "利率与通胀"
+      ],
+      "original_title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
+      "title_zh": "是什么让美联储改变了对通胀的态度并开始强硬地谈论加息",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Micron could bump Nvidia as the S&P 500’s top profit grower this year. Its next big test is this week.",
+      "url": "https://www.marketwatch.com/story/micron-could-bump-nvidia-as-the-s-p-500s-top-profit-grower-this-year-its-next-big-test-is-this-week-314611cc?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published_at_utc": "2026-12-13T15:00:00+00:00",
+      "tags": [
+        "科技与AI",
+        "市场与风险"
+      ],
+      "original_title": "Micron could bump Nvidia as the S&P 500’s top profit grower this year. Its next big test is this week.",
+      "title_zh": "美光今年可能会超越英伟达，成为标准普尔 500 指数中利润增长最快的公司。它的下一个重大考验是在本周。",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+      "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published_at_utc": "2026-12-13T14:00:00+00:00",
+      "tags": [
+        "利率与通胀",
+        "经济与就业",
+        "市场与风险"
+      ],
+      "original_title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+      "title_zh": "市场担心美联储收紧政策将抑制经济增长。这些指标表明它已经发生了。",
+      "translation_status": "translated"
+    },
+    {
+      "title": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
+      "url": "https://www.marketwatch.com/story/the-iran-war-is-costing-american-families-2-340-each-the-feds-rate-hikes-could-make-things-worse-098c7a97?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published_at_utc": "2026-12-12T19:50:00+00:00",
+      "tags": [
+        "利率与通胀"
+      ],
+      "original_title": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
+      "title_zh": "伊朗战争使每个美国家庭损失了 2,340 美元。美联储加息可能会让情况变得更糟。",
+      "translation_status": "translated"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-18",
+      "time_utc": null,
+      "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+      "original_title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+      "source": "BEA经济数据",
+      "url": "https://www.bea.gov/news/schedule",
+      "timing_note": "官方发布日期；具体时间查看原日历",
+      "title_zh": "2026 年第 3 季度美国国际交易和投资头寸",
+      "translation_status": "translated"
+    },
+    {
+      "date": "2026-12-23",
+      "time_utc": null,
+      "title": "GDP发布",
+      "original_title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "source": "BEA经济数据",
+      "url": "https://www.bea.gov/news/schedule",
+      "timing_note": "官方发布日期；具体时间查看原日历",
+      "title_zh": "GDP发布",
+      "translation_status": "original_zh"
+    },
+    {
+      "date": "2026-12-23",
+      "time_utc": null,
+      "title": "个人收入与支出（含PCE）",
+      "original_title": "Personal Income and Outlays, November 2026",
+      "source": "BEA经济数据",
+      "url": "https://www.bea.gov/news/schedule",
+      "timing_note": "官方发布日期；具体时间查看原日历",
+      "title_zh": "个人收入与支出（含PCE）",
+      "translation_status": "original_zh"
+    }
+  ],
+  "calendar_complete": false,
+  "sources": [
+    {
+      "name": "SPY",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/SPY/history/",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "QQQ",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/QQQ/history/",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "IWM",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/IWM/history/",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "RSP",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/RSP/history/",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "SOXX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/SOXX/history/",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "GLD",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/GLD/history/",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "UUP",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/UUP/history/",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "^TNX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/^TNX/history/",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "VIX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "data_date": "2026-12-11"
+    },
+    {
+      "name": "WSJ市场",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "data_date": null
+    },
+    {
+      "name": "MarketWatch",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "data_date": null
+    },
+    {
+      "name": "美联储政策",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "data_date": null
+    },
+    {
+      "name": "美联储会议",
+      "kind": "calendar",
+      "ok": true,
+      "message": null,
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "data_date": null
+    },
+    {
+      "name": "BEA经济数据",
+      "kind": "calendar",
+      "ok": true,
+      "message": null,
+      "url": "https://www.bea.gov/news/schedule",
+      "data_date": null
+    },
+    {
+      "name": "BLS经济数据",
+      "kind": "calendar",
+      "ok": false,
+      "message": "来源暂不可读取（HTTP 403）",
+      "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+      "data_date": null
+    }
+  ],
+  "note": "规则描述已发生的收盘状态，不预测下一日方向；新闻按主题和时间筛选，不是AI解读，不参与现网买卖。"
+}

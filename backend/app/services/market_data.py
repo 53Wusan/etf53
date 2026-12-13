@@ -108,6 +108,8 @@ class YahooChartProvider:
         from app.services.verified_daily_recovery import recover_reviewed_closes
 
         frame = recover_reviewed_closes(frame, payload, symbol, end)
+        if symbol == "TECL" and start == date(2026, 9, 11) and end >= date(2026, 12, 10):
+            frame = normalize_tecl_history(frame, payload)
         return _clean_frame(frame)
 
 
@@ -261,3 +263,35 @@ def upsert_bars(db: Session, instrument: Instrument, frame: pd.DataFrame, source
                 db.add(DailyBar(**values))
     db.commit()
     return len(rows)
+
+
+def normalize_tecl_history(frame: pd.DataFrame, payload: dict) -> pd.DataFrame:
+    """Change units only for the frozen desk overlap, never infer a daily return.
+
+    https://www.direxion.com/product/daily-technology-bull-bear-3x-etfs
+    2026-12-10 ex distribution: USD 19.56162 (Yahoo rounds to 19.562).
+    """
+    before, ex = date(2026, 12, 9), date(2026, 12, 10)
+    meta = payload.get("meta", {})
+    if (meta.get("symbol") != "TECL" or meta.get("currency") != "USD"
+            or meta.get("exchangeTimezoneName") != "America/New_York"
+            or before not in frame.index or ex not in frame.index or not frame.index.is_unique):
+        raise MarketDataError("TECL: distribution identity or sessions not verified")
+    events = payload.get("events", {})
+    amounts = [e.get("amount") for kind in ("dividends", "capitalGains")
+               for e in (events.get(kind) or {}).values()
+               if pd.Timestamp(e["date"], unit="s", tz="UTC").tz_convert("America/New_York").date() == ex]
+    if len(amounts) != 1 or not np.isclose(amounts[0], 19.56162, atol=.00051, rtol=0):
+        raise MarketDataError("TECL: distribution amount not verified")
+    prior, current = frame.loc[before], frame.loc[ex]
+    ratio = (prior.adjusted_close / prior.close) / (current.adjusted_close / current.close)
+    if (not np.isclose(prior.close, 111.54, atol=.005, rtol=0)
+            or not np.isclose(ratio, 1 - 19.56162 / prior.close, atol=.00001, rtol=0)
+            or current.split_factor != 1):
+        raise MarketDataError("TECL: inconsistent ex-date adjustment")
+    # Scale every adjusted close by the same constant, keeping OHLC, volume
+    # and every close-to-close return intact. Standard overlap checks still run.
+    result = frame.copy()
+    result["adjusted_close"] = result.adjusted_close / ratio
+    result["tecl_20261210_unit_factor"] = float(ratio)
+    return result

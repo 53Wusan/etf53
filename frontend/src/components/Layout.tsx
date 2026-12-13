@@ -18,9 +18,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span><strong>杠杆策略台</strong><small>FEAR · GREED · DISCIPLINE</small></span>
         </NavLink>
         <nav>
-          <NavLink to="/" end>看板</NavLink>
-          {staticDesk && <NavLink to="/account">账户与对账</NavLink>}
-          <NavLink to="/research">保留方案</NavLink>
+          <NavLink to="/" end>{staticDesk ? "今日" : "看板"}</NavLink>
+          {staticDesk && <NavLink to="/account">持仓</NavLink>}
+          {staticDesk && <NavLink to="/market">市场</NavLink>}
+          <NavLink to="/research">策略研究</NavLink>
           <NavLink to="/method">计算说明</NavLink>
           {!staticDesk && <NavLink to="/portfolio">组合</NavLink>}
           {!staticDesk && <NavLink to="/trades">实盘记录</NavLink>}

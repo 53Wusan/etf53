@@ -1,0 +1,44 @@
+.execution-dashboard .brief-title {margin-bottom:16px;align-items:center}
+.execution-dashboard .brief-title h1 {font-size:26px;margin:0 0 4px}
+.brief-title .desk-button {white-space:nowrap}
+.brief-title p,.holdings small,.legend-row,.trials details,.holdings summary {font-size:13px;color:#586883}
+.brief-title ~ .daily-operations {padding:18px 22px;margin-bottom:14px}
+.brief-title ~ .daily-operations .desk-section-heading {margin-bottom:12px}
+.net-strip {background:#123a43;color:white;border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.net-strip div {display:grid;gap:5px}
+.net-strip small,.net-strip a {font-size:12px;color:#c9e3e6}
+.net-strip a {text-decoration:underline;text-underline-offset:3px}
+.net-strip b {font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums}
+.holdings .desk-section-heading {margin-bottom:12px}
+.mix,.decision-links {display:flex;justify-content:space-between;gap:24px;font-size:13px;color:#45516a;margin:10px 0}
+.mix>div {flex:1;display:grid;gap:4px}
+.mix meter {width:100%;height:12px;accent-color:#087c74}
+.mix meter::-webkit-meter-optimum-value {background:#087c74}
+.mix b {float:right}
+.decision-row,.trial-row {display:grid;grid-template-columns:1.35fr .8fr .7fr 1fr 1.4fr;gap:7px;text-align:right;align-items:center;width:100%;padding:12px 5px;border:0;border-bottom:1px solid #e6ebf1;background:white;color:#273d54;font-size:14px;font-variant-numeric:tabular-nums}
+.decision-row>:first-child,.trial-row>:first-child {text-align:left}
+.decision-row small {margin-left:9px;font-weight:400}
+a.decision-row:hover,.trial-row[aria-pressed=true] {background:#edf8f6;color:#026c64}
+.holdings summary,.trials summary {cursor:pointer;padding:12px 0;font-weight:600}
+.decision-links a {color:#116860}
+.trial-row {grid-template-columns:1.5fr repeat(4,1fr);border-radius:0}
+.trials select {width:auto;max-width:100%;padding:8px;border:1px solid #cfd9e4;border-radius:9px;background:#fff;color:#214554;font-size:14px}
+.trials .desk-footnote {line-height:1.65}
+.legend-row {color:#5d6f85;font-size:12px}
+#index-history {scroll-margin-top:124px}
+@media(max-width:760px){
+  .execution-dashboard .brief-title {display:flex;flex-direction:row;gap:8px}
+  .brief-title p {font-size:11px}
+  .execution-dashboard .brief-title h1 {font-size:21px}
+  .brief-title ~ .daily-operations,.desk-panel.holdings,.desk-panel.trials {padding:14px}
+  .net-strip {grid-template-columns:1fr 1fr;padding:15px 18px;gap:12px}
+  .net-strip div {gap:2px}
+  .holdings .desk-section-heading,.trials .desk-section-heading {display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:7px}
+  .decision-row {grid-template-columns:1fr .8fr .7fr 1.65fr}
+  .trial-row {grid-template-columns:1.5fr 1fr 1fr .95fr}
+  .decision-row,.trial-row {padding:11px 0;font-size:12px;gap:3px}
+  .legend-row {font-size:11px}
+  .decision-profit,.decision-row small {display:none}
+  .mix {font-size:11px;gap:14px}
+  .trials select {font-size:12px}
+}

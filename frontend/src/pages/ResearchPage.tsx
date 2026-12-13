@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { api } from '../api'
+import TrialPanel from '../components/TrialPanel'
+import { api, staticDesk } from '../api'
 import { hkd, pct, tone } from '../deskTypes'
 import type { StrategyList, StrategyDetail } from '../deskTypes'
 const DeskChart = lazy(() => import('../components/DeskChart'))
@@ -14,7 +15,9 @@ export default function ResearchPage() {
   useEffect(() => { const controller = new AbortController(); api<StrategyList>('/desk/strategies', { signal: controller.signal }).then(value => { if (!controller.signal.aborted) setList(value) }).catch(e => { if (!controller.signal.aborted) setError(e.message) }); return () => controller.abort() }, [])
   useEffect(() => { const controller = new AbortController(); api<StrategyDetail>(`/desk/strategies/${encodeURIComponent(selected)}`, { signal: controller.signal }).then(value => { if (!controller.signal.aborted) setDetail(value) }).catch(e => { if (!controller.signal.aborted) setError(e.message) }); return () => controller.abort() }, [selected])
   function exportTrades() { if (!detail) return; const columns = ['date','symbol','side','reason','price','quantity','realized_pnl_hkd'] as const; const csv = '\ufeff' + [columns.join(','), ...detail.trades.map(t => columns.map(k => '"' + String(t[k] ?? '').replaceAll('"','""') + '"').join(','))].join('\r\n'); const url = URL.createObjectURL(new Blob([csv],{ type: 'text/csv;charset=utf-8' })); const a = document.createElement('a'); a.href=url; a.download=`${detail.id}_trades.csv`; a.click(); URL.revokeObjectURL(url) }
-  return <div className="execution-dashboard"><div className="desk-heading"><div><span className="desk-eyebrow">保留方案 · 同口径比较</span><h1>少几种，看清每一种。</h1><p>保留主方案、短周期与三个单品种候选；重复和过时研究已留在本地存档。</p></div><Link className="desk-button" to="/">返回每日操作</Link></div>
+  return <div className="execution-dashboard"><div className="desk-heading"><div><span className="desk-eyebrow">模拟研究 · 独立回放</span><h1>策略对比</h1><p>固定标的和起点，比较预算与退出期限。</p></div><Link className="desk-button" to="/">返回每日操作</Link></div>
+    {staticDesk && <TrialPanel />}
+    <h2>保留方案与历史回测</h2>
     {error && <div className="desk-alert error" role="alert">{error}</div>}
     {list && <><p className="desk-footnote">统一区间 {list.start} → {list.end} · {list.note}</p>{list.stale && <div className="desk-alert">保留方案与最新行情日期不同，以下为历史研究结果。</div>}<div className="desk-strategy-grid">{list.items.map(s => <button className={`desk-strategy-card ${selected === s.id ? 'selected' : ''}`} key={s.id} onClick={() => { setDetail(null); setError(''); setPage(0); setParams({ strategy: s.id }) }} aria-pressed={selected === s.id}><div className="desk-tags">{s.tags.map(t => <span key={t}>{t}</span>)}</div><h2>{s.label}</h2><p>{s.description}</p><div className="desk-card-metrics"><div><span>累计收益</span><strong className={tone(s.metrics.return_pct)}>{pct(s.metrics.return_pct)}</strong></div><div><span>最大回撤</span><strong className="negative">{pct(s.metrics.max_drawdown_pct)}</strong></div></div><small>{s.daily_enabled ? '可在首页作为每日参考' : '集中仓位研究候选；不是首页默认规则'}</small></button>)}</div></>}
     {!list && !error && <div className="desk-empty">正在读取保留方案…</div>}

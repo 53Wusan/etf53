@@ -27,11 +27,19 @@ partial_path = root.parents[2] / "research/output/forward_data/daily_partial.jso
 partial = json.loads(partial_path.read_text(encoding="utf8")) if partial_path.exists() else None
 partial_items = partial["items"] if partial else {}
 
+if partial:
+    print("Incomplete desk:", partial["target_date"], sorted(partial["failed_symbols"]))
+    for symbol, sources in partial["failed_symbols"].items():
+        if isinstance(sources, dict):
+            for provider, message in sources.items():
+                print(symbol, provider, str(message).split("http")[0][:180])
+
 for profile in ("rank2", "short"):
     catalog = dashboard(profile)
     last = pd.Timestamp(catalog["cutoff"])
     schedule = mcal.get_calendar("NYSE").schedule(start_date=last+pd.Timedelta(days=1), end_date=last+pd.Timedelta(days=14))
     catalog["valid_until"] = (schedule.iloc[0].market_close+pd.Timedelta(minutes=30)).isoformat()
+    catalog["open_at"] = schedule.iloc[0].market_open.isoformat()
     if partial:
         catalog.update(stale=True, next_open_plan=None,
                        last_completed_session=partial["target_date"],
@@ -54,3 +62,12 @@ for item in cards["items"]:
 save("account-observation.json", account_observation())
 save("market-brief.json", market_brief())
 print("Static market/research views exported; private account omitted")
+
+# Research unavailability must never take down a validated paper account.
+try:
+    from app.services.strategy_trials import export_trials
+    save("trials.json", export_trials())
+    print("Independent A/B/C/D curves verified and exported")
+except Exception as exc:
+    print("::warning::Trial comparison unavailable", type(exc).__name__)
+    save("trials.json", {"unavailable": True})

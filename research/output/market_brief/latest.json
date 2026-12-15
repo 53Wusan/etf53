@@ -1,33 +1,33 @@
 {
   "version": "market-context-v2",
   "status": "partial",
-  "market_date": "2026-12-11",
-  "generated_at_utc": "2026-12-13T17:36:27.604202+00:00",
-  "valid_until": "2026-12-14T21:30:00+00:00",
+  "market_date": "2026-12-14",
+  "generated_at_utc": "2026-12-15T17:04:02.523137+00:00",
+  "valid_until": "2026-12-15T21:30:00+00:00",
   "market_ready": true,
   "assessment": {
     "trend": "中期下行",
     "short_term": "短期回撤",
     "risk": "偏高",
     "risk_reasons": [
-      "标普500近5日-3.1%"
+      "标普500近5日-3.3%"
     ],
     "technology": "科技走势未触发急跌观察线",
-    "summary": "中期下行，短期回撤。纳指100近5日-2.1%，标普500近5日-3.1%；科技走势未触发急跌观察线。"
+    "summary": "中期下行，短期回撤。纳指100近5日-1.9%，标普500近5日-3.3%；科技走势未触发急跌观察线。"
   },
   "quotes": [
     {
       "symbol": "SPY",
       "label": "标普500",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "fresh": true,
-      "close": 705.2899780273438,
-      "return_1d_pct": 0.2544389520033663,
-      "return_5d_pct": -3.130155824574399,
-      "return_20d_pct": -6.845680661467868,
-      "distance_ma50_pct": -5.825598977221147,
-      "distance_ma200_pct": -3.8119633511348394,
-      "drawdown_252_pct": -9.472595757128833,
+      "close": 697.4299926757812,
+      "return_1d_pct": -1.1144331546502961,
+      "return_5d_pct": -3.2878527735304086,
+      "return_20d_pct": -7.548020574779213,
+      "distance_ma50_pct": -6.695182578206438,
+      "distance_ma200_pct": -4.894782013358434,
+      "drawdown_252_pct": -10.481463164055683,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/SPY/history/"
@@ -35,15 +35,15 @@
     {
       "symbol": "QQQ",
       "label": "纳指100",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "fresh": true,
-      "close": 640.5700073242188,
-      "return_1d_pct": 1.2598849266314271,
-      "return_5d_pct": -2.1148769713593363,
-      "return_20d_pct": -6.91689215862702,
-      "distance_ma50_pct": -6.988095783218052,
-      "distance_ma200_pct": -6.522918078364004,
-      "drawdown_252_pct": -15.676746179919466,
+      "close": 631.7999877929688,
+      "return_1d_pct": -1.369096184800167,
+      "return_5d_pct": -1.9187757493260515,
+      "return_20d_pct": -7.073206815713496,
+      "distance_ma50_pct": -7.946661374602792,
+      "distance_ma200_pct": -7.82058041730288,
+      "drawdown_252_pct": -16.83121263086954,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/QQQ/history/"
@@ -51,15 +51,15 @@
     {
       "symbol": "IWM",
       "label": "美国小盘",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "fresh": true,
-      "close": 263.25,
-      "return_1d_pct": -0.3331711151873584,
-      "return_5d_pct": -4.550394615096753,
-      "return_20d_pct": -5.455395168875842,
-      "distance_ma50_pct": -4.260820859763925,
-      "distance_ma200_pct": -5.747934738295124,
-      "drawdown_252_pct": -13.488628740504982,
+      "close": 260.9200134277344,
+      "return_1d_pct": -0.8850851176697483,
+      "return_5d_pct": -3.8756222071368196,
+      "return_20d_pct": -5.9883240633746055,
+      "distance_ma50_pct": -4.965798032557467,
+      "distance_ma200_pct": -6.584271985047996,
+      "drawdown_252_pct": -14.254328012614792,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/IWM/history/"
@@ -67,15 +67,15 @@
     {
       "symbol": "RSP",
       "label": "标普等权",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "fresh": true,
-      "close": 211.91000366210938,
-      "return_1d_pct": -0.1601867316328054,
-      "return_5d_pct": -3.580851379060457,
-      "return_20d_pct": -3.99148129298188,
-      "distance_ma50_pct": -2.0129153797442623,
-      "distance_ma200_pct": 1.258719793755958,
-      "drawdown_252_pct": -5.113508295040603,
+      "close": 210.22999572753906,
+      "return_1d_pct": -0.7927931223337126,
+      "return_5d_pct": -3.4668027799050316,
+      "return_20d_pct": -4.94212685548211,
+      "distance_ma50_pct": -2.7942450368621086,
+      "distance_ma200_pct": 0.4375124427590693,
+      "drawdown_252_pct": -5.865761875301267,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/RSP/history/"
@@ -83,15 +83,15 @@
     {
       "symbol": "SOXX",
       "label": "半导体",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "fresh": true,
-      "close": 133.75,
-      "return_1d_pct": 3.8915599604366635,
-      "return_5d_pct": -2.7979694278641887,
-      "return_20d_pct": -13.704113001080486,
-      "distance_ma50_pct": -13.742473872312665,
-      "distance_ma200_pct": -17.46749370127042,
-      "drawdown_252_pct": -38.70134353056803,
+      "close": 129.36000061035156,
+      "return_1d_pct": -3.282242534316593,
+      "return_5d_pct": -1.8959502414894858,
+      "return_20d_pct": -13.355661107718564,
+      "distance_ma50_pct": -15.847067146453453,
+      "distance_ma200_pct": -20.20628523675676,
+      "drawdown_252_pct": -40.71331410617234,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/SOXX/history/"
@@ -99,15 +99,15 @@
     {
       "symbol": "GLD",
       "label": "黄金ETF",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "fresh": true,
-      "close": 340.7900085449219,
-      "return_1d_pct": 0.7836972205846671,
-      "return_5d_pct": -1.7641448942326776,
-      "return_20d_pct": -3.9730636314136425,
-      "distance_ma50_pct": -5.319013559414376,
-      "distance_ma200_pct": -14.14641546313623,
-      "drawdown_252_pct": -31.27848099629955,
+      "close": 335.3599853515625,
+      "return_1d_pct": -1.5933633783877799,
+      "return_5d_pct": -3.1814825844171613,
+      "return_20d_pct": -5.651997795900298,
+      "distance_ma50_pct": -6.595213255465504,
+      "distance_ma200_pct": -15.356162241631965,
+      "drawdown_252_pct": -32.37346451317631,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/GLD/history/"
@@ -115,15 +115,15 @@
     {
       "symbol": "UUP",
       "label": "美元ETF",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "fresh": true,
-      "close": 30.170000076293945,
-      "return_1d_pct": -0.3303613477286138,
-      "return_5d_pct": 0.5331551022719649,
-      "return_20d_pct": 2.549286193253053,
-      "distance_ma50_pct": 2.834510657448308,
-      "distance_ma200_pct": 6.594779269368978,
-      "drawdown_252_pct": -0.3303613477286138,
+      "close": 30.299999237060547,
+      "return_1d_pct": 0.430888831414844,
+      "return_5d_pct": 1.2362142603145276,
+      "return_20d_pct": 2.711861820544237,
+      "distance_ma50_pct": 3.178438221091051,
+      "distance_ma200_pct": 6.993222764731444,
+      "drawdown_252_pct": 0.0,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/UUP/history/"
@@ -131,80 +131,79 @@
     {
       "symbol": "^TNX",
       "label": "美债10年收益率",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "fresh": true,
-      "close": 4.882999897003174,
-      "return_1d_pct": -0.9332522771417495,
-      "return_5d_pct": -2.767820460074766,
-      "return_20d_pct": -4.3111945905755515,
-      "distance_ma50_pct": -3.126998378324941,
-      "distance_ma200_pct": 4.695650683550845,
-      "drawdown_252_pct": -8.058745692888136,
-      "change_5d_bp": -13.899993896484375,
+      "close": 4.859000205993652,
+      "return_1d_pct": -0.4914948088418081,
+      "return_5d_pct": -2.897681365111171,
+      "return_20d_pct": -5.723702184560042,
+      "distance_ma50_pct": -3.4429819125813332,
+      "distance_ma200_pct": 4.0809903944412085,
+      "drawdown_252_pct": -8.510632184991628,
+      "change_5d_bp": -14.499998092651367,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/^TNX/history/"
     }
   ],
   "vix": {
-    "date": "2026-12-11",
-    "close": 23.25,
-    "change_5d_pct": 7.291185971389003,
-    "prior252_percentile": 86.11111111111111,
+    "date": "2026-12-14",
+    "close": 24.61,
+    "change_5d_pct": 5.803955288048135,
+    "prior252_percentile": 90.47619047619048,
     "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
     "excluded_non_session_rows": 16
   },
-  "breadth_relative_20d_pp": 2.854199368485988,
+  "breadth_relative_20d_pp": 2.605893719297103,
   "translation_complete": true,
   "news": [
     {
-      "title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
-      "url": "https://www.marketwatch.com/story/what-made-the-fed-change-its-tune-on-inflation-and-start-talking-tough-about-raising-rates-7e07870b?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published_at_utc": "2026-12-13T15:56:00+00:00",
-      "tags": [
-        "利率与通胀"
-      ],
-      "original_title": "What made the Fed change its tune on inflation — and start talking tough about raising rates",
-      "title_zh": "是什么让美联储改变了对通胀的态度并开始强硬地谈论加息",
-      "translation_status": "translated"
-    },
-    {
-      "title": "Micron could bump Nvidia as the S&P 500’s top profit grower this year. Its next big test is this week.",
-      "url": "https://www.marketwatch.com/story/micron-could-bump-nvidia-as-the-s-p-500s-top-profit-grower-this-year-its-next-big-test-is-this-week-314611cc?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published_at_utc": "2026-12-13T15:00:00+00:00",
+      "title": "Oracle Earnings Give Nasdaq a Lift",
+      "url": "https://www.wsj.com/finance/stocks/u-s-futures-rise-ahead-of-inflation-data-fc906bb6?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-15T15:05:00+00:00",
       "tags": [
         "科技与AI",
         "市场与风险"
       ],
-      "original_title": "Micron could bump Nvidia as the S&P 500’s top profit grower this year. Its next big test is this week.",
-      "title_zh": "美光今年可能会超越英伟达，成为标准普尔 500 指数中利润增长最快的公司。它的下一个重大考验是在本周。",
+      "original_title": "Oracle Earnings Give Nasdaq a Lift",
+      "title_zh": "甲骨文盈利提振纳斯达克指数",
       "translation_status": "translated"
     },
     {
-      "title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
-      "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published_at_utc": "2026-12-13T14:00:00+00:00",
-      "tags": [
-        "利率与通胀",
-        "经济与就业",
-        "市场与风险"
-      ],
-      "original_title": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
-      "title_zh": "市场担心美联储收紧政策将抑制经济增长。这些指标表明它已经发生了。",
-      "translation_status": "translated"
-    },
-    {
-      "title": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
-      "url": "https://www.marketwatch.com/story/the-iran-war-is-costing-american-families-2-340-each-the-feds-rate-hikes-could-make-things-worse-098c7a97?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published_at_utc": "2026-12-12T19:50:00+00:00",
+      "title": "Crypto Crumbles as U.S. Rate-Rise Bets Hit Sentiment",
+      "url": "https://www.wsj.com/finance/currencies/crypto-crumbles-as-u-s-rate-rise-bets-hit-sentiment-20a86818?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-15T15:00:00+00:00",
       "tags": [
         "利率与通胀"
       ],
-      "original_title": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
-      "title_zh": "伊朗战争使每个美国家庭损失了 2,340 美元。美联储加息可能会让情况变得更糟。",
+      "original_title": "Crypto Crumbles as U.S. Rate-Rise Bets Hit Sentiment",
+      "title_zh": "美国加息押注打击市场情绪，加密货币崩溃",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Stock Market Today: Dow Slips; Oracle Shares Rally After Earnings",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-15-2026?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-15T09:54:37+00:00",
+      "tags": [
+        "市场与风险"
+      ],
+      "original_title": "Stock Market Today: Dow Slips; Oracle Shares Rally After Earnings",
+      "title_zh": "今日股市：道琼斯指数下跌；甲骨文财报公布后股价上涨",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Asian Stocks Fall as Fed Rate-Hike Concerns, AI Jitters Weigh",
+      "url": "https://www.wsj.com/finance/stocks/asian-stocks-fall-as-fed-rate-hike-concerns-ai-jitters-weigh-5725dd92?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-15T05:53:00+00:00",
+      "tags": [
+        "科技与AI",
+        "利率与通胀"
+      ],
+      "original_title": "Asian Stocks Fall as Fed Rate-Hike Concerns, AI Jitters Weigh",
+      "title_zh": "由于美联储加息担忧和人工智能紧张情绪影响，亚洲股市下跌",
       "translation_status": "translated"
     }
   ],
@@ -251,7 +250,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/SPY/history/",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "QQQ",
@@ -259,7 +258,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/QQQ/history/",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "IWM",
@@ -267,7 +266,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/IWM/history/",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "RSP",
@@ -275,7 +274,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/RSP/history/",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "SOXX",
@@ -283,7 +282,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/SOXX/history/",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "GLD",
@@ -291,7 +290,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/GLD/history/",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "UUP",
@@ -299,7 +298,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/UUP/history/",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "^TNX",
@@ -307,7 +306,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/^TNX/history/",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "VIX",
@@ -315,7 +314,7 @@
       "ok": true,
       "message": null,
       "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-      "data_date": "2026-12-11"
+      "data_date": "2026-12-14"
     },
     {
       "name": "WSJ市场",

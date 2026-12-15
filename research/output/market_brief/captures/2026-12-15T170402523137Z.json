@@ -1,0 +1,369 @@
+{
+  "version": "market-context-v2",
+  "status": "partial",
+  "market_date": "2026-12-14",
+  "generated_at_utc": "2026-12-15T17:04:02.523137+00:00",
+  "valid_until": "2026-12-15T21:30:00+00:00",
+  "market_ready": true,
+  "assessment": {
+    "trend": "中期下行",
+    "short_term": "短期回撤",
+    "risk": "偏高",
+    "risk_reasons": [
+      "标普500近5日-3.3%"
+    ],
+    "technology": "科技走势未触发急跌观察线",
+    "summary": "中期下行，短期回撤。纳指100近5日-1.9%，标普500近5日-3.3%；科技走势未触发急跌观察线。"
+  },
+  "quotes": [
+    {
+      "symbol": "SPY",
+      "label": "标普500",
+      "date": "2026-12-14",
+      "fresh": true,
+      "close": 697.4299926757812,
+      "return_1d_pct": -1.1144331546502961,
+      "return_5d_pct": -3.2878527735304086,
+      "return_20d_pct": -7.548020574779213,
+      "distance_ma50_pct": -6.695182578206438,
+      "distance_ma200_pct": -4.894782013358434,
+      "drawdown_252_pct": -10.481463164055683,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/SPY/history/"
+    },
+    {
+      "symbol": "QQQ",
+      "label": "纳指100",
+      "date": "2026-12-14",
+      "fresh": true,
+      "close": 631.7999877929688,
+      "return_1d_pct": -1.369096184800167,
+      "return_5d_pct": -1.9187757493260515,
+      "return_20d_pct": -7.073206815713496,
+      "distance_ma50_pct": -7.946661374602792,
+      "distance_ma200_pct": -7.82058041730288,
+      "drawdown_252_pct": -16.83121263086954,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/QQQ/history/"
+    },
+    {
+      "symbol": "IWM",
+      "label": "美国小盘",
+      "date": "2026-12-14",
+      "fresh": true,
+      "close": 260.9200134277344,
+      "return_1d_pct": -0.8850851176697483,
+      "return_5d_pct": -3.8756222071368196,
+      "return_20d_pct": -5.9883240633746055,
+      "distance_ma50_pct": -4.965798032557467,
+      "distance_ma200_pct": -6.584271985047996,
+      "drawdown_252_pct": -14.254328012614792,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/IWM/history/"
+    },
+    {
+      "symbol": "RSP",
+      "label": "标普等权",
+      "date": "2026-12-14",
+      "fresh": true,
+      "close": 210.22999572753906,
+      "return_1d_pct": -0.7927931223337126,
+      "return_5d_pct": -3.4668027799050316,
+      "return_20d_pct": -4.94212685548211,
+      "distance_ma50_pct": -2.7942450368621086,
+      "distance_ma200_pct": 0.4375124427590693,
+      "drawdown_252_pct": -5.865761875301267,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/RSP/history/"
+    },
+    {
+      "symbol": "SOXX",
+      "label": "半导体",
+      "date": "2026-12-14",
+      "fresh": true,
+      "close": 129.36000061035156,
+      "return_1d_pct": -3.282242534316593,
+      "return_5d_pct": -1.8959502414894858,
+      "return_20d_pct": -13.355661107718564,
+      "distance_ma50_pct": -15.847067146453453,
+      "distance_ma200_pct": -20.20628523675676,
+      "drawdown_252_pct": -40.71331410617234,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/SOXX/history/"
+    },
+    {
+      "symbol": "GLD",
+      "label": "黄金ETF",
+      "date": "2026-12-14",
+      "fresh": true,
+      "close": 335.3599853515625,
+      "return_1d_pct": -1.5933633783877799,
+      "return_5d_pct": -3.1814825844171613,
+      "return_20d_pct": -5.651997795900298,
+      "distance_ma50_pct": -6.595213255465504,
+      "distance_ma200_pct": -15.356162241631965,
+      "drawdown_252_pct": -32.37346451317631,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/GLD/history/"
+    },
+    {
+      "symbol": "UUP",
+      "label": "美元ETF",
+      "date": "2026-12-14",
+      "fresh": true,
+      "close": 30.299999237060547,
+      "return_1d_pct": 0.430888831414844,
+      "return_5d_pct": 1.2362142603145276,
+      "return_20d_pct": 2.711861820544237,
+      "distance_ma50_pct": 3.178438221091051,
+      "distance_ma200_pct": 6.993222764731444,
+      "drawdown_252_pct": 0.0,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/UUP/history/"
+    },
+    {
+      "symbol": "^TNX",
+      "label": "美债10年收益率",
+      "date": "2026-12-14",
+      "fresh": true,
+      "close": 4.859000205993652,
+      "return_1d_pct": -0.4914948088418081,
+      "return_5d_pct": -2.897681365111171,
+      "return_20d_pct": -5.723702184560042,
+      "distance_ma50_pct": -3.4429819125813332,
+      "distance_ma200_pct": 4.0809903944412085,
+      "drawdown_252_pct": -8.510632184991628,
+      "change_5d_bp": -14.499998092651367,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/^TNX/history/"
+    }
+  ],
+  "vix": {
+    "date": "2026-12-14",
+    "close": 24.61,
+    "change_5d_pct": 5.803955288048135,
+    "prior252_percentile": 90.47619047619048,
+    "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "excluded_non_session_rows": 16
+  },
+  "breadth_relative_20d_pp": 2.605893719297103,
+  "translation_complete": true,
+  "news": [
+    {
+      "title": "Oracle Earnings Give Nasdaq a Lift",
+      "url": "https://www.wsj.com/finance/stocks/u-s-futures-rise-ahead-of-inflation-data-fc906bb6?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-15T15:05:00+00:00",
+      "tags": [
+        "科技与AI",
+        "市场与风险"
+      ],
+      "original_title": "Oracle Earnings Give Nasdaq a Lift",
+      "title_zh": "甲骨文盈利提振纳斯达克指数",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Crypto Crumbles as U.S. Rate-Rise Bets Hit Sentiment",
+      "url": "https://www.wsj.com/finance/currencies/crypto-crumbles-as-u-s-rate-rise-bets-hit-sentiment-20a86818?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-15T15:00:00+00:00",
+      "tags": [
+        "利率与通胀"
+      ],
+      "original_title": "Crypto Crumbles as U.S. Rate-Rise Bets Hit Sentiment",
+      "title_zh": "美国加息押注打击市场情绪，加密货币崩溃",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Stock Market Today: Dow Slips; Oracle Shares Rally After Earnings",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-15-2026?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-15T09:54:37+00:00",
+      "tags": [
+        "市场与风险"
+      ],
+      "original_title": "Stock Market Today: Dow Slips; Oracle Shares Rally After Earnings",
+      "title_zh": "今日股市：道琼斯指数下跌；甲骨文财报公布后股价上涨",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Asian Stocks Fall as Fed Rate-Hike Concerns, AI Jitters Weigh",
+      "url": "https://www.wsj.com/finance/stocks/asian-stocks-fall-as-fed-rate-hike-concerns-ai-jitters-weigh-5725dd92?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-15T05:53:00+00:00",
+      "tags": [
+        "科技与AI",
+        "利率与通胀"
+      ],
+      "original_title": "Asian Stocks Fall as Fed Rate-Hike Concerns, AI Jitters Weigh",
+      "title_zh": "由于美联储加息担忧和人工智能紧张情绪影响，亚洲股市下跌",
+      "translation_status": "translated"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-18",
+      "time_utc": null,
+      "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+      "original_title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+      "source": "BEA经济数据",
+      "url": "https://www.bea.gov/news/schedule",
+      "timing_note": "官方发布日期；具体时间查看原日历",
+      "title_zh": "2026 年第 3 季度美国国际交易和投资头寸",
+      "translation_status": "translated"
+    },
+    {
+      "date": "2026-12-23",
+      "time_utc": null,
+      "title": "GDP发布",
+      "original_title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "source": "BEA经济数据",
+      "url": "https://www.bea.gov/news/schedule",
+      "timing_note": "官方发布日期；具体时间查看原日历",
+      "title_zh": "GDP发布",
+      "translation_status": "original_zh"
+    },
+    {
+      "date": "2026-12-23",
+      "time_utc": null,
+      "title": "个人收入与支出（含PCE）",
+      "original_title": "Personal Income and Outlays, November 2026",
+      "source": "BEA经济数据",
+      "url": "https://www.bea.gov/news/schedule",
+      "timing_note": "官方发布日期；具体时间查看原日历",
+      "title_zh": "个人收入与支出（含PCE）",
+      "translation_status": "original_zh"
+    }
+  ],
+  "calendar_complete": false,
+  "sources": [
+    {
+      "name": "SPY",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/SPY/history/",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "QQQ",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/QQQ/history/",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "IWM",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/IWM/history/",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "RSP",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/RSP/history/",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "SOXX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/SOXX/history/",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "GLD",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/GLD/history/",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "UUP",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/UUP/history/",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "^TNX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/^TNX/history/",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "VIX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "data_date": "2026-12-14"
+    },
+    {
+      "name": "WSJ市场",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "data_date": null
+    },
+    {
+      "name": "MarketWatch",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "data_date": null
+    },
+    {
+      "name": "美联储政策",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "data_date": null
+    },
+    {
+      "name": "美联储会议",
+      "kind": "calendar",
+      "ok": true,
+      "message": null,
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "data_date": null
+    },
+    {
+      "name": "BEA经济数据",
+      "kind": "calendar",
+      "ok": true,
+      "message": null,
+      "url": "https://www.bea.gov/news/schedule",
+      "data_date": null
+    },
+    {
+      "name": "BLS经济数据",
+      "kind": "calendar",
+      "ok": false,
+      "message": "来源暂不可读取（HTTP 403）",
+      "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+      "data_date": null
+    }
+  ],
+  "note": "规则描述已发生的收盘状态，不预测下一日方向；新闻按主题和时间筛选，不是AI解读，不参与现网买卖。"
+}

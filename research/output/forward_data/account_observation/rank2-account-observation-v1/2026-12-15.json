@@ -1,0 +1,156 @@
+{
+  "recorded_at_utc": "2026-12-16T14:25:00.462377+00:00",
+  "previous_sha256": "5b0bf2ae756c5ab19da2ad1af7299e0228f8a4e3a97cabfdb9b8bd24d0d0829c",
+  "signal_before_next_open": true,
+  "next_open_utc": "2026-12-16T14:30:00+00:00",
+  "fills_linked_to_prior_plan": false,
+  "fills_match_prior_plan": true,
+  "payload": {
+    "data_date": "2026-12-15",
+    "cash_usd": 7373.64219166636,
+    "equity_usd": 37770.091865631475,
+    "positions": {
+      "TQQQ": {
+        "quantity": 140.25649707292092,
+        "lots": 3,
+        "cost_hkd": 52650.0,
+        "market_value_hkd": 47067.23025137308,
+        "pnl_hkd": -5582.769748626913,
+        "profit_pct": -10.603551279443323,
+        "first_buy_date": "2026-11-18",
+        "holding_days": 27,
+        "last_buy_price": 45.27738672175882,
+        "selling": false,
+        "last_buy_date": "2026-12-15",
+        "last_sell_date": null,
+        "exit_armed": false,
+        "sold_lots": 0,
+        "peak_price": 53.77378151605288
+      },
+      "GDXU": {
+        "quantity": 108.12477566593898,
+        "lots": 4,
+        "cost_hkd": 70200.0,
+        "market_value_hkd": 43948.17799126684,
+        "pnl_hkd": -26251.822008733154,
+        "profit_pct": -37.39575784719822,
+        "first_buy_date": "2026-10-06",
+        "holding_days": 70,
+        "last_buy_price": 68.67999932023814,
+        "selling": false,
+        "last_buy_date": "2026-11-02",
+        "last_sell_date": null,
+        "exit_armed": false,
+        "sold_lots": 0,
+        "peak_price": 109.14999996056235
+      },
+      "TECL": {
+        "quantity": 76.56980582901645,
+        "lots": 4,
+        "cost_hkd": 70200.0,
+        "market_value_hkd": 54115.7647234498,
+        "pnl_hkd": -16084.235276550198,
+        "profit_pct": -22.912016063461827,
+        "first_buy_date": "2026-11-17",
+        "holding_days": 28,
+        "last_buy_price": 106.61695573092797,
+        "selling": false,
+        "last_buy_date": "2026-12-08",
+        "last_sell_date": null,
+        "exit_armed": false,
+        "sold_lots": 0,
+        "peak_price": 129.5478054285719
+      },
+      "EDC": {
+        "quantity": 105.04382324693275,
+        "lots": 2,
+        "cost_hkd": 35100.0,
+        "market_value_hkd": 32856.26084077502,
+        "pnl_hkd": -2243.7391592249737,
+        "profit_pct": -6.392419257051207,
+        "first_buy_date": "2026-11-19",
+        "holding_days": 26,
+        "last_buy_price": 38.70694580619947,
+        "selling": false,
+        "last_buy_date": "2026-11-25",
+        "last_sell_date": null,
+        "exit_armed": false,
+        "sold_lots": 0,
+        "peak_price": 52.444904563672274
+      },
+      "UGL": {
+        "quantity": 214.90493233210037,
+        "lots": 4,
+        "cost_hkd": 70200.0,
+        "market_value_hkd": 59104.87365006316,
+        "pnl_hkd": -11095.126349936843,
+        "profit_pct": -15.805023290508323,
+        "first_buy_date": "2026-10-06",
+        "holding_days": 70,
+        "last_buy_price": 38.81999964269426,
+        "selling": false,
+        "last_buy_date": "2026-11-17",
+        "last_sell_date": null,
+        "exit_armed": false,
+        "sold_lots": 0,
+        "peak_price": 46.45000070056348
+      }
+    },
+    "fills": [
+      {
+        "date": "2026-12-15",
+        "signal_date": "2026-12-14",
+        "symbol": "TQQQ",
+        "side": "buy",
+        "reason": "恐惧区内再跌后加仓",
+        "score": -28.290508227758654,
+        "price": 45.27738672175882,
+        "quantity": 49.64403669242802,
+        "gross_hkd": 17532.467532467534,
+        "fee_hkd": 17.53246753246585,
+        "realized_pnl_hkd": 0.0,
+        "position_quantity": 140.25649707292092,
+        "position_lots": 3,
+        "position_cost_hkd": 52650.0,
+        "cash_hkd": 57514.40909499761,
+        "portfolio_positions": {
+          "TQQQ": {
+            "quantity": 140.25649707292092,
+            "lots": 3,
+            "market_value_hkd": 49533.49173403702
+          },
+          "GDXU": {
+            "quantity": 108.12477566593898,
+            "lots": 4,
+            "market_value_hkd": 44319.26220382024
+          },
+          "TECL": {
+            "quantity": 76.56980582901645,
+            "lots": 4,
+            "market_value_hkd": 56645.75667818031
+          },
+          "EDC": {
+            "quantity": 105.04382324693275,
+            "lots": 2,
+            "market_value_hkd": 33513.55037997533
+          },
+          "UGL": {
+            "quantity": 214.90493233210037,
+            "lots": 4,
+            "market_value_hkd": 58518.18318558436
+          }
+        },
+        "equity_at_open_hkd": 300044.6532765949
+      }
+    ],
+    "trades_sha256": "30ee441abae8e8a6e35f7c65efadc749c7fe506b5b18be0c41862f462c665a01",
+    "next_open_plan": {
+      "signal_date": "2026-12-15",
+      "next_open_date": "2026-12-16",
+      "actions": []
+    },
+    "benchmark_usd": 21044.64701481956,
+    "source_manifest_sha256": "6de6165947bd3ff3f5e833aba16552ddac1eb589dc88adf9bd016d21f49b74cb"
+  },
+  "sha256": "0337aa037a962f950cdb0375dedda170d5d3db6888e537687b00919619280b7d"
+}

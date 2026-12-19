@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "started_at": "2026-12-18T02:45:57.645966+00:00",
-  "completed_at": "2026-12-18T02:46:10.149684+00:00",
-  "data_date": "2026-12-17",
+  "started_at": "2026-12-19T02:41:58.597165+00:00",
+  "completed_at": "2026-12-19T02:42:05.138353+00:00",
+  "data_date": "2026-12-18",
   "observation_version": "rank2-account-observation-v1",
-  "recorded_at_utc": "2026-12-18T02:46:10.563056+00:00",
+  "recorded_at_utc": "2026-12-19T02:42:05.357727+00:00",
   "signal_before_next_open": true
 }

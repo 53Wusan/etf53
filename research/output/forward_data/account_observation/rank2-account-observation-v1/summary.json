@@ -1,6 +1,6 @@
 {
   "version": "rank2-account-observation-v1",
-  "data_date": "2026-12-17",
+  "data_date": "2026-12-18",
   "activation_date": "2026-10-06",
   "initial_usd": 45000.0,
   "rule": {
@@ -42,11 +42,11 @@
     "TQQQ": 0.3,
     "SOXL": 0.3
   },
-  "benchmark_return_pct": -44.06996471432703,
+  "benchmark_return_pct": -42.28126062645535,
   "benchmark_drawdown_pct": -54.72752054722583,
-  "strategy_return_pct": -7.404507135766369,
+  "strategy_return_pct": -6.628489178565378,
   "strategy_drawdown_pct": -23.83281062825239,
-  "mean_exposure_pct": 52.5900461634538,
+  "mean_exposure_pct": 53.153458262930236,
   "fees_usd": 56.836072669926175,
   "curve": [
     {
@@ -360,14 +360,20 @@
       "benchmark_usd": 25168.515878552837,
       "equity_usd": 41667.97178890514,
       "cash_usd": 7373.64219166636
+    },
+    {
+      "date": "2026-12-18",
+      "benchmark_usd": 25973.43271809509,
+      "equity_usd": 42017.17986964558,
+      "cash_usd": 7373.64219166636
     }
   ],
   "by_symbol": [
     {
       "symbol": "TQQQ",
       "realized_usd": 0.0,
-      "floating_usd": 488.58284740851286,
-      "total_usd": 488.58284740851286,
+      "floating_usd": 821.6335433580016,
+      "total_usd": 821.6335433580016,
       "fees_usd": 6.743256743256097,
       "buys": 3,
       "sells": 0
@@ -382,15 +388,6 @@
       "sells": 1
     },
     {
-      "symbol": "EDC",
-      "realized_usd": 0.0,
-      "floating_usd": 344.35030574067696,
-      "total_usd": 344.35030574067696,
-      "fees_usd": 4.495504495504065,
-      "buys": 2,
-      "sells": 0
-    },
-    {
       "symbol": "FAS",
       "realized_usd": 292.7866057511401,
       "floating_usd": 0.0,
@@ -398,6 +395,24 @@
       "fees_usd": 4.793084185440861,
       "buys": 1,
       "sells": 1
+    },
+    {
+      "symbol": "TECL",
+      "realized_usd": 0.0,
+      "floating_usd": 279.9885184077411,
+      "total_usd": 279.9885184077411,
+      "fees_usd": 8.99100899100813,
+      "buys": 4,
+      "sells": 0
+    },
+    {
+      "symbol": "EDC",
+      "realized_usd": 0.0,
+      "floating_usd": 219.0018198995931,
+      "total_usd": 219.0018198995931,
+      "fees_usd": 4.495504495504065,
+      "buys": 2,
+      "sells": 0
     },
     {
       "symbol": "DFEN",
@@ -409,19 +424,10 @@
       "sells": 2
     },
     {
-      "symbol": "TECL",
-      "realized_usd": 0.0,
-      "floating_usd": -180.06071091444392,
-      "total_usd": -180.06071091444392,
-      "fees_usd": 8.99100899100813,
-      "buys": 4,
-      "sells": 0
-    },
-    {
       "symbol": "UGL",
       "realized_usd": 0.0,
-      "floating_usd": -1428.899244107054,
-      "total_usd": -1428.899244107054,
+      "floating_usd": -1669.5927679957877,
+      "total_usd": -1669.5927679957877,
       "fees_usd": 8.99100899100813,
       "buys": 4,
       "sells": 0
@@ -429,8 +435,8 @@
     {
       "symbol": "GDXU",
       "realized_usd": 0.0,
-      "floating_usd": -3179.643600888913,
-      "total_usd": -3179.643600888913,
+      "floating_usd": -3257.493435690324,
+      "total_usd": -3257.493435690324,
       "fees_usd": 8.99100899100813,
       "buys": 4,
       "sells": 0
@@ -440,9 +446,9 @@
   "audit": {
     "started_at_utc": "2026-10-13T18:24:09.599525+00:00",
     "first_data_date": "2026-10-12",
-    "recorded_sessions": 46,
+    "recorded_sessions": 47,
     "late_signals": 2,
-    "confirmed_publications": 45,
+    "confirmed_publications": 46,
     "late_publications": 2,
     "missing_sessions": [
       "2026-12-01",
@@ -450,43 +456,43 @@
     ],
     "unverified_fill_sessions": 1,
     "latest": {
-      "recorded_at_utc": "2026-12-18T02:46:10.563056+00:00",
-      "previous_sha256": "bffb89c9f2732b2a4943f71bbb841dd5e39a1ee4056e85e9ce24d62815418e69",
+      "recorded_at_utc": "2026-12-19T02:42:05.357727+00:00",
+      "previous_sha256": "6f3ceb2dbe56230f9df323ff6cc9e3e605ba1f9ab0604cfb7f99b61cdb7e084f",
       "signal_before_next_open": true,
-      "next_open_utc": "2026-12-18T14:30:00+00:00",
+      "next_open_utc": "2026-12-21T14:30:00+00:00",
       "fills_linked_to_prior_plan": true,
       "fills_match_prior_plan": true,
       "payload": {
-        "data_date": "2026-12-17",
+        "data_date": "2026-12-18",
         "cash_usd": 7373.64219166636,
-        "equity_usd": 41667.97178890514,
+        "equity_usd": 42017.17986964558,
         "positions": {
           "TQQQ": {
             "quantity": 140.25649707292092,
             "lots": 3,
             "cost_hkd": 52650.0,
-            "market_value_hkd": 56460.9462097864,
-            "pnl_hkd": 3810.9462097864002,
-            "profit_pct": 7.238264406052042,
+            "market_value_hkd": 59058.74163819241,
+            "pnl_hkd": 6408.741638192412,
+            "profit_pct": 12.172348790488918,
             "first_buy_date": "2026-11-18",
-            "holding_days": 29,
+            "holding_days": 30,
             "last_buy_price": 45.27738672175882,
             "selling": false,
             "last_buy_date": "2026-12-15",
             "last_sell_date": null,
             "exit_armed": false,
             "sold_lots": 0,
-            "peak_price": 53.77378151605288
+            "peak_price": 53.98419111680384
           },
           "GDXU": {
             "quantity": 108.12477566593898,
             "lots": 4,
             "cost_hkd": 70200.0,
-            "market_value_hkd": 45398.77991306648,
-            "pnl_hkd": -24801.22008693352,
-            "profit_pct": -35.32937334321014,
+            "market_value_hkd": 44791.55120161547,
+            "pnl_hkd": -25408.44879838453,
+            "profit_pct": -36.19437150767026,
             "first_buy_date": "2026-10-06",
-            "holding_days": 72,
+            "holding_days": 73,
             "last_buy_price": 68.67999932023814,
             "selling": false,
             "last_buy_date": "2026-11-02",
@@ -499,11 +505,11 @@
             "quantity": 76.56980582901645,
             "lots": 4,
             "cost_hkd": 70200.0,
-            "market_value_hkd": 68795.52645486733,
-            "pnl_hkd": -1404.4735451326626,
-            "profit_pct": -2.000674565716043,
+            "market_value_hkd": 72383.91044358037,
+            "pnl_hkd": 2183.9104435803806,
+            "profit_pct": 3.1109835378637873,
             "first_buy_date": "2026-11-17",
-            "holding_days": 30,
+            "holding_days": 31,
             "last_buy_price": 106.61695573092797,
             "selling": false,
             "last_buy_date": "2026-12-08",
@@ -516,11 +522,11 @@
             "quantity": 105.04382324693275,
             "lots": 2,
             "cost_hkd": 35100.0,
-            "market_value_hkd": 37785.93238477728,
-            "pnl_hkd": 2685.9323847772803,
-            "profit_pct": 7.6522290164594775,
+            "market_value_hkd": 36808.214195216824,
+            "pnl_hkd": 1708.214195216826,
+            "profit_pct": 4.866707108879842,
             "first_buy_date": "2026-11-19",
-            "holding_days": 28,
+            "holding_days": 29,
             "last_buy_price": 38.70694580619947,
             "selling": false,
             "last_buy_date": "2026-11-25",
@@ -533,11 +539,11 @@
             "quantity": 214.90493233210037,
             "lots": 4,
             "cost_hkd": 70200.0,
-            "market_value_hkd": 59054.58589596498,
-            "pnl_hkd": -11145.414104035022,
-            "profit_pct": -15.876658267856158,
+            "market_value_hkd": 57177.176409632855,
+            "pnl_hkd": -13022.823590367143,
+            "profit_pct": -18.55103075550876,
             "first_buy_date": "2026-10-06",
-            "holding_days": 72,
+            "holding_days": 73,
             "last_buy_price": 38.81999964269426,
             "selling": false,
             "last_buy_date": "2026-11-17",
@@ -550,14 +556,14 @@
         "fills": [],
         "trades_sha256": "30ee441abae8e8a6e35f7c65efadc749c7fe506b5b18be0c41862f462c665a01",
         "next_open_plan": {
-          "signal_date": "2026-12-17",
-          "next_open_date": "2026-12-18",
+          "signal_date": "2026-12-18",
+          "next_open_date": "2026-12-21",
           "actions": []
         },
-        "benchmark_usd": 25168.515878552837,
-        "source_manifest_sha256": "c0728496724add2f4e9a6a1b082f38a7198264eb5e6a601624f172f9bbbca8e6"
+        "benchmark_usd": 25973.43271809509,
+        "source_manifest_sha256": "d97b8d772d64c5e2f45c5b6b90c860dd902a5185fb4d122e19db3b8bce0f0347"
       },
-      "sha256": "6f3ceb2dbe56230f9df323ff6cc9e3e605ba1f9ab0604cfb7f99b61cdb7e084f"
+      "sha256": "b81e7fd3de7812a9b9114e14c8093e7f16d4165e40c061de8a89d00c8064b1e7"
     },
     "records": [
       {
@@ -2411,10 +2417,31 @@
         "fills_linked_to_prior_plan": true,
         "fills_match_prior_plan": true,
         "fill_count": 0,
-        "publication": null,
+        "publication": {
+          "data_date": "2026-12-17",
+          "record_sha256": "6f3ceb2dbe56230f9df323ff6cc9e3e605ba1f9ab0604cfb7f99b61cdb7e084f",
+          "published_at_utc": "2026-12-18T02:47:45.420037+00:00",
+          "github_run_url": "https://github.com/53Wusan/etf53/actions/runs/50211830307",
+          "sha256": "ea21c6f6d2f7de09f976ead8f26e0e00b9d2433677718b4183014857a723e3ab",
+          "before_next_open": true
+        },
         "next_open_plan": {
           "signal_date": "2026-12-17",
           "next_open_date": "2026-12-18",
+          "actions": []
+        }
+      },
+      {
+        "data_date": "2026-12-18",
+        "recorded_at_utc": "2026-12-19T02:42:05.357727+00:00",
+        "signal_before_next_open": true,
+        "fills_linked_to_prior_plan": true,
+        "fills_match_prior_plan": true,
+        "fill_count": 0,
+        "publication": null,
+        "next_open_plan": {
+          "signal_date": "2026-12-18",
+          "next_open_date": "2026-12-21",
           "actions": []
         }
       }
@@ -2429,10 +2456,10 @@
     "execution_data_refresh.py": "094ece8a9c626e5442ca0dfa0a41a1b756cb1397847e248e316e369eaeda4e70",
     "account_observation.py": "a026a5e1f787aefcd7041177e3e215f94a9b4f0e5461b05d86d5c53ca6ff661f"
   },
-  "valid_until": "2026-12-18T21:30:00+00:00",
+  "valid_until": "2026-12-21T21:30:00+00:00",
   "run": {
     "status": "calculation_and_recording_ok",
-    "captured_at_utc": "2026-12-18T02:46:11.017426+00:00",
-    "github_run_url": "https://github.com/53Wusan/etf53/actions/runs/50211830307"
+    "captured_at_utc": "2026-12-19T02:42:05.612799+00:00",
+    "github_run_url": "https://github.com/53Wusan/etf53/actions/runs/50433125103"
   }
 }

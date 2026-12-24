@@ -6,7 +6,7 @@ import './paired.css'
 type Key = 'K35'|'A5'|'legacy'
 type Order = { symbol:string; side:string; reason:string; amount?:number; date?:string }
 type View = { nav:number; cash:number; allocation:number; moving:boolean; actions:Order[]
-  rows:{symbol:string; lots:number; value:number; cost:number; first?:string; armed?:boolean; selling?:boolean}[]
+  rows:{symbol:string; lots:number; value:number; cost:number; first?:string; inherited?:boolean; daysLeft?:number; drop?:number; armed?:boolean; selling?:boolean}[]
   signal?:{avg:number; last:number; on:boolean} }
 type Desk = { day:string; next:string; slot:number; opening:string; ok:boolean
   views:Record<Key,View>; trades:Record<Key,Order[]>
@@ -46,7 +46,7 @@ function Compare({d}:{d:Desk}){
 }
 function Rules(){
   return <section><h2>先接手旧仓，再分两路</h2>
-    <p>两套都继承 12 月 23 日收盘的五只持仓、成本、买入时间和保护状态。现金和后续卖出回款先补趋势仓，达到当时净值一半后停止划转。不会为切换强卖。</p>
+    <p>两套都继承 2026 年 12 月 23 日收盘的五只持仓、成本、买入时间和保护状态。现金和后续卖出回款先补趋势仓，达到当时净值一半后停止划转。不会为切换强卖。</p>
     <h3>分批仓 · 跌下来分次买</h3>
     <p>TQQQ、FAS、GDXU、CURE、TECL、UPRO、EDC、UGL 里先看评分最低的。首次 ≤ 10，补仓需 ≤ 0、比上笔买价至少跌 5% 且间隔满 3 天。最多五只，每只四笔。每笔用分批仓净值的 9%，20 日年化波动超过 40% 时按比例缩小。</p>
     <p>评分 ≥ 20 或浮盈达到 50% 启动保护。从高点回落 10% 先卖最早一笔，后续仍满足条件且上次卖出已满一天再卖。首次买入满 150 天逐笔退出。卖出期间不补仓，清仓满 7 天才能重买。</p>
@@ -60,7 +60,7 @@ function Rules(){
 export default function PairedDesk(){
   const {pathname}=useLocation()
   const [params,setParams]=useSearchParams()
-  const k=keys.find(x=>x===params.get('book'))??'K35'
+  const k=pathname==='/research' ? keys.find(x=>x===params.get('book'))??'K35' : 'K35'
   const [data,setData]=useState<Desk>()
   const [error,setError]=useState(false)
   const [now,tick]=useState(()=>Date.now())
@@ -82,31 +82,44 @@ export default function PairedDesk(){
   const v=data?.views[k]
   const expired=data && now>=Date.parse(data.opening)
   const ready=data?.ok&&!expired&&!error
-  const query='?book='+k
+  const inherited=v?.rows.filter(p=>p.inherited)??[]
   return <div className="paired">
-    <div className="pd-top"><div><h1>{compare?'策略对比':method?'计算说明':account?'模拟持仓':'今日计划'}</h1>
+    <div className="pd-top"><div><h1>{compare?'策略对比':method?'计算说明':account?'K35 模拟持仓':'今日计划'}</h1>
       <small>{data?'美东 '+data.day+' 收盘 · 美元':'仅模拟 · 美元'}</small></div>
       <button onClick={()=>reload(x=>x+1)}>刷新数据</button></div>
     {error&&<p className="pd-alert" role="alert">读取失败，计划暂停。请刷新后核对。</p>}
-    {method?<Rules/>:!data||!v?(!error&&<p role="status">正在核对持仓与行情…</p>):compare?<Compare d={data}/>:<>
-      <div className="pd-tabs">{keys.map(x=><button key={x} aria-pressed={x===k} onClick={()=>setParams({book:x})}><b>{names[x]}</b><small>{roles[x]}</small></button>)}</div>
-      {!account&&<section className="pd-plan">
+    {method?<Rules/>:!data||!v?(!error&&<p role="status">正在核对持仓与行情…</p>):<>
+      {compare&&<><Compare d={data}/><h2>查看各组模拟持仓</h2>
+      <div className="pd-tabs">{keys.map(x=><button key={x} aria-pressed={x===k} onClick={()=>setParams({book:x})}><b>{names[x]}</b><small>{roles[x]}</small></button>)}</div></>}
+      {!account&&!compare&&<section className="pd-plan">
         <div className="pd-label">{names[k]} · {roles[k]}　/　美东 {data.next} 开盘</div>
         <h2 aria-live="polite">{!ready?(!data.ok||error?'暂停显示计划':'已过开盘，等待新收盘'):v.actions.length?v.actions.length+' 笔模拟操作':'本次不买不卖'}</h2>
         {ready?<><Orders items={v.actions}/>{!v.actions.length&&<p>{data.history.length===1?'沿用切换前的空计划。新规则从下一次完整收盘开始判断。':'本次没有符合条件且有资金可执行的调整。'}</p>}</>:<p>以下为最近一次记录。下一份计划通过行情校验后显示。</p>}
         <small>{k==='K35'?'仅供核对 · 未连接券商':'仅作对照 · 不进入主计划'}</small>
       </section>}
-      <section><div className="pd-stat"><div><small>模拟总资产</small><strong>{usd(v.nav)}</strong></div><div><small>现金 · {pct(v.cash/v.nav)}</small><strong>{usd(v.cash)}</strong></div></div>
+      <section>
+        {compare&&<><h2>{names[k]} · {roles[k]}</h2><p>对比数据仅供研究，首页和提醒始终采用当前主策略。</p></>}
+        <div className="pd-stat"><div><small>模拟总资产</small><strong>{usd(v.nav)}</strong></div><div><small>现金 · {pct(v.cash/v.nav)}</small><strong>{usd(v.cash)}</strong></div></div>
         {k!=='legacy'&&<><div className="pd-track"><i style={{width:pct(v.allocation)}}/></div>
           <div className="pd-top"><b>趋势仓 {pct(v.allocation)}</b><span>分批仓 {pct(1-v.allocation)}</span></div>
-          <p>{v.moving?'过渡中 · 趋势仓含预留现金。旧仓按规则退出，回款逐步补到 50%。':'已完成划转，两仓独立运行。'}</p>
+          <p>{v.moving?'过渡中 · 趋势仓含预留现金。旧仓按新卖点逐笔退出，回款优先补趋势仓到 50%。':'已完成划转，两仓独立运行。'}</p>
+          {v.moving&&<small>还需划转约 {usd(Math.max(0,v.nav*(.5-v.allocation)))} · 随净值变化</small>}
           {v.signal&&<p>SOXX {v.signal.last.toFixed(2)}，{v.signal.on?'高于':'不高于'} {k==='K35'?100:125} 日均线 {v.signal.avg.toFixed(2)}。下一开盘为当月第 {data.slot} 个交易日。</p>}</>}
-        <div className="pd-top"><h2>持仓 · {v.rows.length} 只</h2><Link to={(account?'/':'/account')+query}>{account?'查看计划':'查看成交'} →</Link></div>
-        {v.rows.map(p=><div className="pd-line" key={p.symbol}><div><Link to={'/market?symbol='+p.symbol}>{p.symbol}</Link> · {p.lots} {p.first?'笔':'份'}<small>{p.first??'趋势仓'} {p.selling?'退出中':p.armed?'保护中':''}</small></div>
+        <div className="pd-top"><h2>持仓 · {v.rows.length} 只</h2>{!compare&&<Link to={account?'/':'/account'}>{account?'查看计划':'查看成交'} →</Link>}</div>
+        {v.rows.map(p=><div className="pd-line" key={p.symbol}><div><Link to={'/market?symbol='+p.symbol}>{p.symbol}</Link> · {p.lots} {p.first?'笔':'份'}<small>{p.inherited?'接手 · ':''}{p.first??'趋势仓'} {p.selling?'退出中':p.armed?'保护中':''}</small></div>
           <div><b>{usd(p.value)}</b><small>浮盈亏 {pct(p.value/p.cost-1)}</small></div></div>)}
       </section>
-      {account&&<section><h2>模拟成交记录</h2><p>2026-12-23 及以前沿用原账户。金额按成交额列示，未扣费用。</p><Orders items={[...data.trades[k]].reverse()}/></section>}
-      <div className="pd-top"><Link to="/research">比较收益与回撤 →</Link><Link to="/method">买卖规则 →</Link></div>
+      {!compare&&inherited.length>0&&<section>
+        <h2>旧仓怎么处理</h2>
+        <p>保留原买入日、成本和高点。满足 K35 卖点时，先卖最早买的那一笔。满 150 天后逐笔退出，不从切换日重新计时。</p>
+        {inherited.map(p=><div className="pd-line" key={p.symbol}>
+          <div><b>{p.symbol}</b><small>{p.armed?'已启动保护':'等待保护条件'}{p.drop!=null?' · 从高点回落 '+pct(p.drop):''}</small></div>
+          <b>{p.daysLeft===0?'已满 150 天':'距到期 '+p.daysLeft+' 天'}</b>
+        </div>)}
+        <p>按收盘日计算，天数为自然日。评分达到 20 或浮盈达到 50% 才启动保护，启动后从高点回落达到 10% 可提前卖出。趋势仓收到回款后仍要等检查日和买入信号。</p>
+      </section>}
+      {(account||compare)&&<section><h2>模拟成交记录</h2><p>2026-12-23 及以前沿用原账户。金额按成交额列示，未扣费用。</p><Orders items={[...data.trades[k]].reverse()}/></section>}
+      <div className="pd-top">{compare?<Link to="/">返回主计划 →</Link>:<Link to="/research">比较收益与回撤 →</Link>}<Link to="/method">买卖规则 →</Link></div>
     </>}
   </div>
 }

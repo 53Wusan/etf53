@@ -267,6 +267,15 @@ def publish(root, account):
         trades[name] = prior+trades[name]
     trades["legacy"] = legacy
     data = {k: v for k, v in current.items() if k != "books"}
+    for name in RULES:
+        book = current["books"][name]
+        for row in data["views"][name]["rows"]:
+            s = row["symbol"]
+            if s in book["core"] and row["first"] <= START:
+                p = book["core"][s]
+                age = (date.fromisoformat(current["day"])-date.fromisoformat(p["first"])).days
+                close = row["value"]/sum(q for q, _ in p["lots"])
+                row.update(inherited=True, daysLeft=max(0, 150-age), drop=max(0., 1-close/p["peak"]))
     data.update(ok=bool(ok), history=history, trades=trades)
     if not ok:
         for v in data["views"].values():

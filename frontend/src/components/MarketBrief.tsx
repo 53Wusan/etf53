@@ -28,14 +28,15 @@ export default function MarketBrief({ revision }: { revision: number }) {
     let account: Account | null = null
     try {
       if (staticDesk) {
-        const r = await fetch(import.meta.env.BASE_URL+'data/k35-report.json', {cache:'no-store'})
+        const r = await fetch(import.meta.env.BASE_URL+'data/a5-report.json', {cache:'no-store'})
         if (!r.ok) throw Error()
-        const main: Account & {opening:string} = await r.json()
+        const main: Account & {opening:string;primary:string} = await r.json()
+        if(main.primary!=='A5') throw Error()
         if (!(Date.now()<Date.parse(main.opening)) || main.data_date!==brief.market_date) main.next_open_plan=null
         account=main
       } else account = await api<Account>('/account')
     } catch { /* Explicitly marked as unavailable in copied text. */ }
-    const text = (staticDesk?'K35 主模拟\n':'')+morningReportText(brief, account)
+    const text = (staticDesk?'A5 主模拟\n':'')+morningReportText(brief, account)
     try {
       await navigator.clipboard.writeText(text)
       setCopyState('已复制，直接粘贴给凌分析')

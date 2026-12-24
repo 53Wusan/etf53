@@ -104,15 +104,18 @@ def run(root: Path, *, failure: bool = False, now: datetime | None = None) -> st
     receipt = root / "research/output/forward_data/feishu_receipts" / f"{catalog['cutoff']}-{target}.json"
     if receipt.exists():
         return "skipped: 该交易日已发送"
+    from app.services.paired_desk import PRIMARY
     paired = read("paired")
+    if paired.get("primary") != PRIMARY:
+        raise DeliveryError("网站和日报的主策略不一致，停止发送")
     if (not paired["ok"] or paired["day"] != catalog["cutoff"]
             or paired["next"] != account["next_open_plan"]["next_open_date"]):
-        raise DeliveryError("K35 计划与行情不同步")
+        raise DeliveryError(f"{PRIMARY} 计划与行情不同步")
     if now >= datetime.fromisoformat(paired["opening"]):
         return "skipped: 已开盘，计划失效"
     account = dict(account, buy_budget_usd=None,
-                   next_open_plan=dict(account["next_open_plan"], actions=paired["views"]["K35"]["actions"]))
-    text = daily_text(catalog, account, brief, now, site).replace("ETF日报", "ETF日报 · K35 主模拟")
+                   next_open_plan=dict(account["next_open_plan"], actions=paired["views"][PRIMARY]["actions"]))
+    text = daily_text(catalog, account, brief, now, site).replace("ETF日报", f"ETF日报 · {PRIMARY} 主模拟")
     send(url, secret, text)
     receipt.parent.mkdir(parents=True, exist_ok=True)
     receipt.write_text(json.dumps({"data_date": catalog["cutoff"], "sent_at_utc": now.isoformat(), "run_id": os.environ.get("GITHUB_RUN_ID"), "message_sha256": hashlib.sha256(text.encode()).hexdigest()}, indent=2), encoding="utf8")

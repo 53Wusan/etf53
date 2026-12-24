@@ -66,7 +66,8 @@ def test_only_success_creates_receipt_and_repeated_day_is_skipped(tmp_path, monk
     c, a, _ = samples()
     (public/'paired.json').write_text(json.dumps(dict(ok=True, day=c['cutoff'],
         next=a['next_open_plan']['next_open_date'], opening='2099-01-01T00:00:00+00:00',
-        views={'K35': {'actions': []}})))
+        primary='A5', views={'K35': {'actions': [dict(symbol='OLD',side='sell')]},
+                              'A5': {'actions': [dict(symbol='SOXL',side='buy',amount=1234.56)]}})))
     calls = []
     def failed(*args): raise f.DeliveryError('failed')
     monkeypatch.setattr(f, 'send', failed)
@@ -76,6 +77,8 @@ def test_only_success_creates_receipt_and_repeated_day_is_skipped(tmp_path, monk
     assert f.run(tmp_path, now=NOW).startswith('sent:')
     assert f.run(tmp_path, now=NOW).startswith('skipped:')
     assert len(calls) == 1
+    assert 'A5 主模拟' in calls[0][-1] and 'SOXL 拟买入' in calls[0][-1]
+    assert 'OLD' not in calls[0][-1] and '1,234.56' in calls[0][-1]
 
 
 def test_missing_secret_never_sends(monkeypatch, tmp_path):

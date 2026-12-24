@@ -2,9 +2,9 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 
 const Chart = lazy(()=>import('../components/DeskChart'))
 const series = [
-  ['K35','#304dc5'],['A5','#00816b'],['方案②','#9851ac'],['三只组合','#b05e07'],['四只等权','#576575'],
+  ['A5','#00816b'],['K35','#304dc5'],['方案②','#9851ac'],['三只组合','#b05e07'],['四只等权','#576575'],
 ]
-const ids = ['K35','A5','legacy','classic','equal']
+const ids = ['A5','K35','legacy','classic','equal']
 type WindowData = {dates:string[],curves:Record<string,number[]>}
 type History = {cutoff:string,initial:number,windows:Record<string,WindowData>}
 const pc=(n:number)=>(n>0?'+':'')+n.toFixed(2)+'%'
@@ -35,6 +35,7 @@ export default function HistoryCompare({revision,day}:{revision:number;day?:stri
   if(!data) return <p role="status">{fail?'五组行情尚未齐备，暂时无法绘制历史曲线。':'正在读取历史曲线…'}</p>
   const {dates,curves}=data.windows[years]
   const duration=(Date.parse(data.cutoff)-Date.parse(dates[0]))/86400000/365.2425
+  const solo=hidden.length===4&&!hidden.includes(2)
   const rows=ids.map(k=>stats(curves[k],data.initial,duration))
   const periods=dates.map((d,i)=>({y:d.slice(0,4),i})).filter(({y,i})=>dates[i+1]?.slice(0,4)!==y)
   function download(){
@@ -52,7 +53,7 @@ export default function HistoryCompare({revision,day}:{revision:number;day?:stri
       <div className="pd-top"><h2>五组历史表现</h2><small>回测 · 非实盘</small></div>
       <p>{dates[0]} 至 {data.cutoff} · {dates.length.toLocaleString()} 个交易日</p>
       <div className="hc-range">{[1,2,3,4,5].map(n=><button key={n} aria-pressed={years===n} onClick={()=>select(n)}>{n}年</button>)}</div>
-      <div className="hc-mode">{['累计收益','回撤'].map((label,i)=><button key={label} aria-pressed={risk===!!i} onClick={()=>toggle(!!i)}>{label}</button>)}</div>
+      <div className="hc-mode">{['累计收益','回撤'].map((label,i)=><button key={label} aria-pressed={risk===!!i} onClick={()=>toggle(!!i)}>{label}</button>)}<button style={{marginLeft:'auto'}} aria-pressed={solo} onClick={()=>hide(solo?[]:[0,1,3,4])}>{solo?'显示全部':'单看方案②'}</button></div>
       <div className="hc-key">{series.map(([name,color],i)=><button key={name} aria-pressed={!hidden.includes(i)}
         onClick={()=>hide(old=>old.includes(i)?old.filter(x=>x!==i):old.length===4?[]:[...old,i])}>
         <i style={{background:color}}/>{name}</button>)}</div>
@@ -60,11 +61,12 @@ export default function HistoryCompare({revision,day}:{revision:number;day?:stri
         animation:false, grid:{top:16,left:6,right:18,bottom:55,containLabel:true},
         tooltip:{trigger:'axis',confine:true,order:'valueDesc',valueFormatter:(v:unknown)=>pc(Number(v))},
         xAxis:{type:'category',data:dates,boundaryGap:false,axisLabel:{hideOverlap:true,formatter:(s:string)=>s.slice(2,7)}},
-        yAxis:{type:'value',axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#e5eaf2'}}},
+        yAxis:{type:'value',scale:solo,axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#e5eaf2'}}},
         dataZoom:[{type:'slider',height:21,bottom:10,showDetail:false,brushSelect:false}],
         series:series.map(([name,color],i)=>({name,type:'line' as const,showSymbol:false,
-          lineStyle:{color,width:i===0?2.6:1.7,type:i===4?'dashed' as const:'solid' as const},itemStyle:{color},data:hidden.includes(i)?[]:risk?rows[i].dd:rows[i].ret}))
+          lineStyle:{color,width:i===0||i===2?2.5:1.7,type:i===4?'dashed' as const:'solid' as const},itemStyle:{color},data:hidden.includes(i)?[]:risk?rows[i].dd:rows[i].ret}))
       }}/></Suspense>
+      {solo&&<p>方案②每笔固定 2,250 美元。净值上涨后，相同金额占比变小。只显示这一条曲线时纵轴随区间调整，表格仍列出全部组合。</p>}
       <small>点图例显示或隐藏曲线，拖动下方滑块放大区间。表格按完整所选年限统计。</small>
       <table><thead><tr><th>组合</th><th>累计收益</th><th>年化</th><th>最大回撤</th></tr></thead>
         <tbody>{rows.map((r,i)=><tr key={i}><th style={{color:series[i][1]}}>{series[i][0]}</th><td>{pc(r.total)}</td><td>{pc(r.cagr)}</td><td>{pc(r.risk)}</td></tr>)}</tbody>
@@ -79,6 +81,12 @@ export default function HistoryCompare({revision,day}:{revision:number;day?:stri
     <section><h2>两组买入持有对照</h2>
       <p><b>三只组合</b>　QLD 40% · TQQQ 30% · SOXL 30%</p>
       <p><b>四只等权</b>　TQQQ、UPRO、SOXL、UDOW 各 25%</p>
+      <p>每次切换年限都会重新买入。不同起点即使只差一年，也可能跨过一段大跌。下表按相同截止日对比两个组合的年化收益。</p>
+      <div className="hc"><table><thead><tr><th>起买日</th><th>三只组合</th><th>四只等权</th></tr></thead>
+      <tbody>{[1,2,3,4,5].map(n=>{
+        const w=data.windows[n], span=(Date.parse(data.cutoff)-Date.parse(w.dates[0]))/86400000/365.2425
+        return <tr key={n}><th>{w.dates[0]}</th>{['classic','equal'].map(id=><td key={id}>{pc(stats(w.curves[id],data.initial,span).cagr)}</td>)}</tr>
+      })}</tbody></table></div>
       <p>两组都在区间首日开盘买入，之后不再平衡。K35、A5 各用一半初始资金分批交易，另一半做趋势。方案②按原九只标的、每笔 2,250 美元、90 天退出规则回放。</p>
       <small>策略使用前收盘信号和次日复权开盘价。按每日收盘净值计算回撤，年化按实际跨度折算。未计税费、额外滑点及现金利息。历史筛选结果不代表未来收益。</small>
     </section>

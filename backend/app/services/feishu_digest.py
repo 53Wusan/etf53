@@ -77,6 +77,8 @@ def daily_text(catalog: dict, account: dict, brief: dict, now: datetime, site: s
             raise DeliveryError("存在未知操作方向，停止发送")
         side = "拟买入" if action["side"] == "buy" else "拟卖出"
         budget = f" ${account['buy_budget_usd']:,.0f}" if action["side"] == "buy" and account.get("buy_budget_usd") else ""
+        if action.get("amount"):
+            budget = f" 约 ${action['amount']:,.2f}"
         lines.append(f"{action['symbol']} {side}{budget}｜{action.get('reason', '按规则')[:80]}")
     lines.append(site)
     return "\n".join(lines)
@@ -97,11 +99,20 @@ def run(root: Path, *, failure: bool = False, now: datetime | None = None) -> st
     def read(name):
         return json.loads((public / f"{name}.json").read_text(encoding="utf8"))
     catalog, account, brief = read("catalog-rank2"), read("account"), read("market-brief")
-    text = daily_text(catalog, account, brief, now, site)
+
     target = hashlib.sha256(url.encode()).hexdigest()[:16]
     receipt = root / "research/output/forward_data/feishu_receipts" / f"{catalog['cutoff']}-{target}.json"
     if receipt.exists():
         return "skipped: 该交易日已发送"
+    paired = read("paired")
+    if (not paired["ok"] or paired["day"] != catalog["cutoff"]
+            or paired["next"] != account["next_open_plan"]["next_open_date"]):
+        raise DeliveryError("K35 计划与行情不同步")
+    if now >= datetime.fromisoformat(paired["opening"]):
+        return "skipped: 已开盘，计划失效"
+    account = dict(account, buy_budget_usd=None,
+                   next_open_plan=dict(account["next_open_plan"], actions=paired["views"]["K35"]["actions"]))
+    text = daily_text(catalog, account, brief, now, site).replace("ETF日报", "ETF日报 · K35 主模拟")
     send(url, secret, text)
     receipt.parent.mkdir(parents=True, exist_ok=True)
     receipt.write_text(json.dumps({"data_date": catalog["cutoff"], "sent_at_utc": now.isoformat(), "run_id": os.environ.get("GITHUB_RUN_ID"), "message_sha256": hashlib.sha256(text.encode()).hexdigest()}, indent=2), encoding="utf8")

@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <NavLink to="/" end>{staticDesk ? "今日" : "看板"}</NavLink>
           {staticDesk && <NavLink to="/account">持仓</NavLink>}
           {staticDesk && <NavLink to="/market">市场</NavLink>}
-          <NavLink to="/research">策略研究</NavLink>
+          <NavLink to="/research">{staticDesk ? "策略对比" : "策略研究"}</NavLink>
           <NavLink to="/method">计算说明</NavLink>
           {!staticDesk && <NavLink to="/portfolio">组合</NavLink>}
           {!staticDesk && <NavLink to="/trades">实盘记录</NavLink>}

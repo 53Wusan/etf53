@@ -4,6 +4,7 @@ import { ApiError, api, staticDesk } from './api'
 import Layout from './components/Layout'
 import LoginPage from './pages/LoginPage'
 
+const PairedDesk = lazy(() => import('./pages/PairedDesk'))
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'))
 const TradesPage = lazy(() => import('./pages/TradesPage'))
 const ResearchPage = lazy(() => import('./pages/ResearchPage'))
@@ -14,6 +15,11 @@ const ShadowPage = lazy(() => import('./pages/ShadowPage'))
 export default function App() {
   const location = useLocation()
   if (!staticDesk && location.pathname === '/login') return <Routes><Route path="/login" element={<LoginPage />} /></Routes>
+  if (staticDesk) return <Layout><Suspense fallback={<p role="status">核对收盘数据中…</p>}><Routes>
+    <Route path="/market" element={<ExecutionPage key="market" />} />
+    <Route path="/portfolio" element={<Navigate to="/account" replace />} />
+    <Route path="*" element={<PairedDesk />} />
+  </Routes></Suspense></Layout>
   return <AuthenticatedApp />
 }
 

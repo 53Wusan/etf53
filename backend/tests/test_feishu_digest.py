@@ -63,6 +63,10 @@ def test_only_success_creates_receipt_and_repeated_day_is_skipped(tmp_path, monk
     public = tmp_path/'frontend/public/data'; public.mkdir(parents=True)
     for name, value in zip(['catalog-rank2', 'account', 'market-brief'], samples()):
         (public/f'{name}.json').write_text(json.dumps(value), encoding='utf8')
+    c, a, _ = samples()
+    (public/'paired.json').write_text(json.dumps(dict(ok=True, day=c['cutoff'],
+        next=a['next_open_plan']['next_open_date'], opening='2099-01-01T00:00:00+00:00',
+        views={'K35': {'actions': []}})))
     calls = []
     def failed(*args): raise f.DeliveryError('failed')
     monkeypatch.setattr(f, 'send', failed)

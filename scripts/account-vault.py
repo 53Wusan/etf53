@@ -22,6 +22,8 @@ if args.mode == "unlock":
         (folder / f"{name}.json").write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf8")
 elif args.mode == "lock":
     data = {p.stem: json.loads(p.read_text(encoding="utf8")) for p in (folder/"config.json", folder/"shadow.json") if p.exists()}
+    from app.services.paired_desk import record
+    record(root, data["shadow"])
     vault.write_text(json.dumps(encrypt(data, password)), encoding="utf8")
 else:
     public = root / "frontend/public/data"
@@ -37,6 +39,8 @@ else:
     refresh = root / "research/output/forward_data/daily_update.json"
     if refresh.exists() and json.loads(refresh.read_text(encoding="utf8"))["status"] == "partial":
         shadow["next_open_plan"] = None
+    from app.services.paired_desk import publish
+    publish(root, shadow)
     (public/"account.json").write_text(json.dumps(shadow, ensure_ascii=False), encoding="utf8")
     (public/"desk.enc.json").unlink(missing_ok=True)
 print(f"Account data {args.mode} completed; credentials omitted")

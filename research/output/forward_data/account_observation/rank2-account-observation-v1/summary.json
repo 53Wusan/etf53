@@ -466,7 +466,7 @@
     "first_data_date": "2026-10-12",
     "recorded_sessions": 49,
     "late_signals": 2,
-    "confirmed_publications": 48,
+    "confirmed_publications": 49,
     "late_publications": 2,
     "missing_sessions": [
       "2026-12-01",
@@ -2499,7 +2499,14 @@
         "fills_linked_to_prior_plan": false,
         "fills_match_prior_plan": null,
         "fill_count": 0,
-        "publication": null,
+        "publication": {
+          "data_date": "2026-12-23",
+          "record_sha256": "c2513d7523060750543e2140a7ada8afcd7e643a09a4f5bb49a1704334cfb67e",
+          "published_at_utc": "2026-12-24T03:44:42.500838+00:00",
+          "github_run_url": "https://github.com/53Wusan/etf53/actions/runs/51502745769",
+          "sha256": "a203e1c6edadf7c8ab991546a3a5aba8d8f483676cfdabd6f9982dd5e28eac86",
+          "before_next_open": true
+        },
         "next_open_plan": {
           "signal_date": "2026-12-23",
           "next_open_date": "2026-12-24",
@@ -2520,7 +2527,7 @@
   "valid_until": "2026-12-24T18:30:00+00:00",
   "run": {
     "status": "calculation_and_recording_ok",
-    "captured_at_utc": "2026-12-24T03:43:30.372875+00:00",
-    "github_run_url": "https://github.com/53Wusan/etf53/actions/runs/51502745769"
+    "captured_at_utc": "2026-12-24T15:05:44.678789+00:00",
+    "github_run_url": "https://github.com/53Wusan/etf53/actions/runs/51610880750"
   }
 }

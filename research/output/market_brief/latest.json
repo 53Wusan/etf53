@@ -2,7 +2,7 @@
   "version": "market-context-v2",
   "status": "partial",
   "market_date": "2026-12-23",
-  "generated_at_utc": "2026-12-24T03:43:31.981851+00:00",
+  "generated_at_utc": "2026-12-24T15:05:46.612466+00:00",
   "valid_until": "2026-12-24T18:30:00+00:00",
   "market_ready": true,
   "assessment": {
@@ -40,7 +40,7 @@
       "return_5d_pct": 6.182414884524201,
       "return_20d_pct": 6.3221985093159905,
       "distance_ma50_pct": 0.6777332219409571,
-      "distance_ma200_pct": -1.309653489881979,
+      "distance_ma200_pct": -1.3096533582185432,
       "drawdown_252_pct": -10.691366295826676,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -56,7 +56,7 @@
       "return_5d_pct": 3.183252184088947,
       "return_20d_pct": 0.2665203687469253,
       "distance_ma50_pct": -1.7304350856165995,
-      "distance_ma200_pct": -4.217260530413547,
+      "distance_ma200_pct": -4.217260845267301,
       "drawdown_252_pct": -11.97628444965737,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -72,7 +72,7 @@
       "return_5d_pct": 3.787265142570062,
       "return_20d_pct": 1.3618778849090907,
       "distance_ma50_pct": 0.2187862270337737,
-      "distance_ma200_pct": 3.3543059858386126,
+      "distance_ma200_pct": 3.3543064007597323,
       "drawdown_252_pct": -2.890846855227358,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -88,7 +88,7 @@
       "return_5d_pct": 4.59661554607933,
       "return_20d_pct": 11.451892735296521,
       "distance_ma50_pct": -2.5781245703628164,
-      "distance_ma200_pct": -12.142490429289976,
+      "distance_ma200_pct": -12.142490202992418,
       "drawdown_252_pct": -34.30185696887925,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -155,53 +155,52 @@
   "translation_complete": true,
   "news": [
     {
-      "title": "Gold Falls; Prices May Remain Weighed by Elevated Yields",
-      "url": "https://www.wsj.com/finance/commodities-futures/gold-falls-prices-may-remain-weighed-by-elevated-yields-caa2030b?mod=rss_markets_main",
+      "title": "The stock market hasn’t bottomed yet. Here’s why I’m buying anyway.",
+      "url": "https://www.marketwatch.com/story/the-stock-market-hasnt-bottomed-yet-heres-why-im-buying-anyway-aa98ac39?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published_at_utc": "2026-12-24T13:15:00+00:00",
+      "tags": [
+        "市场与风险"
+      ],
+      "original_title": "The stock market hasn’t bottomed yet. Here’s why I’m buying anyway.",
+      "title_zh": "股市尚未见底。这就是我无论如何都要买的原因。",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Japanese Yen Falls as Fed Rate-Rise Bets Outpace BOJ",
+      "url": "https://www.wsj.com/finance/currencies/asian-currencies-consolidate-but-fed-rate-hike-prospects-may-weigh-88f7c4f2?mod=rss_markets_main",
       "source": "WSJ市场",
-      "published_at_utc": "2026-12-24T02:29:00+00:00",
+      "published_at_utc": "2026-12-24T11:22:00+00:00",
+      "tags": [
+        "利率与通胀"
+      ],
+      "original_title": "Japanese Yen Falls as Fed Rate-Rise Bets Outpace BOJ",
+      "title_zh": "由于美联储加息预期超过日本央行，日元下跌",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Treasury, European Bond Yields Climb After U.S. PCE Data",
+      "url": "https://www.wsj.com/economy/trade/treasurys-steady-european-bond-yields-mostly-higher-ahead-of-u-s-data-367be91a?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-23T15:03:00+00:00",
+      "tags": [
+        "利率与通胀"
+      ],
+      "original_title": "Treasury, European Bond Yields Climb After U.S. PCE Data",
+      "title_zh": "美国个人消费支出数据公布后，美国国债和欧洲债券收益率攀升",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Dollar Rises After U.S. Inflation Data",
+      "url": "https://www.wsj.com/finance/currencies/asian-currencies-consolidate-ahead-of-major-u-s-data-bb279c9a?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-23T14:34:00+00:00",
       "tags": [
         "利率与通胀",
         "市场与风险"
       ],
-      "original_title": "Gold Falls; Prices May Remain Weighed by Elevated Yields",
-      "title_zh": "黄金瀑布；价格可能仍受到收益率上升的影响",
-      "translation_status": "translated"
-    },
-    {
-      "title": "Asian Currencies Consolidate, But Fed-Rate Hike Prospects May Weigh",
-      "url": "https://www.wsj.com/finance/currencies/asian-currencies-consolidate-but-fed-rate-hike-prospects-may-weigh-88f7c4f2?mod=rss_markets_main",
-      "source": "WSJ市场",
-      "published_at_utc": "2026-12-24T01:07:00+00:00",
-      "tags": [
-        "利率与通胀"
-      ],
-      "original_title": "Asian Currencies Consolidate, But Fed-Rate Hike Prospects May Weigh",
-      "title_zh": "亚洲货币盘整，但美联储加息前景可能承压",
-      "translation_status": "translated"
-    },
-    {
-      "title": "Does the stock market close early tomorrow for Christmas Eve? What’s open on Christmas Day?",
-      "url": "https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published_at_utc": "2026-12-23T21:22:00+00:00",
-      "tags": [
-        "市场与风险"
-      ],
-      "original_title": "Does the stock market close early tomorrow for Christmas Eve? What’s open on Christmas Day?",
-      "title_zh": "平安夜明天股市会提前收市吗？圣诞节那天哪里开门？",
-      "translation_status": "translated"
-    },
-    {
-      "title": "Stock Market News, Dec. 23, 2026: Stocks Tick Up After Trump Casts Uncertainty Over Chip Bill",
-      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-23-2026?mod=rss_markets_main",
-      "source": "WSJ市场",
-      "published_at_utc": "2026-12-23T09:52:56+00:00",
-      "tags": [
-        "科技与AI",
-        "市场与风险"
-      ],
-      "original_title": "Stock Market News, Dec. 23, 2026: Stocks Tick Up After Trump Casts Uncertainty Over Chip Bill",
-      "title_zh": "股市新闻，2026 年 12 月 23 日：特朗普给芯片法案带来不确定性后股市上涨",
+      "original_title": "Dollar Rises After U.S. Inflation Data",
+      "title_zh": "美国通胀数据公布后美元上涨",
       "translation_status": "translated"
     }
   ],

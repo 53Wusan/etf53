@@ -2,7 +2,7 @@
   "version": "market-context-v2",
   "status": "partial",
   "market_date": "2026-12-23",
-  "generated_at_utc": "2026-12-24T15:40:21.935670+00:00",
+  "generated_at_utc": "2026-12-24T15:54:37.371263+00:00",
   "valid_until": "2026-12-24T18:30:00+00:00",
   "market_ready": true,
   "assessment": {
@@ -24,7 +24,7 @@
       "return_5d_pct": 5.844208335250145,
       "return_20d_pct": 2.5118199332062385,
       "distance_ma50_pct": -0.3453173041788493,
-      "distance_ma200_pct": 0.26579633259211644,
+      "distance_ma200_pct": 0.26579616549871066,
       "drawdown_252_pct": -5.423704701594656,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -40,7 +40,7 @@
       "return_5d_pct": 6.182414884524201,
       "return_20d_pct": 6.3221985093159905,
       "distance_ma50_pct": 0.6777332219409571,
-      "distance_ma200_pct": -1.309653270442912,
+      "distance_ma200_pct": -1.3096531826672586,
       "drawdown_252_pct": -10.691366295826676,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -56,7 +56,7 @@
       "return_5d_pct": 3.183252184088947,
       "return_20d_pct": 0.2665203687469253,
       "distance_ma50_pct": -1.7304350856165995,
-      "distance_ma200_pct": -4.217260845267301,
+      "distance_ma200_pct": -4.217260110608567,
       "drawdown_252_pct": -11.97628444965737,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -72,7 +72,7 @@
       "return_5d_pct": 3.787265142570062,
       "return_20d_pct": 1.3618778849090907,
       "distance_ma50_pct": 0.2187862270337737,
-      "distance_ma200_pct": 3.3543062498793352,
+      "distance_ma200_pct": 3.3543057972380996,
       "drawdown_252_pct": -2.890846855227358,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -88,7 +88,7 @@
       "return_5d_pct": 4.59661554607933,
       "return_20d_pct": 11.451892735296521,
       "distance_ma50_pct": -2.5781245703628164,
-      "distance_ma200_pct": -12.142490017839869,
+      "distance_ma200_pct": -12.142490326427458,
       "drawdown_252_pct": -34.30185696887925,
       "change_5d_bp": null,
       "provider": "yahoo",
@@ -155,18 +155,6 @@
   "translation_complete": true,
   "news": [
     {
-      "title": "The stock market hasn’t bottomed yet. Here’s why I’m buying anyway.",
-      "url": "https://www.marketwatch.com/story/the-stock-market-hasnt-bottomed-yet-heres-why-im-buying-anyway-aa98ac39?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published_at_utc": "2026-12-24T13:15:00+00:00",
-      "tags": [
-        "市场与风险"
-      ],
-      "original_title": "The stock market hasn’t bottomed yet. Here’s why I’m buying anyway.",
-      "title_zh": "股市尚未见底。这就是我无论如何都要买的原因。",
-      "translation_status": "translated"
-    },
-    {
       "title": "Japanese Yen Falls as Fed Rate-Rise Bets Outpace BOJ",
       "url": "https://www.wsj.com/finance/currencies/asian-currencies-consolidate-but-fed-rate-hike-prospects-may-weigh-88f7c4f2?mod=rss_markets_main",
       "source": "WSJ市场",
@@ -201,6 +189,18 @@
       ],
       "original_title": "Dollar Rises After U.S. Inflation Data",
       "title_zh": "美国通胀数据公布后美元上涨",
+      "translation_status": "translated"
+    },
+    {
+      "title": "U.S. Economic Sanctions Haven’t Fazed Its Global Adversaries",
+      "url": "https://www.wsj.com/finance/investing/u-s-economic-sanctions-havent-fazed-its-global-adversaries-77221f1f?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-23T11:36:00+00:00",
+      "tags": [
+        "经济与就业"
+      ],
+      "original_title": "U.S. Economic Sanctions Haven’t Fazed Its Global Adversaries",
+      "title_zh": "美国的经济制裁并未吓倒其全球对手",
       "translation_status": "translated"
     }
   ],

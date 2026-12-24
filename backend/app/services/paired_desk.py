@@ -280,4 +280,18 @@ def publish(root, account):
     if not ok:
         for v in data["views"].values():
             v["actions"] = []
+    main = current["views"]["K35"]
+    book = current["books"]["K35"]
+    positions = {}
+    for row in main["rows"]:
+        s = row["symbol"]
+        qty = (sum(t["qty"] for t in book["trend"]) if s == "SOXL"
+               else sum(q for q, _ in book["core"][s]["lots"]))
+        positions[s] = dict(quantity=qty, lots=row["lots"], profit_pct=100*(row["value"]/row["cost"]-1))
+    fills = [dict(t, signal_date=records[-2]["day"]) for t in main["fills"]] if len(records)>1 else []
+    report = dict(data_date=current["day"], initial_usd=45000, equity_usd=main["nav"],
+                  cash_usd=main["cash"], positions=positions, trades=fills, opening=current["opening"],
+                  next_open_plan=dict(signal_date=current["day"], next_open_date=current["next"],
+                                      actions=main["actions"]) if ok else None)
+    (public/"k35-report.json").write_text(json.dumps(report, allow_nan=False), encoding="utf8")
     (public/"paired.json").write_text(json.dumps(data, ensure_ascii=False, allow_nan=False), encoding="utf8")

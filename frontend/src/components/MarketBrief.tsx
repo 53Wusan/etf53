@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from '../api'
+import { api, staticDesk } from '../api'
 import MarketContext from './MarketContext'
 import { beijing, eventTime, morningReportText, pct, translatedTitle, type Account, type Brief } from '../marketBriefText'
 const tone = (n: number) => n < 0 ? 'negative' : 'positive'
@@ -26,8 +26,16 @@ export default function MarketBrief({ revision }: { revision: number }) {
     setCopying(true)
     setCopyState('')
     let account: Account | null = null
-    try { account = await api<Account>('/account') } catch { /* Explicitly marked as unavailable in copied text. */ }
-    const text = morningReportText(brief, account)
+    try {
+      if (staticDesk) {
+        const r = await fetch(import.meta.env.BASE_URL+'data/k35-report.json', {cache:'no-store'})
+        if (!r.ok) throw Error()
+        const main: Account & {opening:string} = await r.json()
+        if (!(Date.now()<Date.parse(main.opening)) || main.data_date!==brief.market_date) main.next_open_plan=null
+        account=main
+      } else account = await api<Account>('/account')
+    } catch { /* Explicitly marked as unavailable in copied text. */ }
+    const text = (staticDesk?'K35 主模拟\n':'')+morningReportText(brief, account)
     try {
       await navigator.clipboard.writeText(text)
       setCopyState('已复制，直接粘贴给凌分析')

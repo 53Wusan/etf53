@@ -24,6 +24,8 @@ elif args.mode == "lock":
     data = {p.stem: json.loads(p.read_text(encoding="utf8")) for p in (folder/"config.json", folder/"shadow.json") if p.exists()}
     from app.services.paired_desk import record
     record(root, data["shadow"])
+    from app.services.history_compare import refresh as refresh_history
+    refresh_history(root, data["shadow"]["data_date"])
     vault.write_text(json.dumps(encrypt(data, password)), encoding="utf8")
 else:
     public = root / "frontend/public/data"
@@ -41,6 +43,8 @@ else:
         shadow["next_open_plan"] = None
     from app.services.paired_desk import publish
     publish(root, shadow)
+    history = refresh.parent/"history_compare_v1.json"
+    (public/"history-compare.json").write_bytes(history.read_bytes() if history.exists() else b'{}')
     (public/"account.json").write_text(json.dumps(shadow, ensure_ascii=False), encoding="utf8")
     (public/"desk.enc.json").unlink(missing_ok=True)
 print(f"Account data {args.mode} completed; credentials omitted")

@@ -1,0 +1,188 @@
+{
+  "strategy_version": "no_yinn_paper_v1",
+  "frozen_cutoff": "2026-09-18",
+  "latest_completed_session": "2026-12-23",
+  "market_last_completed_session": "2026-12-23",
+  "captured_at_utc": "2026-12-24T03:43:27.918823+00:00",
+  "retrospective_backfill": true,
+  "provider": "stockanalysis-spglobal+yahoo",
+  "source_by_symbol": {
+    "FAS": "stockanalysis-spglobal",
+    "GDXU": "stockanalysis-spglobal",
+    "TQQQ": "stockanalysis-spglobal",
+    "CONL": "stockanalysis-spglobal",
+    "SOXL": "stockanalysis-spglobal",
+    "LABU": "stockanalysis-spglobal",
+    "CURE": "stockanalysis-spglobal",
+    "NAIL": "stockanalysis-spglobal",
+    "DFEN": "stockanalysis-spglobal",
+    "UPRO": "stockanalysis-spglobal",
+    "TECL": "yahoo",
+    "EDC": "stockanalysis-spglobal",
+    "UGL": "stockanalysis-spglobal",
+    "QLD": "stockanalysis-spglobal",
+    "YINN": "stockanalysis-spglobal"
+  },
+  "previous_snapshot": "2026-12-21",
+  "symbols": [
+    "TQQQ",
+    "SOXL",
+    "FAS",
+    "GDXU",
+    "CONL",
+    "CURE",
+    "LABU",
+    "NAIL",
+    "DFEN",
+    "TECL",
+    "UPRO",
+    "EDC",
+    "UGL",
+    "YINN",
+    "QLD"
+  ],
+  "audit": {
+    "FAS": {
+      "adjustment_factor": 0.9938710061770499,
+      "overlap_price_relative_error": 1.0411629299822422e-05,
+      "overlap_score_absolute_error": 0.001056266167504205,
+      "continuity_factor": 1.0000017618878885,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/fas/history/",
+      "rejected_sources": {}
+    },
+    "GDXU": {
+      "adjustment_factor": 0.9999999918949429,
+      "overlap_price_relative_error": 9.509213317027143e-05,
+      "overlap_score_absolute_error": 0.00014721857785815473,
+      "continuity_factor": 0.999999944649315,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/gdxu/history/",
+      "rejected_sources": {}
+    },
+    "TQQQ": {
+      "adjustment_factor": 0.9980698817582988,
+      "overlap_price_relative_error": 0.00012005867854569807,
+      "overlap_score_absolute_error": 0.006145654764420527,
+      "continuity_factor": 0.9999999117439832,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/tqqq/history/",
+      "rejected_sources": {}
+    },
+    "CONL": {
+      "adjustment_factor": 0.9999999865320248,
+      "overlap_price_relative_error": 8.570953946573923e-08,
+      "overlap_score_absolute_error": 0.07570949480497546,
+      "continuity_factor": 0.9999999564392407,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/conl/history/",
+      "rejected_sources": {}
+    },
+    "SOXL": {
+      "adjustment_factor": 0.9993454574121836,
+      "overlap_price_relative_error": 0.0001599499159490314,
+      "overlap_score_absolute_error": 0.00505053025518265,
+      "continuity_factor": 1.0000006636251542,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/soxl/history/",
+      "rejected_sources": {}
+    },
+    "LABU": {
+      "adjustment_factor": 0.9999999859288695,
+      "overlap_price_relative_error": 2.0429349866124547e-05,
+      "overlap_score_absolute_error": 7.826544118572087e-06,
+      "continuity_factor": 0.9999999986711319,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/labu/history/",
+      "rejected_sources": {}
+    },
+    "CURE": {
+      "adjustment_factor": 0.9975968265622228,
+      "overlap_price_relative_error": 1.6352310967526762e-06,
+      "overlap_score_absolute_error": 0.004809663180662227,
+      "continuity_factor": 0.9999984696340459,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/cure/history/",
+      "rejected_sources": {}
+    },
+    "NAIL": {
+      "adjustment_factor": 0.9960766547347066,
+      "overlap_price_relative_error": 0.0002123864293567257,
+      "overlap_score_absolute_error": 0.0008437741883824401,
+      "continuity_factor": 0.9999942351177137,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/nail/history/",
+      "rejected_sources": {}
+    },
+    "DFEN": {
+      "adjustment_factor": 0.9997806926011267,
+      "overlap_price_relative_error": 0.00011016341924818818,
+      "overlap_score_absolute_error": 0.0001532764773273243,
+      "continuity_factor": 1.000003326178834,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/dfen/history/",
+      "rejected_sources": {}
+    },
+    "UPRO": {
+      "adjustment_factor": 0.9982479479725332,
+      "overlap_price_relative_error": 1.147270564216818e-06,
+      "overlap_score_absolute_error": 0.004639678752582199,
+      "continuity_factor": 1.000001058903875,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/upro/history/",
+      "rejected_sources": {}
+    },
+    "TECL": {
+      "adjustment_factor": 0.9990905998769521,
+      "overlap_price_relative_error": 6.684712372528878e-08,
+      "overlap_score_absolute_error": 9.479164013725949e-05,
+      "continuity_factor": 1.0000000151633583,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://finance.yahoo.com/quote/TECL/history/",
+      "rejected_sources": {
+        "stockanalysis-spglobal": "TECL 重叠行情不是稳定复权比例，暂停更新"
+      }
+    },
+    "EDC": {
+      "adjustment_factor": 0.99735348823929,
+      "overlap_price_relative_error": 0.00020635610357300216,
+      "overlap_score_absolute_error": 0.08092055161252887,
+      "continuity_factor": 1.0001167974735365,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/edc/history/",
+      "rejected_sources": {}
+    },
+    "UGL": {
+      "adjustment_factor": 1.0000000000638916,
+      "overlap_price_relative_error": 0.00016069406501706407,
+      "overlap_score_absolute_error": 0.03540016569875348,
+      "continuity_factor": 0.9999999987210288,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/ugl/history/",
+      "rejected_sources": {}
+    },
+    "YINN": {
+      "adjustment_factor": 0.9798990441813162,
+      "overlap_price_relative_error": 0.0002658614243205015,
+      "overlap_score_absolute_error": 0.021230442288028062,
+      "continuity_factor": 1.000015107477922,
+      "preserved_through": "2026-12-21",
+      "new_rows": 2,
+      "source_url": "https://stockanalysis.com/etf/yinn/history/",
+      "rejected_sources": {}
+    }
+  }
+}

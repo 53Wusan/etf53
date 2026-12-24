@@ -2,8 +2,9 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import MarketBrief from '../src/components/MarketBrief'
 import { api } from '../src/api'
-vi.mock('../src/api', () => ({ api: vi.fn() }))
-afterEach(() => { cleanup(); vi.restoreAllMocks() })
+const mode = vi.hoisted(() => ({ staticDesk: false }))
+vi.mock('../src/api', () => ({ api: vi.fn(), get staticDesk(){return mode.staticDesk} }))
+afterEach(() => { cleanup(); mode.staticDesk=false; vi.unstubAllGlobals(); vi.restoreAllMocks() })
 const brief = {
   status: 'partial', version: 'market-context-v1', market_date: '2026-10-16', market_ready: true,
   generated_at_utc: '2026-10-19T16:00:00Z', valid_until: '2026-10-19T20:30:00Z',
@@ -64,4 +65,24 @@ it('offers manual copying and marks unavailable account data instead of inventin
   expect(area.value).toContain('模拟账户：读取失败')
   expect(area.value).toContain('当前判断暂停')
   expect(area.value).not.toContain('现金 $0.00')
+})
+
+it('copies K35 only and hides expired open orders on the public site',async()=>{
+  mode.staticDesk=true
+  vi.spyOn(Date,'now').mockReturnValue(Date.parse('2026-10-19T17:00:00Z'))
+  const writeText=vi.fn().mockResolvedValue(undefined)
+  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText}})
+  const fetchReport=vi.fn().mockResolvedValue({ok:true,json:async()=>({
+    data_date:brief.market_date,opening:'2026-10-19T13:30:00Z',initial_usd:45000,
+    equity_usd:43000,cash_usd:7300,positions:{},trades:[],
+    next_open_plan:{signal_date:brief.market_date,next_open_date:'2026-10-19',actions:[{symbol:'SOXL',side:'buy'}]},
+  })})
+  vi.stubGlobal('fetch',fetchReport)
+  vi.mocked(api).mockResolvedValue(brief)
+  render(<MarketBrief revision={0}/>)
+  fireEvent.click(await screen.findByRole('button',{name:'复制完整晨报'}))
+  await waitFor(()=>expect(writeText).toHaveBeenCalledOnce())
+  expect(fetchReport.mock.calls[0][0]).toMatch(/k35-report.json$/)
+  expect(writeText.mock.calls[0][0]).toContain('K35 主模拟')
+  expect(writeText.mock.calls[0][0]).not.toContain('SOXL 拟买入')
 })

@@ -11,7 +11,7 @@ from app.services.market_brief import YahooChartProvider, PublicHistoryProvider,
 
 START = "2026-12-23"
 CORE = "TQQQ FAS GDXU CURE TECL UPRO EDC UGL".split()
-PRIMARY = "A5"
+PRIMARY = "H4982"
 RULES = {"K35": (100, .60, .35), "A5": (125, .70, .45)}
 CAL = mcal.get_calendar("NYSE")
 
@@ -277,23 +277,33 @@ def publish(root, account):
                 age = (date.fromisoformat(current["day"])-date.fromisoformat(p["first"])).days
                 close = row["value"]/sum(q for q, _ in p["lots"])
                 row.update(inherited=True, daysLeft=max(0, 150-age), drop=max(0., 1-close/p["peak"]))
+    h_records = [read(f) for f in sorted((folder.parent/"h4982_v1").glob("*.json"))]
+    if h_records:
+        latest = h_records[-1]
+        if (latest["day"], latest["next"]) != (current["day"], current["next"]):
+            raise ValueError("H4982 book is out of sync")
+        main = latest["view"]
+    else:
+        if ok:
+            raise ValueError("Missing H4982 book")
+        main = dict(nav=0, cash=0, rows=[], actions=[], fills=[], unavailable=True)
+    data["views"][PRIMARY] = main
+    trades[PRIMARY] = [t for rec in h_records for t in rec["view"]["fills"]]
+    by_day = {r["day"]: r["view"]["nav"] for r in h_records}
+    for row in history:
+        row[PRIMARY] = by_day.get(row["day"])
     data.update(ok=bool(ok), history=history, trades=trades)
     if not ok:
         for v in data["views"].values():
             v["actions"] = []
     data["primary"] = PRIMARY
-    main = current["views"][PRIMARY]
-    book = current["books"][PRIMARY]
-    positions = {}
-    for row in main["rows"]:
-        s = row["symbol"]
-        qty = (sum(t["qty"] for t in book["trend"]) if s == "SOXL"
-               else sum(q for q, _ in book["core"][s]["lots"]))
-        positions[s] = dict(quantity=qty, lots=row["lots"], profit_pct=100*(row["value"]/row["cost"]-1))
-    fills = [dict(t, signal_date=records[-2]["day"]) for t in main["fills"]] if len(records)>1 else []
+    positions = {r["symbol"]: dict(quantity=r["quantity"], lots=1, profit_pct=100*(r["value"]/r["cost"]-1))
+                 for r in main["rows"]}
+    fills = [dict(t, signal_date=h_records[-2]["day"]) for t in main["fills"]] if len(h_records)>1 else []
     report = dict(primary=PRIMARY, data_date=current["day"], initial_usd=45000, equity_usd=main["nav"],
-                  cash_usd=main["cash"], positions=positions, trades=fills, opening=current["opening"],
+                  cash_usd=main["cash"], receivable_usd=main.get("receivable", 0),
+                  positions=positions, trades=fills, opening=current["opening"],
                   next_open_plan=dict(signal_date=current["day"], next_open_date=current["next"],
                                       actions=main["actions"]) if ok else None)
-    (public/"a5-report.json").write_text(json.dumps(report, allow_nan=False), encoding="utf8")
+    (public/"h4982-report.json").write_text(json.dumps(report if not main.get("unavailable") else {}, allow_nan=False), encoding="utf8")
     (public/"paired.json").write_text(json.dumps(data, ensure_ascii=False, allow_nan=False), encoding="utf8")

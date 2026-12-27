@@ -110,7 +110,14 @@ class YahooChartProvider:
         frame = recover_reviewed_closes(frame, payload, symbol, end)
         if symbol == "TECL" and start == date(2026, 9, 11) and end >= date(2026, 12, 10):
             frame = normalize_tecl_history(frame, payload)
-        return _clean_frame(frame)
+        result = _clean_frame(frame)
+        result.attrs["distributions"] = [
+            (str(pd.Timestamp(e["date"], unit="s", tz="UTC").tz_convert(tz_name).date()), float(e["amount"]))
+            for kind in ("dividends", "capitalGains")
+            for e in (payload.get("events", {}).get(kind) or {}).values()
+        ]
+        result.attrs["instrument"] = (payload["meta"].get("symbol"), payload["meta"].get("currency"))
+        return result
 
 
 class StooqProvider:

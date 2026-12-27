@@ -2,9 +2,9 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 
 const Chart = lazy(()=>import('../components/DeskChart'))
 const series = [
-  ['A5','#00816b'],['K35','#304dc5'],['方案②','#9851ac'],['三只组合','#b05e07'],['四只等权','#576575'],
+  ['H4982','#00816b'],['A5','#aa3875'],['K35','#304dc5'],['方案②','#9851ac'],['三只组合','#b05e07'],['四只等权','#576575'],
 ]
-const ids = ['A5','K35','legacy','classic','equal']
+const ids = ['H4982','A5','K35','legacy','classic','equal']
 type WindowData = {dates:string[],curves:Record<string,number[]>}
 type History = {cutoff:string,initial:number,windows:Record<string,WindowData>}
 const pc=(n:number)=>(n>0?'+':'')+n.toFixed(2)+'%'
@@ -27,15 +27,15 @@ export default function HistoryCompare({revision,day}:{revision:number;day?:stri
     const c=new AbortController()
     fetch(import.meta.env.BASE_URL+'data/history-compare.json',{signal:c.signal,cache:'no-store'})
       .then(r=>r.json()).then(d=>{
-        if(!d?.windows?.['5']) throw Error()
+        if(!d?.windows?.['5']?.curves?.H4982) throw Error()
         update(d);failed(false)
       }).catch(()=>{if(!c.signal.aborted)failed(true)})
     return ()=>c.abort()
   },[revision])
-  if(!data) return <p role="status">{fail?'五组行情尚未齐备，暂时无法绘制历史曲线。':'正在读取历史曲线…'}</p>
+  if(!data) return <p role="status">{fail?'六组行情尚未齐备，暂时无法绘制历史曲线。':'正在读取历史曲线…'}</p>
   const {dates,curves}=data.windows[years]
   const duration=(Date.parse(data.cutoff)-Date.parse(dates[0]))/86400000/365.2425
-  const solo=hidden.length===4&&!hidden.includes(2)
+  const solo=hidden.length===5&&!hidden.includes(3)
   const rows=ids.map(k=>stats(curves[k],data.initial,duration))
   const periods=dates.map((d,i)=>({y:d.slice(0,4),i})).filter(({y,i})=>dates[i+1]?.slice(0,4)!==y)
   function download(){
@@ -50,12 +50,12 @@ export default function HistoryCompare({revision,day}:{revision:number;day?:stri
   return <>
     {(fail||!day||data.cutoff!==day)&&<p className="pd-alert">最新行情待核对。下方只展示截至 {data.cutoff} 的已验证历史。</p>}
     <section className="hc">
-      <div className="pd-top"><h2>五组历史表现</h2><small>回测 · 非实盘</small></div>
+      <div className="pd-top"><h2>六组历史表现</h2><small>回测 · 非实盘</small></div>
       <p>{dates[0]} 至 {data.cutoff} · {dates.length.toLocaleString()} 个交易日</p>
       <div className="hc-range">{[1,2,3,4,5].map(n=><button key={n} aria-pressed={years===n} onClick={()=>select(n)}>{n}年</button>)}</div>
-      <div className="hc-mode">{['累计收益','回撤'].map((label,i)=><button key={label} aria-pressed={risk===!!i} onClick={()=>toggle(!!i)}>{label}</button>)}<button style={{marginLeft:'auto'}} aria-pressed={solo} onClick={()=>hide(solo?[]:[0,1,3,4])}>{solo?'显示全部':'单看方案②'}</button></div>
+      <div className="hc-mode">{['累计收益','回撤'].map((label,i)=><button key={label} aria-pressed={risk===!!i} onClick={()=>toggle(!!i)}>{label}</button>)}<button style={{marginLeft:'auto'}} aria-pressed={solo} onClick={()=>hide(solo?[]:[0,1,2,4,5])}>{solo?'显示全部':'单看方案②'}</button></div>
       <div className="hc-key">{series.map(([name,color],i)=><button key={name} aria-pressed={!hidden.includes(i)}
-        onClick={()=>hide(old=>old.includes(i)?old.filter(x=>x!==i):old.length===4?[]:[...old,i])}>
+        onClick={()=>hide(old=>old.includes(i)?old.filter(x=>x!==i):old.length===5?[]:[...old,i])}>
         <i style={{background:color}}/>{name}</button>)}</div>
       <Suspense fallback={<p>绘制中…</p>}><Chart height={318} option={{
         animation:false, grid:{top:16,left:6,right:18,bottom:55,containLabel:true},
@@ -64,7 +64,7 @@ export default function HistoryCompare({revision,day}:{revision:number;day?:stri
         yAxis:{type:'value',scale:solo,axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#e5eaf2'}}},
         dataZoom:[{type:'slider',height:21,bottom:10,showDetail:false,brushSelect:false}],
         series:series.map(([name,color],i)=>({name,type:'line' as const,showSymbol:false,
-          lineStyle:{color,width:i===0||i===2?2.5:1.7,type:i===4?'dashed' as const:'solid' as const},itemStyle:{color},data:hidden.includes(i)?[]:risk?rows[i].dd:rows[i].ret}))
+          lineStyle:{color,width:i===0||i===3?2.5:1.7,type:i===5?'dashed' as const:'solid' as const},itemStyle:{color},data:hidden.includes(i)?[]:risk?rows[i].dd:rows[i].ret}))
       }}/></Suspense>
       {solo&&<p>方案②每笔固定 2,250 美元。净值上涨后，相同金额占比变小。只显示这一条曲线时纵轴随区间调整，表格仍列出全部组合。</p>}
       <small>点图例显示或隐藏曲线，拖动下方滑块放大区间。表格按完整所选年限统计。</small>
@@ -88,7 +88,7 @@ export default function HistoryCompare({revision,day}:{revision:number;day?:stri
         return <tr key={n}><th>{w.dates[0]}</th>{['classic','equal'].map(id=><td key={id}>{pc(stats(w.curves[id],data.initial,span).cagr)}</td>)}</tr>
       })}</tbody></table></div>
       <p>两组都在区间首日开盘买入，之后不再平衡。K35、A5 各用一半初始资金分批交易，另一半做趋势。方案②按原九只标的、每笔 2,250 美元、90 天退出规则回放。</p>
-      <small>策略使用前收盘信号和次日复权开盘价。按每日收盘净值计算回撤，年化按实际跨度折算。未计税费、额外滑点及现金利息。历史筛选结果不代表未来收益。</small>
+      <small>动态策略使用前收盘信号和次日开盘价。按每日收盘净值计算回撤，年化按实际跨度折算。H4982 使用整股、原始开盘价和额外单边 0.1% 滑点，分红在除息后第 5 个交易日收盘转入现金。其余对照用复权价。均未计税及现金利息。历史筛选结果不代表未来收益。</small>
     </section>
   </>
 }

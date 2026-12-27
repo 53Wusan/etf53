@@ -11,6 +11,7 @@ export type Brief = {
 }
 type Action = { symbol: string; side: string; reason?: string; [key: string]: unknown }
 export type Account = {
+  receivable_usd?: number
   data_date: string; initial_usd: number; equity_usd: number; cash_usd: number
   positions: Record<string, { lots: number; profit_pct: number; quantity: number }>
   trades: (Action & { date: string; signal_date: string; price: number; quantity: number })[]
@@ -41,17 +42,17 @@ export function morningReportText(brief: Brief, account: Account | null, now = D
   else {
     const money = (n: number) => `$${n.toFixed(2)}`
     lines.push(`\n模拟账户｜截至 ${account.data_date}（非券商真实账户）`,
-      `本金 ${money(account.initial_usd)}；净值 ${money(account.equity_usd)}；现金 ${money(account.cash_usd)}；持仓市值 ${money(account.equity_usd - account.cash_usd)}；累计盈亏 ${money(account.equity_usd - account.initial_usd)}`)
+      `本金 ${money(account.initial_usd)}；净值 ${money(account.equity_usd)}；现金 ${money(account.cash_usd)}；持仓市值 ${money(account.equity_usd - account.cash_usd - (account.receivable_usd??0))}；应收分红 ${money(account.receivable_usd??0)}；累计盈亏 ${money(account.equity_usd - account.initial_usd)}`)
     if (account.data_date !== brief.market_date) lines.push('注意：账户与市场行情日期不同。')
-    lines.push('持仓：', ...Object.entries(account.positions).map(([symbol, p]) => `${symbol}：${p.lots}笔，${p.quantity.toFixed(4)}模拟份额，持仓盈亏${pct(p.profit_pct)}`))
+    lines.push('持仓：', ...Object.entries(account.positions).map(([symbol, p]) => `${symbol}：${account.receivable_usd!=null?p.quantity+' 股':p.lots+'笔，'+p.quantity.toFixed(4)+'模拟份额'}，持仓盈亏${pct(p.profit_pct)}`))
     if (!Object.keys(account.positions).length) lines.push('空仓')
     const fills = account.trades.filter(t => t.date === account.data_date)
-    lines.push(`账户日期当日模拟成交：${fills.length ? '' : '无'}`, ...fills.map(t => `${t.date} ${t.symbol} ${t.side === 'buy' ? '买入' : '卖出'} ${t.quantity.toFixed(4)}份，复权价${money(t.price)}；信号日${t.signal_date}；${t.reason || ''}`))
+    lines.push(`账户日期当日模拟成交：${fills.length ? '' : '无'}`, ...fills.map(t => `${t.date} ${t.symbol} ${t.side === 'buy' ? '买入' : '卖出'} ${t.quantity.toFixed(4)}份，模拟成交价${money(t.price)}；信号日${t.signal_date}；${t.reason || ''}`))
     const plan = account.next_open_plan
     if (!plan) lines.push('下一次操作计划：未取得。')
     else {
       lines.push(`下一开盘计划（未成交）：信号日${plan.signal_date}，执行日${plan.next_open_date}${now > Date.parse(brief.valid_until) ? '［快照过期，仅供历史核对］' : ''}`)
-      lines.push(...(plan.actions.length ? plan.actions.map(a => `${a.symbol} ${a.side === 'buy' ? '拟买入' : '拟卖出'}；${a.reason || '按既定规则'}`) : ['无买卖意向']))
+      lines.push(...(plan.actions.length ? plan.actions.map(a => `${a.symbol} ${a.side === 'buy' ? '拟买入' : '拟卖出'}${a.quantity?' '+a.quantity+' 股':''}${typeof a.limit==='number'?'，开盘高于 $'+a.limit.toFixed(4)+' 跳过':''}；${a.reason || '按既定规则'}`) : ['无买卖意向']))
     }
   }
   lines.push('\n请根据以上数据分析今天市场环境、主要风险及模拟操作是否合理；区分事实和推测，指出缺失信息，不把计划当成交。')

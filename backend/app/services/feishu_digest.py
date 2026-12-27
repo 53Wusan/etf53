@@ -79,12 +79,20 @@ def daily_text(catalog: dict, account: dict, brief: dict, now: datetime, site: s
         budget = f" ${account['buy_budget_usd']:,.0f}" if action["side"] == "buy" and account.get("buy_budget_usd") else ""
         if action.get("amount"):
             budget = f" 约 ${action['amount']:,.2f}"
+        if action.get("quantity"):
+            budget = f" {action['quantity']} 股" + budget
+        if action.get("limit"):
+            budget += f" · 开盘高于 ${action['limit']:.4f} 跳过"
         lines.append(f"{action['symbol']} {side}{budget}｜{action.get('reason', '按规则')[:80]}")
     lines.append(site)
     return "\n".join(lines)
 
 
 def run(root: Path, *, failure: bool = False, now: datetime | None = None) -> str:
+    if os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_EVENT_PATH"):
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf8"))
+        if "[site-only]" in (event.get("head_commit") or {}).get("message", ""):
+            return "skipped: 仅发布网站，沿用定时日报"
     url, secret = os.environ.get("FEISHU_WEBHOOK_URL", ""), os.environ.get("FEISHU_WEBHOOK_SECRET", "")
     if not url or not secret:
         return "skipped: 请配置两项飞书 Actions Secrets"

@@ -32,6 +32,29 @@ from app.services.research_data_refresh import (
 )
 
 
+def _published_units(symbol, combined):
+    """The Dec 23 snapshot preceded the provider's ex-date revision.
+
+    Compare like-for-like on the frozen book, never change raw bars or
+    remove future dividends. The whole-share H4982 ledger uses raw quotes.
+    """
+    reviewed = {"TQQQ": (52.08, 53.72, .195), "UPRO": (121.76, 124.15, .484)}
+    prev, ex = pd.Timestamp("2026-12-22"), pd.Timestamp("2026-12-23")
+    if symbol not in reviewed or ex not in combined.index:
+        return combined
+    before, close, dividend = reviewed[symbol]
+    pair = combined.loc[[prev, ex]]
+    unit = pair.adjusted_close / pair.close
+    ratio = unit.iloc[0] / unit.iloc[1]
+    if (not np.allclose(pair.close, [before, close], atol=.005, rtol=0)
+            or pair.split_factor.iloc[1] != 1
+            or not np.isclose(ratio, 1-dividend/before, atol=.000015, rtol=0)):
+        raise ValueError(f"{symbol} 12 月 23 日除息比例未核验")
+    result = combined.copy()
+    result.loc[ex:, "adjusted_close"] *= ratio
+    return result
+
+
 def _prepare(symbol, history, completed, root, config, active, cutoff):
     frames, benchmarks, audit = {}, {}, {}
     if symbol in INPUT_SYMBOLS:
@@ -43,6 +66,8 @@ def _prepare(symbol, history, completed, root, config, active, cutoff):
             raise RuntimeError(f"{symbol} 冻结原始快照哈希改变")
         base = _read_csv(base_path)
         combined, factor = _append_fetched(base, history, symbol, completed)
+        if cutoff >= "2026-12-23":
+            combined = _published_units(symbol, combined)
         calculated = calculate_inputs(combined, config["indicator_parameters"])
         frozen = _read_csv(root / "requested_universe_reduction" / f"{symbol}_inputs.csv")
         for column in frozen.columns:

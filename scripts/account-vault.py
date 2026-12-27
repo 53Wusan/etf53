@@ -26,6 +26,9 @@ elif args.mode == "lock":
     record(root, data["shadow"])
     from app.services.history_compare import refresh as refresh_history
     refresh_history(root, data["shadow"]["data_date"])
+    from app.services import h4982, paired_desk
+    day = data["shadow"]["data_date"]
+    h4982.record(root/"research/output/forward_data", day, paired_desk.sessions(day)[0], paired_desk.CAL)
     vault.write_text(json.dumps(encrypt(data, password)), encoding="utf8")
 else:
     public = root / "frontend/public/data"

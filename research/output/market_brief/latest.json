@@ -1,9 +1,9 @@
 {
   "version": "market-context-v2",
   "status": "partial",
-  "market_date": "2026-12-23",
-  "generated_at_utc": "2026-12-24T15:54:37.371263+00:00",
-  "valid_until": "2026-12-24T18:30:00+00:00",
+  "market_date": "2026-12-24",
+  "generated_at_utc": "2026-12-27T11:33:12.063675+00:00",
+  "valid_until": "2026-12-28T21:30:00+00:00",
   "market_ready": true,
   "assessment": {
     "trend": "震荡分化",
@@ -11,21 +11,21 @@
     "risk": "常态",
     "risk_reasons": [],
     "technology": "科技走势未触发急跌观察线",
-    "summary": "震荡分化，短期回升。纳指100近5日+6.2%，标普500近5日+5.8%；科技走势未触发急跌观察线。"
+    "summary": "震荡分化，短期回升。纳指100近5日+2.2%，标普500近5日+3.3%；科技走势未触发急跌观察线。"
   },
   "quotes": [
     {
       "symbol": "SPY",
       "label": "标普500",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "fresh": true,
-      "close": 734.4400024414062,
-      "return_1d_pct": 0.7877027773047773,
-      "return_5d_pct": 5.844208335250145,
-      "return_20d_pct": 2.5118199332062385,
-      "distance_ma50_pct": -0.3453173041788493,
-      "distance_ma200_pct": 0.26579616549871066,
-      "drawdown_252_pct": -5.423704701594656,
+      "close": 740.22998046875,
+      "return_1d_pct": 0.7883527596667994,
+      "return_5d_pct": 3.268253568323365,
+      "return_20d_pct": 3.6198291663868565,
+      "distance_ma50_pct": 0.513603695315723,
+      "distance_ma200_pct": 1.0070694474730857,
+      "drawdown_252_pct": -4.678109867619051,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/SPY/history/"
@@ -33,15 +33,15 @@
     {
       "symbol": "QQQ",
       "label": "纳指100",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "fresh": true,
-      "close": 677.260009765625,
-      "return_1d_pct": 1.2059366240943392,
-      "return_5d_pct": 6.182414884524201,
-      "return_20d_pct": 6.3221985093159905,
-      "distance_ma50_pct": 0.6777332219409571,
-      "distance_ma200_pct": -1.3096531826672586,
-      "drawdown_252_pct": -10.691366295826676,
+      "close": 680.8400268554688,
+      "return_1d_pct": 0.5286030532177133,
+      "return_5d_pct": 2.1933459753309625,
+      "return_20d_pct": 7.587304082718194,
+      "distance_ma50_pct": 1.3510600531672523,
+      "distance_ma200_pct": -0.8430733886866992,
+      "drawdown_252_pct": -10.219278131279385,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/QQQ/history/"
@@ -49,15 +49,15 @@
     {
       "symbol": "IWM",
       "label": "美国小盘",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "fresh": true,
-      "close": 266.7699890136719,
-      "return_1d_pct": 0.4480768512586941,
-      "return_5d_pct": 3.183252184088947,
-      "return_20d_pct": 0.2665203687469253,
-      "distance_ma50_pct": -1.7304350856165995,
-      "distance_ma200_pct": -4.217260110608567,
-      "drawdown_252_pct": -11.97628444965737,
+      "close": 268.07000732421875,
+      "return_1d_pct": 0.48731805078727763,
+      "return_5d_pct": 1.1890358360349573,
+      "return_20d_pct": 0.1068521444847148,
+      "distance_ma50_pct": -1.2355141899526023,
+      "distance_ma200_pct": -3.7814794586185974,
+      "drawdown_252_pct": -11.547328994806893,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/IWM/history/"
@@ -65,15 +65,15 @@
     {
       "symbol": "RSP",
       "label": "标普等权",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "fresh": true,
-      "close": 216.05999755859375,
-      "return_1d_pct": 0.7178786385706459,
-      "return_5d_pct": 3.787265142570062,
-      "return_20d_pct": 1.3618778849090907,
-      "distance_ma50_pct": 0.2187862270337737,
-      "distance_ma200_pct": 3.3543057972380996,
-      "drawdown_252_pct": -2.890846855227358,
+      "close": 217.85000610351562,
+      "return_1d_pct": 0.8284775364011843,
+      "return_5d_pct": 2.869935731769835,
+      "return_20d_pct": 1.358401065252246,
+      "distance_ma50_pct": 0.987656621864752,
+      "distance_ma200_pct": 4.14996068880118,
+      "drawdown_252_pct": -2.086319335633502,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/RSP/history/"
@@ -81,15 +81,15 @@
     {
       "symbol": "SOXX",
       "label": "半导体",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "fresh": true,
-      "close": 143.1300048828125,
-      "return_1d_pct": 1.7921941977969258,
-      "return_5d_pct": 4.59661554607933,
-      "return_20d_pct": 11.451892735296521,
-      "distance_ma50_pct": -2.5781245703628164,
-      "distance_ma200_pct": -12.142490326427458,
-      "drawdown_252_pct": -34.30185696887925,
+      "close": 141.75999450683594,
+      "return_1d_pct": -0.9571790185420981,
+      "return_5d_pct": -4.718379036199982,
+      "return_20d_pct": 10.937099227890524,
+      "distance_ma50_pct": -3.1001873271515934,
+      "distance_ma200_pct": -13.058432676266275,
+      "drawdown_252_pct": -34.93070580954492,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/SOXX/history/"
@@ -97,15 +97,15 @@
     {
       "symbol": "GLD",
       "label": "黄金ETF",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "fresh": true,
-      "close": 331.30999755859375,
-      "return_1d_pct": 0.49442032244144674,
-      "return_5d_pct": -1.1280547973999466,
-      "return_20d_pct": 1.8005792385205721,
-      "distance_ma50_pct": -6.02163913504582,
-      "distance_ma200_pct": -15.33091622401197,
-      "drawdown_252_pct": -33.1901589763374,
+      "close": 332.44000244140625,
+      "return_1d_pct": 0.34107177300397584,
+      "return_5d_pct": -1.9900350692576896,
+      "return_20d_pct": 1.5238937389991714,
+      "distance_ma50_pct": -5.467548802025146,
+      "distance_ma200_pct": -14.885739368939932,
+      "drawdown_252_pct": -32.96228946701686,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/GLD/history/"
@@ -113,15 +113,15 @@
     {
       "symbol": "UUP",
       "label": "美元ETF",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "fresh": true,
-      "close": 29.75,
-      "return_1d_pct": 0.23584802595844057,
-      "return_5d_pct": -2.4590163934426257,
-      "return_20d_pct": 0.40499778141165343,
-      "distance_ma50_pct": 0.7818639394308713,
-      "distance_ma200_pct": 4.706329410877008,
-      "drawdown_252_pct": -2.4590163934426257,
+      "close": 29.68000030517578,
+      "return_1d_pct": -0.23529309184611158,
+      "return_5d_pct": -2.1753455639182406,
+      "return_20d_pct": 0.27027000903734333,
+      "distance_ma50_pct": 0.506597594255842,
+      "distance_ma200_pct": 4.420822463684249,
+      "drawdown_252_pct": -2.688523589587599,
       "change_5d_bp": null,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/UUP/history/"
@@ -129,78 +129,79 @@
     {
       "symbol": "^TNX",
       "label": "美债10年收益率",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "fresh": true,
       "close": 5.0279998779296875,
-      "return_1d_pct": 0.33924807416696456,
-      "return_5d_pct": 2.717056129140172,
-      "return_20d_pct": 2.5285497022538905,
-      "distance_ma50_pct": 0.7385055494367965,
-      "distance_ma200_pct": 7.0135573788995265,
+      "return_1d_pct": 0.0,
+      "return_5d_pct": 1.1466441591095444,
+      "return_20d_pct": 3.712867708279144,
+      "distance_ma50_pct": 0.8039425304032788,
+      "distance_ma200_pct": 6.920256179107809,
       "drawdown_252_pct": -5.3285633455420145,
-      "change_5d_bp": 13.299989700317383,
+      "change_5d_bp": 5.699968338012695,
       "provider": "yahoo",
       "source_url": "https://finance.yahoo.com/quote/^TNX/history/"
     }
   ],
   "vix": {
-    "date": "2026-12-23",
-    "close": 15.68,
-    "change_5d_pct": -34.03449726546066,
-    "prior252_percentile": 21.03174603174603,
+    "date": "2026-12-24",
+    "close": 14.82,
+    "change_5d_pct": -27.28164867517173,
+    "prior252_percentile": 6.746031746031746,
     "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
     "excluded_non_session_rows": 16
   },
-  "breadth_relative_20d_pp": -1.1499420482971479,
+  "breadth_relative_20d_pp": -2.2614281011346105,
   "translation_complete": true,
   "news": [
     {
-      "title": "Japanese Yen Falls as Fed Rate-Rise Bets Outpace BOJ",
-      "url": "https://www.wsj.com/finance/currencies/asian-currencies-consolidate-but-fed-rate-hike-prospects-may-weigh-88f7c4f2?mod=rss_markets_main",
+      "title": "Luxury’s Hottest Growth Trend Is Off-Limits to Investors",
+      "url": "https://www.wsj.com/finance/investing/luxurys-hottest-growth-trend-is-off-limits-to-investors-27da6fdb?mod=rss_markets_main",
       "source": "WSJ市场",
-      "published_at_utc": "2026-12-24T11:22:00+00:00",
-      "tags": [
-        "利率与通胀"
-      ],
-      "original_title": "Japanese Yen Falls as Fed Rate-Rise Bets Outpace BOJ",
-      "title_zh": "由于美联储加息预期超过日本央行，日元下跌",
-      "translation_status": "translated"
-    },
-    {
-      "title": "Treasury, European Bond Yields Climb After U.S. PCE Data",
-      "url": "https://www.wsj.com/economy/trade/treasurys-steady-european-bond-yields-mostly-higher-ahead-of-u-s-data-367be91a?mod=rss_markets_main",
-      "source": "WSJ市场",
-      "published_at_utc": "2026-12-23T15:03:00+00:00",
-      "tags": [
-        "利率与通胀"
-      ],
-      "original_title": "Treasury, European Bond Yields Climb After U.S. PCE Data",
-      "title_zh": "美国个人消费支出数据公布后，美国国债和欧洲债券收益率攀升",
-      "translation_status": "translated"
-    },
-    {
-      "title": "Dollar Rises After U.S. Inflation Data",
-      "url": "https://www.wsj.com/finance/currencies/asian-currencies-consolidate-ahead-of-major-u-s-data-bb279c9a?mod=rss_markets_main",
-      "source": "WSJ市场",
-      "published_at_utc": "2026-12-23T14:34:00+00:00",
-      "tags": [
-        "利率与通胀",
-        "市场与风险"
-      ],
-      "original_title": "Dollar Rises After U.S. Inflation Data",
-      "title_zh": "美国通胀数据公布后美元上涨",
-      "translation_status": "translated"
-    },
-    {
-      "title": "U.S. Economic Sanctions Haven’t Fazed Its Global Adversaries",
-      "url": "https://www.wsj.com/finance/investing/u-s-economic-sanctions-havent-fazed-its-global-adversaries-77221f1f?mod=rss_markets_main",
-      "source": "WSJ市场",
-      "published_at_utc": "2026-12-23T11:36:00+00:00",
+      "published_at_utc": "2026-12-27T10:30:00+00:00",
       "tags": [
         "经济与就业"
       ],
-      "original_title": "U.S. Economic Sanctions Haven’t Fazed Its Global Adversaries",
-      "title_zh": "美国的经济制裁并未吓倒其全球对手",
+      "original_title": "Luxury’s Hottest Growth Trend Is Off-Limits to Investors",
+      "title_zh": "奢侈品牌最热门的增长趋势是投资者的禁区",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Forget the Magnificent Seven. Wall Street Crowns AI Giants as Tech’s 2027 Champs.",
+      "url": "https://www.wsj.com/finance/stocks/forget-the-magnificent-seven-wall-street-crowns-ai-giants-as-techs-2027-champs-c7199826?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-27T02:00:00+00:00",
+      "tags": [
+        "科技与AI",
+        "市场与风险"
+      ],
+      "original_title": "Forget the Magnificent Seven. Wall Street Crowns AI Giants as Tech’s 2027 Champs.",
+      "title_zh": "忘记七侠吧。华尔街将人工智能巨头捧为 2027 年科技领域冠军。",
+      "translation_status": "translated"
+    },
+    {
+      "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published_at_utc": "2026-12-26T18:45:00+00:00",
+      "tags": [
+        "科技与AI"
+      ],
+      "original_title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "title_zh": "“这让我彻夜难眠”：流氓人工智能代理会掏空我的银行账户和毕生积蓄吗？",
+      "translation_status": "translated"
+    },
+    {
+      "title": "How Hedge Funds Built to Be Weatherproof Got Hit in the Market’s AI Storms",
+      "url": "https://www.wsj.com/finance/investing/this-years-market-swings-were-so-wild-that-even-weatherproof-hedge-funds-were-hit-2ec096bf?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-25T10:30:00+00:00",
+      "tags": [
+        "科技与AI",
+        "市场与风险"
+      ],
+      "original_title": "How Hedge Funds Built to Be Weatherproof Got Hit in the Market’s AI Storms",
+      "title_zh": "防风雨的对冲基金如何在市场的人工智能风暴中受到打击",
       "translation_status": "translated"
     }
   ],
@@ -213,7 +214,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/SPY/history/",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "QQQ",
@@ -221,7 +222,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/QQQ/history/",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "IWM",
@@ -229,7 +230,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/IWM/history/",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "RSP",
@@ -237,7 +238,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/RSP/history/",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "SOXX",
@@ -245,7 +246,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/SOXX/history/",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "GLD",
@@ -253,7 +254,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/GLD/history/",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "UUP",
@@ -261,7 +262,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/UUP/history/",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "^TNX",
@@ -269,7 +270,7 @@
       "ok": true,
       "message": null,
       "url": "https://finance.yahoo.com/quote/^TNX/history/",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "VIX",
@@ -277,7 +278,7 @@
       "ok": true,
       "message": null,
       "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     {
       "name": "WSJ市场",

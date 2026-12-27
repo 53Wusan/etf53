@@ -33,7 +33,7 @@ export default function ShadowPage() {
     <div className="desk-heading"><h1>账户与对账</h1></div>
     {error && <div className="desk-alert">{error}</div>}
     {account && <section className="desk-panel">
-      <h2>方案② · 自动模拟账本</h2>
+      <h2>L90 · 自动模拟账本</h2>
       <p>启用 {account.activation_date} · 截至 {account.data_date} 美股收盘 · 金额均为美元</p>
       <div className="desk-summary">
         <article><span>当前现金</span><strong>{money(account.cash_usd)}</strong><small>可用模拟资金</small></article>

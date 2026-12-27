@@ -47,7 +47,13 @@
 .pd-versions>div{margin:14px 0;padding-left:16px;border-left:3px solid #d6dffa}
 .pd-versions>div:first-of-type{border-color:#435ccc}
 .pd-versions p{margin:3px 0}
-.hc-range{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.hc-range{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:9px}
+.paired .hc-range button{padding:6px 0;font-size:clamp(11px,3.1vw,14px)}
+.hc-guide article{padding:16px 0;border-bottom:1px solid #e3e8f3}
+.hc-guide article:last-child{padding-bottom:0;border:0}
+.hc-guide b{display:inline-block;min-width:68px;font-variant-numeric:tabular-nums}
+.paired .hc-guide p{margin:4px 0;font-size:14px;color:#203e60;line-height:1.65}
+@media(max-width:380px){.hc-range{grid-template-columns:repeat(3,1fr)}}
 .hc-range button[aria-pressed=true]{background:#304bad;border-color:#304bad;color:white}
 .hc-mode,.hc-key{display:flex;flex-wrap:wrap;gap:3px 12px;margin:9px 0}
 .hc .hc-mode button,.hc .hc-key button{border:none;border-radius:0;padding:4px 2px;min-height:36px}

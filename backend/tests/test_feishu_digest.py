@@ -58,6 +58,8 @@ def test_signed_delivery_and_redacted_transport_error(monkeypatch):
 
 
 def test_only_success_creates_receipt_and_repeated_day_is_skipped(tmp_path, monkeypatch):
+    # Exercise the scheduled digest, independent of the CI checkout event.
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
     monkeypatch.setenv('FEISHU_WEBHOOK_URL', 'https://open.feishu.cn/open-apis/bot/v2/hook/test-placeholder')
     monkeypatch.setenv('FEISHU_WEBHOOK_SECRET', 'fake-test-secret')
     public = tmp_path/'frontend/public/data'; public.mkdir(parents=True)

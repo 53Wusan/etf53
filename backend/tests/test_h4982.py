@@ -67,3 +67,20 @@ def test_release_does_not_send(tmp_path,monkeypatch):
     monkeypatch.setenv("GITHUB_EVENT_NAME","push")
     monkeypatch.setenv("GITHUB_EVENT_PATH",str(event))
     assert "仅发布网站" in feishu_digest.run(tmp_path)
+    monkeypatch.setenv("GITHUB_EVENT_NAME","schedule")
+    monkeypatch.delenv("FEISHU_WEBHOOK_URL",raising=False)
+    assert "配置" in feishu_digest.run(tmp_path)
+
+
+def test_published_legacy_definition_unchanged():
+    from app.services import account_observation as obs
+    from pathlib import Path
+    import hashlib
+    directory = obs._directory()
+    old = json.loads((directory/"kickoff.json").read_text(encoding="utf8"))["definition"]
+    services = Path(obs.__file__).parent
+    hashes = {name: hashlib.sha256((services/name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+              for name in old["code_sha256"]}
+    candidate = {**old, "code_sha256": hashes}
+    assert obs._chain_definition(directory,candidate) == old
+    assert obs._chain_definition(directory,dict(candidate,initial_usd=1)) != old

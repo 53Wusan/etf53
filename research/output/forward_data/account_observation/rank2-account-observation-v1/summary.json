@@ -2554,7 +2554,7 @@
   "valid_until": "2026-12-28T21:30:00+00:00",
   "run": {
     "status": "calculation_and_recording_ok",
-    "captured_at_utc": "2026-12-27T12:45:42.874313+00:00",
-    "github_run_url": "https://github.com/53Wusan/etf53/actions/runs/52110485587"
+    "captured_at_utc": "2026-12-27T14:29:54.330800+00:00",
+    "github_run_url": "https://github.com/53Wusan/etf53/actions/runs/52122937869"
   }
 }

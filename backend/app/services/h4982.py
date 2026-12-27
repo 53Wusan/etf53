@@ -1,4 +1,4 @@
-"""H4982. Same whole-share engine for trailing replays and signed-off close plans."""
+"""X125 and comparison portfolios. Same whole-share engine for trailing replays and signed-off close plans."""
 from copy import deepcopy
 import json
 import math
@@ -9,6 +9,12 @@ import pandas as pd
 from app.services.market_data import YahooChartProvider
 
 SYMBOLS = ("USD", "TQQQ", "UGL")
+MODELS = {
+    "X125": ("SOXL", "TQQQ", "UGL"),
+    "H2099": ("USD", "SOXL", "TQQQ", "UGL"),
+    "X30": ("SOXL", "TQQQ", "UGL"),
+    "H4982": SYMBOLS,
+}
 CAPITAL = 45000.
 FEE = SLIP = .001
 
@@ -43,25 +49,29 @@ def quotes(symbol, dates):
     return f
 
 
-def signals(soxx, qqq, score):
-    ma = soxx.rolling(150).mean()
-    strength = (soxx > ma).rolling(20).mean()
+def signals(soxx, qqq, score, name="H4982"):
+    mixed = name == "H2099"
+    length, recovery = (15, 5) if mixed else (20, 10)
+    target = .30 if name in ("X30", "H2099") else .35
+    ma = soxx.rolling(150 if name == "H4982" else 125).mean()
+    strength = (soxx > ma).rolling(length).mean()
     vol = soxx.pct_change().rolling(20).std()*math.sqrt(252)
-    chip = .75*strength*(.35/vol.clip(lower=.05)).clip(upper=1)
-    nasdaq = np.minimum(.85-chip, .45*((score+5)/20).clip(0, 1))
-    gold = (.96-chip-nasdaq).clip(0, .25)
-    w = pd.DataFrame(dict(USD=chip, TQQQ=nasdaq, UGL=gold)).rolling(5).mean()
-    dd = 1-qqq/qqq.rolling(252, min_periods=1).max()
-    ramp, steps = 10, []
+    chip = .75*strength*(target/vol.clip(lower=.05)).clip(upper=1)
+    nasdaq = np.minimum(.85-chip, (.30 if mixed else .45)*((score+5)/20).clip(0, 1))
+    gold = (.96-chip-nasdaq).clip(0, .45 if mixed else .25)
+    chips = MODELS[name][:-2]
+    w = pd.DataFrame({s: chip/len(chips) for s in chips} | dict(TQQQ=nasdaq, UGL=gold)).rolling(5).mean()
+    dd = 1-qqq/qqq.rolling(210 if mixed else 252, min_periods=1).max()
+    ramp, steps = recovery, []
     for loss in dd:
         if loss >= .175:
             ramp = 0
         elif ramp or loss < .15:
-            ramp = min(10, ramp+1)
+            ramp = min(recovery, ramp+1)
         steps.append(ramp)
-    w["USD"] *= np.array(steps)/10
-    w["TQQQ"] *= np.array(steps)/10
-    return w.assign(draw=dd, ramp=steps, vol=vol, above=strength*20,
+    for s in (*chips, "TQQQ"):
+        w[s] *= np.array(steps)/recovery
+    return w.assign(draw=dd, ramp=steps, vol=vol, above=strength*length, band=.10 if mixed else .075,
                     average=ma, last=soxx, score=score)
 
 
@@ -74,7 +84,7 @@ def execute(book, bars, day):
     available = cash
     fills = []
     orders = {a["symbol"]: a for a in book["actions"]}
-    for s in SYMBOLS:
+    for s in bars:
         bar = bars[s]
         pos = book["positions"].get(s, dict(quantity=0, cost=0.))
         split = int(bar["split_factor"])
@@ -119,59 +129,78 @@ def execute(book, bars, day):
     return fills
 
 
-def plan(book, bars, signal):
+def plan(book, bars, signal, legacy_value=0.):
     rows, actions = [], []
     receivable = sum(x["amount"] for x in book["due"])
-    nav = book["cash"]+receivable
+    nav = book["cash"]+receivable+legacy_value
+    band = signal.get("band", .075)
     for s, pos in book["positions"].items():
         value = pos["quantity"]*bars[s]["close"]
         nav += value
         rows.append(dict(symbol=s, value=value, **pos))
     reserve = 0.
-    for s in SYMBOLS:
+    for s in bars:
         price = bars[s]["close"]
         qty = book["positions"].get(s, {}).get("quantity", 0)
         want = signal[s]*nav
         delta = want-qty*price
         if want < 1e-7:
             order = -qty
-        elif abs(delta) >= .075*nav or (not qty and want >= .05*nav):
+        elif abs(delta) >= band*nav or (not qty and want >= .05*nav):
             order = max(-qty, int(math.copysign(math.floor(abs(delta)/price+1e-10), delta)))
         else:
             continue
         if order:
-            reason = "目标归零" if want < 1e-7 else ("首次建仓" if not qty else "偏差达到 7.5 个百分点")
+            reason = "目标归零" if want < 1e-7 else ("首次建仓" if not qty else f"偏差达到 {100*band:g} 个百分点")
             action = dict(symbol=s, quantity=abs(order), side="buy" if order > 0 else "sell",
                           reason=f"{reason} · 目标 {signal[s]:.1%}")
             if order > 0:
                 action["limit"] = price*1.06
                 reserve += order*action["limit"]*(1+SLIP)*(1+FEE)
             actions.append(action)
+    budget = book["cash"]
+    if legacy_value:
+        # Count every residual lot towards risk. Never anticipate a sale at this open.
+        risk = legacy_value+sum(r["value"] for r in rows if r["symbol"] != "UGL")
+        room = max(0., .85*nav-risk)
+        budget = min(budget, max(0., .96*nav-(nav-book["cash"]-receivable)))
+        for a in actions:
+            if a["side"] == "buy" and a["symbol"] != "UGL":
+                a["quantity"] = min(a["quantity"], math.floor(room/a["limit"]))
+                room = max(0., room-a["quantity"]*a["limit"])
+        reserve = sum(a["quantity"]*a["limit"]*(1+SLIP)*(1+FEE) for a in actions if a["side"] == "buy")
     for a in actions:
-        if a["side"] == "buy" and reserve > book["cash"]:
-            a["quantity"] = math.floor(a["quantity"]*book["cash"]/reserve+1e-10)
+        if a["side"] == "buy" and reserve > budget:
+            a["quantity"] = math.floor(a["quantity"]*budget/reserve+1e-10)
         a["amount"] = a["quantity"]*bars[a["symbol"]]["close"]
     book["actions"] = [a for a in actions if a["quantity"]]
     return dict(nav=nav, cash=book["cash"], receivable=receivable, rows=rows, signal=signal,
-                actions=book["actions"], closes={s: bars[s]["close"] for s in SYMBOLS})
+                actions=book["actions"], closes={s: bars[s]["close"] for s in bars})
 
 
-def inputs(folder, day, calendar):
+def inputs(folder, day, calendar, name="H4982", panel=None):
+    symbols = MODELS[name]
     end = pd.Timestamp(day)
     dates = calendar.valid_days(end-pd.DateOffset(years=7), end).tz_localize(None)
     if dates[-1] != end:
         raise ValueError("Not a completed session")
     scores = pd.read_csv(folder/day/"TQQQ_inputs.csv", index_col="date", parse_dates=True).loc[dates]
-    panel = {s: quotes(s, dates) for s in (*SYMBOLS, "SOXX", "QQQ")}
-    for s in ("TQQQ", "UGL"):
+    if panel is None:
+        panel = {}
+    for s in (*symbols, "SOXX", "QQQ"):
+        if s not in panel:
+            panel[s] = quotes(s, dates)
+    for s in symbols:
+        if s == "USD":
+            continue
         check = pd.read_csv(folder/day/f"{s}_inputs.csv").iloc[-1]
         if check.date != day or not math.isclose(check.raw_close, panel[s].close.iloc[-1], abs_tol=.01):
             raise ValueError("Desk close mismatch: "+s)
-    w = signals(panel["SOXX"].adjusted_close, panel["QQQ"].adjusted_close, scores.without_long)
+    w = signals(panel["SOXX"].adjusted_close, panel["QQQ"].adjusted_close, scores.without_long, name)
     if not np.isfinite(w.iloc[252:]).all().all():
         raise ValueError("Incomplete H4982 signals")
-    series = {s: panel[s][["open","close","dividend","split_factor"]].to_dict("records") for s in SYMBOLS}
-    bars = [{s: series[s][i] for s in SYMBOLS} for i in range(len(dates))]
+    series = {s: panel[s][["open","close","dividend","split_factor"]].to_dict("records") for s in symbols}
+    bars = [{s: series[s][i] for s in symbols} for i in range(len(dates))]
     return dates.strftime("%Y-%m-%d").tolist(), bars, w.to_dict("records")
 
 
@@ -182,9 +211,9 @@ def replay(days, bars, signals, first):
         prior, today = bars[i-1], bars[i]
         # Historical split ratios are known at the open. Round in the
         # day's actual share units, with no use of the day's opening price.
-        if any(today[s]["split_factor"] != 1 for s in SYMBOLS):
+        if any(today[s]["split_factor"] != 1 for s in today):
             prior, today = deepcopy(prior), deepcopy(today)
-            for s in SYMBOLS:
+            for s in today:
                 factor = int(today[s]["split_factor"])
                 if s in book["positions"]:
                     book["positions"][s]["quantity"] *= factor
@@ -205,7 +234,7 @@ def advance(prev, days, bars, weights, nxt):
         if not first or days[first-1] != prev["day"]:
             raise ValueError("H4982 session gap")
         gap = first != len(days)-1
-        for s in SYMBOLS:
+        for s in bars[first]:
             factor = math.prod(bar[s]["split_factor"] for bar in bars[first:])
             if not math.isclose(prev["view"]["closes"][s], bars[first-1][s]["close"]*factor, abs_tol=.01):
                 raise ValueError("Previous raw close mismatch: "+s)
@@ -220,21 +249,31 @@ def advance(prev, days, bars, weights, nxt):
 
 
 def record(folder, day, nxt, calendar):
-    dest = folder/"h4982_v1"
-    dest.mkdir(exist_ok=True)
-    file = dest/f"{day}.json"
-    if file.exists():
-        return
-    files = sorted(dest.glob("*.json"))
-    prev = json.loads(files[-1].read_text(encoding="utf8")) if files else None
-    days, bars, weights = inputs(folder, day, calendar)
-    snap = advance(prev, days, bars, weights, nxt)
-    history = json.loads((folder/"history_compare_v1.json").read_text(encoding="utf8"))
-    if history["cutoff"] == day:
-        for window in history["windows"].values():
+    from app.services.transition import record_switch
+    path = folder/"history_compare_v1.json"
+    history = json.loads(path.read_text(encoding="utf8"))
+    panel = {}
+    for name in MODELS:
+        dest = folder/(name.lower()+"_v1")
+        dest.mkdir(exist_ok=True)
+        file = dest/f"{day}.json"
+        windows = [w for w in history["windows"].values() if history["cutoff"] == day and name not in w["curves"]]
+        switch = name == "X125" and not (folder/"switch_v1"/file.name).exists()
+        if file.exists() and not windows and not switch:
+            continue
+        days, bars, weights = inputs(folder, day, calendar, name, panel)
+        if not file.exists():
+            files = sorted(dest.glob("*.json"))
+            prev = json.loads(files[-1].read_text(encoding="utf8")) if files else None
+            snap = advance(prev, days, bars, weights, nxt)
+            file.write_text(json.dumps(snap,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf8")
+        if switch:
+            record_switch(folder, days, bars, weights[-1], nxt)
+        for window in windows:
             first = days.index(window["dates"][0])
             if days[first:] != window["dates"]:
                 raise ValueError("Comparison dates differ")
-            window["curves"]["H4982"] = np.round(replay(days,bars,weights,first),2).tolist()
-        (folder/"history_compare_v1.json").write_text(json.dumps(history, separators=(",",":"),allow_nan=False),encoding="utf8")
-    file.write_text(json.dumps(snap,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf8")
+            window["curves"][name] = np.round(replay(days,bars,weights,first),2).tolist()
+    if history["cutoff"] == day:
+        history.setdefault("holds", {day: {}})
+        path.write_text(json.dumps(history, separators=(",",":"),allow_nan=False),encoding="utf8")

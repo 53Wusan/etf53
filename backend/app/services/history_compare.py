@@ -57,7 +57,28 @@ def replay(name, days, bars, slots, proxies, first):
     return curve
 
 
-def histories(fetch=external):
+def mark_holds(prices, days, previous):
+    """Carry component values forward at adjusted close, without rebalancing."""
+    prior = previous["cutoff"]
+    ledger = previous.get("holds", {prior: {}})
+    start = days.index(prior)+1
+    for i in range(start, len(days)):
+        last = ledger[days[i-1]]
+        today = {}
+        for name, key in (("B3", "classic"), ("B4", "equal")):
+            today[name] = {}
+            for s, weight in HOLDS[key].items():
+                frame = prices[s]
+                if last:
+                    units = last[name][s]/frame.close.iloc[i-1]
+                else:
+                    units = CAPITAL*weight/(frame.open.iloc[i]*1.001)
+                today[name][s] = float(units*frame.close.iloc[i])
+        ledger[days[i]] = today
+    return ledger
+
+
+def histories(fetch=external, previous=None):
     data = load_arrays()
     end = data["dates"][-1]
     start = end-pd.DateOffset(years=5)
@@ -89,16 +110,18 @@ def histories(fetch=external):
         if any(len(c) != len(days)-first or not np.all(np.isfinite(c)) or min(c) <= 0 for c in curves.values()):
             raise ValueError("Invalid simulation output")
         windows[str(n)] = dict(dates=days[first:], curves={k: np.round(c, 2).tolist() for k,c in curves.items()})
-    return dict(cutoff=days[-1], initial=CAPITAL, windows=windows)
+    holds = mark_holds(prices, days, previous) if previous else {days[-1]: {}}
+    return dict(cutoff=days[-1], initial=CAPITAL, windows=windows, holds=holds)
 
 
 def refresh(root, day):
     # A failed independent history download must never block the daily plan.
     path = root/"research/output/forward_data/history_compare_v1.json"
     try:
-        if path.exists() and read(path)["cutoff"] == day:
+        previous = read(path) if path.exists() else None
+        if previous and previous["cutoff"] == day:
             return
-        result = histories()
+        result = histories(previous=previous)
         if result["cutoff"] != day:
             raise ValueError("Cutoff mismatch")
         path.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False), encoding="utf8")

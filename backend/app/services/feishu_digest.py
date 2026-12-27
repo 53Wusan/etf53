@@ -124,6 +124,9 @@ def run(root: Path, *, failure: bool = False, now: datetime | None = None) -> st
     account = dict(account, buy_budget_usd=None,
                    next_open_plan=dict(account["next_open_plan"], actions=paired["views"][PRIMARY]["actions"]))
     text = daily_text(catalog, account, brief, now, site).replace("ETF日报", f"ETF日报 · {PRIMARY} 主模拟")
+    if not paired.get("reminder"):
+        raise DeliveryError("缺少换仓核对，停止发送")
+    text = text.replace("下一开盘模拟计划（未成交）：", paired["reminder"]+"\n\n独立起步的 X125 模拟（有旧仓勿叠加）：")
     send(url, secret, text)
     receipt.parent.mkdir(parents=True, exist_ok=True)
     receipt.write_text(json.dumps({"data_date": catalog["cutoff"], "sent_at_utc": now.isoformat(), "run_id": os.environ.get("GITHUB_RUN_ID"), "message_sha256": hashlib.sha256(text.encode()).hexdigest()}, indent=2), encoding="utf8")

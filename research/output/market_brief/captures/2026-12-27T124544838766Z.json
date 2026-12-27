@@ -1,0 +1,333 @@
+{
+  "version": "market-context-v2",
+  "status": "partial",
+  "market_date": "2026-12-24",
+  "generated_at_utc": "2026-12-27T12:45:44.838766+00:00",
+  "valid_until": "2026-12-28T21:30:00+00:00",
+  "market_ready": true,
+  "assessment": {
+    "trend": "震荡分化",
+    "short_term": "短期回升",
+    "risk": "常态",
+    "risk_reasons": [],
+    "technology": "科技走势未触发急跌观察线",
+    "summary": "震荡分化，短期回升。纳指100近5日+2.2%，标普500近5日+3.3%；科技走势未触发急跌观察线。"
+  },
+  "quotes": [
+    {
+      "symbol": "SPY",
+      "label": "标普500",
+      "date": "2026-12-24",
+      "fresh": true,
+      "close": 740.22998046875,
+      "return_1d_pct": 0.7883527596667994,
+      "return_5d_pct": 3.268253568323365,
+      "return_20d_pct": 3.6198291663868565,
+      "distance_ma50_pct": 0.513603695315723,
+      "distance_ma200_pct": 1.0070694474730857,
+      "drawdown_252_pct": -4.678109867619051,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/SPY/history/"
+    },
+    {
+      "symbol": "QQQ",
+      "label": "纳指100",
+      "date": "2026-12-24",
+      "fresh": true,
+      "close": 680.8400268554688,
+      "return_1d_pct": 0.5286030532177133,
+      "return_5d_pct": 2.1933459753309625,
+      "return_20d_pct": 7.587304082718194,
+      "distance_ma50_pct": 1.3510600531672523,
+      "distance_ma200_pct": -0.8430732564742582,
+      "drawdown_252_pct": -10.219278131279385,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/QQQ/history/"
+    },
+    {
+      "symbol": "IWM",
+      "label": "美国小盘",
+      "date": "2026-12-24",
+      "fresh": true,
+      "close": 268.07000732421875,
+      "return_1d_pct": 0.48731805078727763,
+      "return_5d_pct": 1.1890358360349573,
+      "return_20d_pct": 0.1068521444847148,
+      "distance_ma50_pct": -1.2355141899526023,
+      "distance_ma200_pct": -3.7814790106907026,
+      "drawdown_252_pct": -11.547328994806893,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/IWM/history/"
+    },
+    {
+      "symbol": "RSP",
+      "label": "标普等权",
+      "date": "2026-12-24",
+      "fresh": true,
+      "close": 217.85000610351562,
+      "return_1d_pct": 0.8284775364011843,
+      "return_5d_pct": 2.869935731769835,
+      "return_20d_pct": 1.358401065252246,
+      "distance_ma50_pct": 0.987656621864752,
+      "distance_ma200_pct": 4.149960422882559,
+      "drawdown_252_pct": -2.086319335633502,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/RSP/history/"
+    },
+    {
+      "symbol": "SOXX",
+      "label": "半导体",
+      "date": "2026-12-24",
+      "fresh": true,
+      "close": 141.75999450683594,
+      "return_1d_pct": -0.9571790185420981,
+      "return_5d_pct": -4.718379036199982,
+      "return_20d_pct": 10.937099227890524,
+      "distance_ma50_pct": -3.1001873271515934,
+      "distance_ma200_pct": -13.058432900011606,
+      "drawdown_252_pct": -34.93070580954492,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/SOXX/history/"
+    },
+    {
+      "symbol": "GLD",
+      "label": "黄金ETF",
+      "date": "2026-12-24",
+      "fresh": true,
+      "close": 332.44000244140625,
+      "return_1d_pct": 0.34107177300397584,
+      "return_5d_pct": -1.9900350692576896,
+      "return_20d_pct": 1.5238937389991714,
+      "distance_ma50_pct": -5.467548802025146,
+      "distance_ma200_pct": -14.885739368939932,
+      "drawdown_252_pct": -32.96228946701686,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/GLD/history/"
+    },
+    {
+      "symbol": "UUP",
+      "label": "美元ETF",
+      "date": "2026-12-24",
+      "fresh": true,
+      "close": 29.68000030517578,
+      "return_1d_pct": -0.23529309184611158,
+      "return_5d_pct": -2.1753455639182406,
+      "return_20d_pct": 0.27027000903734333,
+      "distance_ma50_pct": 0.506597594255842,
+      "distance_ma200_pct": 4.420822463684249,
+      "drawdown_252_pct": -2.688523589587599,
+      "change_5d_bp": null,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/UUP/history/"
+    },
+    {
+      "symbol": "^TNX",
+      "label": "美债10年收益率",
+      "date": "2026-12-24",
+      "fresh": true,
+      "close": 5.0279998779296875,
+      "return_1d_pct": 0.0,
+      "return_5d_pct": 1.1466441591095444,
+      "return_20d_pct": 3.712867708279144,
+      "distance_ma50_pct": 0.8039425304032788,
+      "distance_ma200_pct": 6.920256179107809,
+      "drawdown_252_pct": -5.3285633455420145,
+      "change_5d_bp": 5.699968338012695,
+      "provider": "yahoo",
+      "source_url": "https://finance.yahoo.com/quote/^TNX/history/"
+    }
+  ],
+  "vix": {
+    "date": "2026-12-24",
+    "close": 14.82,
+    "change_5d_pct": -27.28164867517173,
+    "prior252_percentile": 6.746031746031746,
+    "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "excluded_non_session_rows": 16
+  },
+  "breadth_relative_20d_pp": -2.2614281011346105,
+  "translation_complete": true,
+  "news": [
+    {
+      "title": "Luxury’s Hottest Growth Trend Is Off-Limits to Investors",
+      "url": "https://www.wsj.com/finance/investing/luxurys-hottest-growth-trend-is-off-limits-to-investors-27da6fdb?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-27T10:30:00+00:00",
+      "tags": [
+        "经济与就业"
+      ],
+      "original_title": "Luxury’s Hottest Growth Trend Is Off-Limits to Investors",
+      "title_zh": "奢侈品牌最热门的增长趋势是投资者的禁区",
+      "translation_status": "translated"
+    },
+    {
+      "title": "Forget the Magnificent Seven. Wall Street Crowns AI Giants as Tech’s 2027 Champs.",
+      "url": "https://www.wsj.com/finance/stocks/forget-the-magnificent-seven-wall-street-crowns-ai-giants-as-techs-2027-champs-c7199826?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-27T02:00:00+00:00",
+      "tags": [
+        "科技与AI",
+        "市场与风险"
+      ],
+      "original_title": "Forget the Magnificent Seven. Wall Street Crowns AI Giants as Tech’s 2027 Champs.",
+      "title_zh": "忘记七侠吧。华尔街将人工智能巨头捧为 2027 年科技领域冠军。",
+      "translation_status": "translated"
+    },
+    {
+      "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published_at_utc": "2026-12-26T18:45:00+00:00",
+      "tags": [
+        "科技与AI"
+      ],
+      "original_title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "title_zh": "“这让我彻夜难眠”：流氓人工智能代理会掏空我的银行账户和毕生积蓄吗？",
+      "translation_status": "translated"
+    },
+    {
+      "title": "How Hedge Funds Built to Be Weatherproof Got Hit in the Market’s AI Storms",
+      "url": "https://www.wsj.com/finance/investing/this-years-market-swings-were-so-wild-that-even-weatherproof-hedge-funds-were-hit-2ec096bf?mod=rss_markets_main",
+      "source": "WSJ市场",
+      "published_at_utc": "2026-12-25T10:30:00+00:00",
+      "tags": [
+        "科技与AI",
+        "市场与风险"
+      ],
+      "original_title": "How Hedge Funds Built to Be Weatherproof Got Hit in the Market’s AI Storms",
+      "title_zh": "防风雨的对冲基金如何在市场的人工智能风暴中受到打击",
+      "translation_status": "translated"
+    }
+  ],
+  "events": [],
+  "calendar_complete": false,
+  "sources": [
+    {
+      "name": "SPY",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/SPY/history/",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "QQQ",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/QQQ/history/",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "IWM",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/IWM/history/",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "RSP",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/RSP/history/",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "SOXX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/SOXX/history/",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "GLD",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/GLD/history/",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "UUP",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/UUP/history/",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "^TNX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://finance.yahoo.com/quote/^TNX/history/",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "VIX",
+      "kind": "quote",
+      "ok": true,
+      "message": null,
+      "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "data_date": "2026-12-24"
+    },
+    {
+      "name": "WSJ市场",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "data_date": null
+    },
+    {
+      "name": "MarketWatch",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "data_date": null
+    },
+    {
+      "name": "美联储政策",
+      "kind": "news",
+      "ok": true,
+      "message": null,
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "data_date": null
+    },
+    {
+      "name": "美联储会议",
+      "kind": "calendar",
+      "ok": true,
+      "message": null,
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "data_date": null
+    },
+    {
+      "name": "BEA经济数据",
+      "kind": "calendar",
+      "ok": false,
+      "message": "未识别到BEA日程，不能当作没有事件",
+      "url": "https://www.bea.gov/news/schedule",
+      "data_date": null
+    },
+    {
+      "name": "BLS经济数据",
+      "kind": "calendar",
+      "ok": false,
+      "message": "来源暂不可读取（HTTP 403）",
+      "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+      "data_date": null
+    }
+  ],
+  "note": "规则描述已发生的收盘状态，不预测下一日方向；新闻按主题和时间筛选，不是AI解读，不参与现网买卖。"
+}

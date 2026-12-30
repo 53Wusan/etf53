@@ -253,78 +253,35 @@ def record(root, account):
 
 
 def publish(root, account):
+    from app.services.transition import allocation, reminder
     public = root/"frontend/public/data"
-    folder = root/"research/output/forward_data/paired_v1"
+    folder = root/"research/output/forward_data/switch_v1"
     records = [read(file) for file in sorted(folder.glob("*.json"))]
     current = records[-1]
+    day = current["day"]
+    nxt, opening, _ = sessions(day)
     catalog = read(public/"catalog-rank2.json")
-    ok = (current["day"] == account["data_date"] == catalog["cutoff"]
-          and not catalog["stale"] and account.get("next_open_plan") is not None
-          and pd.Timestamp(current["opening"]) == pd.Timestamp(catalog["open_at"]))
-    history = []
-    trades = {name: [] for name in RULES}
-    for rec in records:
-        history.append(dict(day=rec["day"], benchmark=rec["benchmark"], gap=rec["gap"],
-                            **{k: v["nav"] for k, v in rec["views"].items()}))
-        for name in trades:
-            trades[name].extend(rec["views"][name]["fills"])
-    legacy = [dict(date=t["date"], symbol=t["symbol"], side=t["side"], amount=t["gross_hkd"]/7.8,
-                   reason=t["reason"]) for t in account["trades"]]
-    prior = [t for t in legacy if t["date"] <= START]
-    for name in RULES:
-        trades[name] = prior+trades[name]
-    trades["legacy"] = legacy
-    data = {k: v for k, v in current.items() if k != "books"}
-    for name in RULES:
-        book = current["books"][name]
-        for row in data["views"][name]["rows"]:
-            s = row["symbol"]
-            if s in book["core"] and row["first"] <= START:
-                p = book["core"][s]
-                age = (date.fromisoformat(current["day"])-date.fromisoformat(p["first"])).days
-                close = row["value"]/sum(q for q, _ in p["lots"])
-                row.update(inherited=True, daysLeft=max(0, 150-age), drop=max(0., 1-close/p["peak"]))
-    from app.services.h4982 import MODELS
-    from app.services.transition import reminder
-    for name in (*MODELS, "switch"):
-        series = [read(f) for f in sorted((folder.parent/(name.lower()+"_v1")).glob("*.json"))]
-        if series:
-            latest = series[-1]
-            if (latest["day"], latest["next"]) != (current["day"], current["next"]):
-                raise ValueError(name+" book is out of sync")
-            data["views"][name] = latest["view"]
-        elif ok:
-            raise ValueError("Missing book: "+name)
-        else:
-            data["views"][name] = dict(nav=0, cash=0, rows=[], actions=[], fills=[], unavailable=True)
-        trades[name] = [t for rec in series for t in rec["view"]["fills"]]
-        by_day = {r["day"]: r["view"]["nav"] for r in series}
-        for row in history:
-            row[name] = by_day.get(row["day"])
-        if name == PRIMARY:
-            h_records = series
-    main = data["views"][PRIMARY]
-    comparison = read(folder.parent/"history_compare_v1.json")
-    holds = comparison.get("holds", {})
-    for row in history:
-        if row["day"] in holds:
-            values = holds[row["day"]]
-            for name in ("B3", "B4"):
-                row[name] = sum(values[name].values()) if values else comparison["initial"]
-    data["holds"] = holds.get(current["day"])
-    data["reminder"] = reminder(data["views"]["switch"]) if ok else ""
-    data.update(ok=bool(ok), history=history, trades=trades)
+    ok = (day == account["data_date"] == catalog["cutoff"]
+          and not catalog["stale"] and nxt == current["next"]
+          and (account.get("next_open_plan") or {}).get("next_open_date") == nxt
+          and pd.Timestamp(opening) == pd.Timestamp(catalog["open_at"]))
+    view = current["view"]
     if not ok:
-        for v in data["views"].values():
-            v["actions"] = []
-    data["primary"] = PRIMARY
-    positions = {r["symbol"]: dict(quantity=r["quantity"], lots=1, profit_pct=100*(r["value"]/r["cost"]-1))
-                 for r in main["rows"]}
-    fills = [dict(t, signal_date=h_records[-2]["day"]) for t in main["fills"]] if len(h_records)>1 else []
-    report = dict(primary=PRIMARY, reminder=data["reminder"], data_date=current["day"], initial_usd=45000, equity_usd=main["nav"],
-                  cash_usd=main["cash"], receivable_usd=main.get("receivable", 0),
-                  positions=positions, trades=fills, opening=current["opening"],
-                  next_open_plan=dict(signal_date=current["day"], next_open_date=current["next"],
-                                      actions=main["actions"]) if ok else None)
-    (public/"x125-report.json").write_text(json.dumps(report if not main.get("unavailable") else {}, allow_nan=False), encoding="utf8")
-    (public/"paired.json").write_text(json.dumps(data, ensure_ascii=False, allow_nan=False), encoding="utf8")
+        view["actions"] = []
+    view["allocation"] = allocation(view, ok)
+    history = [dict(day=r["day"], X125=r["view"]["nav"]) for r in records]
+    trades = [dict(t, signal_date=records[i-1]["day"], weight=t["amount"]/records[i-1]["view"]["nav"])
+              for i,r in enumerate(records) if i for t in r["view"]["fills"]]
+    data = dict(primary=PRIMARY, day=day, next=nxt, opening=opening, ok=bool(ok),
+                views={PRIMARY:view}, history=history, trades={PRIMARY:trades},
+                reminder=reminder(view) if ok else "")
+    positions = {r["symbol"]:dict(quantity=r.get("quantity"), lots=r.get("lots",1),
+                  legacy="lots" in r, profit_pct=100*(r["value"]/r["cost"]-1))
+                 for r in view["rows"]+view["legacy"]}
+    report = dict(primary=PRIMARY, reminder=data["reminder"], data_date=day,
+                  initial_usd=records[0]["view"]["nav"], equity_usd=view["nav"],
+                  cash_usd=view["cash"], receivable_usd=view.get("receivable", 0),
+                  positions=positions, trades=[t for t in trades if t["date"] == day], opening=opening,
+                  next_open_plan=dict(signal_date=day,next_open_date=nxt,actions=view["actions"]) if ok else None)
+    for filename,obj in (("x125-report", report),("paired", data)):
+        (public/(filename+".json")).write_text(json.dumps(obj, ensure_ascii=False,allow_nan=False),encoding="utf8")

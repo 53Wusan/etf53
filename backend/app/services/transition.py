@@ -76,8 +76,49 @@ def record_switch(folder, days, bars, signal, nxt):
     path.write_text(json.dumps(snap, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf8")
 
 
+def allocation(view, active=True):
+    """Close-marked estimates, using one fixed NAV for the entire order list."""
+    nav = view["nav"]
+    values = {r["symbol"]: r["value"] for r in view["rows"]+view["legacy"]}
+    held = sum(values.values())
+    if not nav > 0 or not math.isclose(held+view["cash"]+view.get("receivable",0.), nav, abs_tol=.01):
+        raise ValueError("Invalid transition balance")
+    result = dict(held=held/nav, cash=view["cash"]/nav, weights={s:x/nav for s,x in values.items()})
+    if not active:
+        return result
+    buy = sell = fees = 0.
+    for a in view["actions"]:
+        s, amount = a["symbol"], a["amount"]
+        if amount <= 0 or a["side"] not in ("buy","sell"):
+            raise ValueError("Invalid action")
+        before = values.get(s, 0.)
+        if a["side"] == "buy":
+            buy += amount
+            fees += amount*((1+engine.SLIP)*(1+engine.FEE)-1)
+            values[s] = before+amount
+        else:
+            sell += amount
+            fees += amount*(1-(1-engine.FEE)*(1-engine.SLIP if "quantity" in a else 1))
+            values[s] = before-amount
+        a.update(weight=amount/nav, before=before/nav)
+    after = nav-fees
+    cash = view["cash"]-buy+sell-fees
+    if cash < -.01 or any(x < -.01 for x in values.values()):
+        raise ValueError("Unfunded transition")
+    for a in view["actions"]:
+        a["after"] = max(0., values[a["symbol"]])/after
+    result.update(buy=buy/nav, sell=sell/nav, invested=sum(values.values())/after,
+                  available=cash/after, projected={s:max(0.,x)/after for s,x in values.items()})
+    return result
+
+
 def reminder(view):
-    lines = ["A5 转 X125 · 有旧仓只看本段，勿与空仓单相加。核对并撤销冲突的 H4982 或 A5 未成交挂单，按实际持仓复核。"]
+    p = view.get("allocation") or allocation(view)
+    lines = [f'X125 · 买入 {p["buy"]:.2%} · 卖出 {p["sell"]:.2%}（占 ETF 账户净值）',
+             f'总持仓 {p["held"]:.2%} → {p["invested"]:.2%} · 现金 {p["cash"]:.2%} → {p["available"]:.2%}',
+             '含旧仓，按收盘价估算全部成交并计费，跳空或跳过会改变结果。请核对实际持仓及挂单。']
+    if view.get("receivable"):
+        lines.append(f'另有应收分红 ${view["receivable"]:,.2f}')
     if view["gap"]:
         lines.append("期间行情有缺口，请先核对成交。")
     if view["skipped"]:
@@ -88,17 +129,17 @@ def reminder(view):
         side = "拟买入" if a["side"] == "buy" else "拟卖出"
         units = f'{a["quantity"]:.4f}'.rstrip('0').rstrip('.')+" 股" if "quantity" in a else "最早一笔"
         cap = f' · 开盘高于 ${a["limit"]:.4f} 跳过' if "limit" in a else ""
-        lines.append(f'{a["symbol"]} {side} {units} · 约 ${a["amount"]:,.2f}{cap} · {a["reason"]}')
+        lines.append(f'{a["symbol"]} {side} {units} · 占净值 {a["weight"]:.2%} · 仓位 {a["before"]:.2%} → {a["after"]:.2%} · 约 ${a["amount"]:,.2f}{cap} · {a["reason"]}')
     for r in view["rows"]:
         if not any(a["symbol"] == r["symbol"] for a in view["actions"]):
-            lines.append(f'{r["symbol"]} 保留 · 已有 {r["value"]/view["nav"]:.1%} · 目标 {view["signal"][r["symbol"]]:.1%}')
+            lines.append(f'{r["symbol"]} 保留 · 已有 {r["value"]/view["nav"]:.2%} · 目标 {view["signal"][r["symbol"]]:.1%}')
     if view["legacy"]:
         lines.append("旧仓只卖不买，卖款下次计划可用。")
         for r in view["legacy"]:
             if any(a["symbol"] == r["symbol"] for a in view["actions"]):
                 continue
             state = f'已保护，回落 {r["drop"]:.1%} / 10%' if r["armed"] else "未启动保护"
-            lines.append(f'{r["symbol"]} 继续持有 {r["lots"]} 笔 · {state} · 距到期 {r["daysLeft"]} 天')
+            lines.append(f'{r["symbol"]} 继续持有 {r["lots"]} 笔 · 仓位 {r["value"]/view["nav"]:.2%} · {state} · 距到期 {r["daysLeft"]} 天')
     else:
         lines.append("旧标的已退出，继续按承接账户的实际余额模拟。")
     return "\n".join(lines)

@@ -36,6 +36,10 @@ def main() -> None:
 
             from app.services.shadow_account import update
             account_path = Path(args.account)
+            if json.loads(account_path.read_text(encoding="utf8")).get("active_strategy") == "X125":
+                # The vault step records the single transition book after validation.
+                print(json.dumps({k: result[k] for k in ("status", "data_date", "completed_at")}))
+                return
             from app.services.account_observation import capture
             from app.services.daily_update import _save
             from app.services.research_cockpit import _research_output

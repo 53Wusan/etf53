@@ -4,7 +4,6 @@ import pandas as pd
 import pytest
 
 from app.services import h4982 as engine, paired_desk as desk, transition
-from app.services.history_compare import mark_holds, HOLDS
 
 DAY = "2026-12-24"
 FOLDER = Path(__file__).resolve().parents[2]/"research/output/forward_data"
@@ -79,11 +78,47 @@ def test_next_open_settles_once(tmp_path, monkeypatch):
     assert not after["old"]["actions"]
 
 
-def test_hold_monitors_do_not_rebalance():
-    days = ["d0","d1","d2"]
-    frames = {s:pd.DataFrame(dict(open=[10.,10.,10.],close=[10.,10.,10.]))
-              for weights in HOLDS.values() for s in weights}
-    frames["SOXL"]["close"] = [10.,20.,30.]
-    values = mark_holds(frames, days, {"cutoff":"d0"})
-    assert values["d2"]["B3"]["SOXL"] == pytest.approx(.30*45000*3/1.001)
-    assert values["d2"]["B4"]["SOXL"] == pytest.approx(.25*45000*3/1.001)
+def test_percentages_include_legacy_both_sides_and_fees():
+    v = dict(nav=10000., cash=2000., receivable=100.,
+             rows=[dict(symbol="TQQQ",value=3000.)], legacy=[dict(symbol="EDC",value=4900.)],
+             actions=[dict(symbol="TQQQ",side="buy",amount=1000.,quantity=20),
+                      dict(symbol="EDC",side="sell",amount=1500.)])
+    p = transition.allocation(v)
+    assert (p["held"],p["buy"],p["sell"]) == (.79,.10,.15)
+    after = 10000-1000*(1.001**2-1)-1.5
+    assert p["invested"] == pytest.approx(7400/after)
+    assert p["available"]+p["invested"]+100/after == pytest.approx(1)
+    assert v["actions"][1]["after"] == pytest.approx(3400/after)
+    assert v["actions"][0]["before"] == .30
+    assert "invested" not in transition.allocation(v,False)
+    v["actions"] = []
+    p = transition.allocation(v)
+    assert p["buy"] == p["sell"] == 0 and p["held"] == p["invested"]
+
+
+def test_single_primary_and_stale_guard(tmp_path):
+    import json, shutil
+    day="2026-12-29"
+    folder=tmp_path/"research/output/forward_data"
+    folder.mkdir(parents=True)
+    shutil.copytree(FOLDER/"switch_v1",folder/"switch_v1",ignore=lambda _,files:[s for s in files if s > day+".json"])
+    shutil.copy2(FOLDER/"history_compare_v1.json",folder)
+    engine.record(folder,day,"2026-12-30",desk.CAL)
+    assert not (folder/"x30_v1").exists() and not (folder/"h2099_v1").exists()
+    assert all(set(w["curves"])=={"X125","A5","legacy","H2099","classic"} for w in desk.read(folder/"history_compare_v1.json")["windows"].values())
+    public=tmp_path/"frontend/public/data"
+    public.mkdir(parents=True)
+    for stale in (False,True):
+        (public/"catalog-rank2.json").write_text(json.dumps(dict(cutoff=day,stale=stale,open_at=desk.sessions(day)[1])))
+        desk.publish(tmp_path,dict(data_date=day,next_open_plan=dict(next_open_date="2026-12-30")))
+        data=desk.read(public/"paired.json")
+        report=desk.read(public/"x125-report.json")
+        assert list(data["views"])==["X125"] and len(report["positions"])==5
+        view=data["views"]["X125"]
+        if stale:
+            assert not view["actions"] and not data["reminder"] and not report["next_open_plan"]
+        else:
+            assert view["actions"][0]["quantity"]==4
+            assert "买入 0.52%" in data["reminder"]==report["reminder"]
+            assert "总持仓 95.41%" in data["reminder"]
+            assert "独立起步" not in data["reminder"]

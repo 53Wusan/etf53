@@ -253,20 +253,22 @@ def record(folder, day, nxt, calendar):
     path = folder/"history_compare_v1.json"
     history = json.loads(path.read_text(encoding="utf8"))
     panel = {}
-    for name in MODELS:
-        dest = folder/(name.lower()+"_v1")
-        dest.mkdir(exist_ok=True)
-        file = dest/f"{day}.json"
+    history.pop("holds", None)
+    selected = ("X125","H2099","A5","legacy","classic")
+    for w in history["windows"].values():
+        w["curves"] = {k:v for k,v in w["curves"].items() if k in selected}
+    for name in ("X125", "H2099"):
         windows = [w for w in history["windows"].values() if history["cutoff"] == day and name not in w["curves"]]
-        switch = name == "X125" and not (folder/"switch_v1"/file.name).exists()
-        if file.exists() and not windows and not switch:
+        switch = name == "X125" and not (folder/"switch_v1"/f"{day}.json").exists()
+        if not windows and not switch:
             continue
-        days, bars, weights = inputs(folder, day, calendar, name, panel)
-        if not file.exists():
-            files = sorted(dest.glob("*.json"))
-            prev = json.loads(files[-1].read_text(encoding="utf8")) if files else None
-            snap = advance(prev, days, bars, weights, nxt)
-            file.write_text(json.dumps(snap,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf8")
+        try:
+            days, bars, weights = inputs(folder, day, calendar, name, panel)
+        except Exception as exc:
+            if name == "X125":
+                raise
+            print("::warning::Comparison unavailable", name, type(exc).__name__)
+            continue
         if switch:
             record_switch(folder, days, bars, weights[-1], nxt)
         for window in windows:
@@ -274,6 +276,4 @@ def record(folder, day, nxt, calendar):
             if days[first:] != window["dates"]:
                 raise ValueError("Comparison dates differ")
             window["curves"][name] = np.round(replay(days,bars,weights,first),2).tolist()
-    if history["cutoff"] == day:
-        history.setdefault("holds", {day: {}})
-        path.write_text(json.dumps(history, separators=(",",":"),allow_nan=False),encoding="utf8")
+    path.write_text(json.dumps(history, separators=(",",":"),allow_nan=False),encoding="utf8")

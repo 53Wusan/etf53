@@ -68,7 +68,7 @@ def test_only_success_creates_receipt_and_repeated_day_is_skipped(tmp_path, monk
     c, a, _ = samples()
     (public/'paired.json').write_text(json.dumps(dict(ok=True, day=c['cutoff'],
         next=a['next_open_plan']['next_open_date'], opening='2099-01-01T00:00:00+00:00',
-        primary='X125', reminder='A5 转 X125 · GDXU 拟卖出最早一笔', views={'K35': {'actions': [dict(symbol='OLD',side='sell')]},
+        primary='X125', reminder='总持仓 60.00% → 63.00% · GDXU 拟卖出最早一笔', views={'K35': {'actions': [dict(symbol='OLD',side='sell')]},
                               'X125': {'actions': [dict(symbol='SOXL',side='buy',amount=1234.56,quantity=20,limit=65)]}})))
     calls = []
     def failed(*args): raise f.DeliveryError('failed')
@@ -79,8 +79,8 @@ def test_only_success_creates_receipt_and_repeated_day_is_skipped(tmp_path, monk
     assert f.run(tmp_path, now=NOW).startswith('sent:')
     assert f.run(tmp_path, now=NOW).startswith('skipped:')
     assert len(calls) == 1
-    assert 'X125 主模拟' in calls[0][-1] and 'GDXU 拟卖出最早一笔' in calls[0][-1] and 'SOXL 拟买入 20 股' in calls[0][-1]
-    assert 'OLD' not in calls[0][-1] and '1,234.56' in calls[0][-1]
+    assert 'X125 主模拟' in calls[0][-1] and 'GDXU 拟卖出最早一笔' in calls[0][-1] and '总持仓 60.00% → 63.00%' in calls[0][-1]
+    assert 'OLD' not in calls[0][-1] and '1,234.56' not in calls[0][-1]
 
 
 def test_missing_secret_never_sends(monkeypatch, tmp_path):

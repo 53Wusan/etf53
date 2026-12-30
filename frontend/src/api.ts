@@ -46,10 +46,10 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
       value.last_completed_session = '等待自动更新'
     }
     if (url.pathname === '/execution/catalog' && url.searchParams.get('profile') === 'rank2') {
-      const account = await staticSnapshot('account.json') as { next_open_plan: { signal_date: string; next_open_date: string; actions: unknown[] } | null; buy_budget_usd: number; positions: Record<string, unknown>; cash_usd: number; data_date: string }
+      const account = await staticSnapshot('account.json') as { primary?:string; next_open_plan: { signal_date: string; next_open_date: string; actions: unknown[] } | null; buy_budget_usd: number; positions: Record<string, unknown>; cash_usd: number; data_date: string }
       const open = Date.parse(String(value.open_at))
       const plan = account.next_open_plan
-      const review = await staticSnapshot('account-observation.json').catch(() => null)
+      const review = account.primary==='X125' ? null : await staticSnapshot('account-observation.json').catch(() => null)
       if (review?.data_date === account.data_date && Array.isArray(review.curve)) {
         value.peak = Math.max(Number(review.initial_usd), ...review.curve.map(p => p.equity_usd))
         value.updated_at = (review.run as {captured_at_utc?: string})?.captured_at_utc
@@ -58,7 +58,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
       if (account.data_date !== value.cutoff || value.partial_update || !Number.isFinite(open)
           || Date.now() >= open || !plan || plan.signal_date !== value.cutoff
           || plan.next_open_date !== String(value.open_at).slice(0,10) || !Array.isArray(plan.actions)
-          || !(account.buy_budget_usd > 0)) {
+          || (account.primary!=='X125' && !(account.buy_budget_usd > 0))) {
         value.pause = account.data_date !== value.cutoff ? '账户与行情日期不同'
           : Date.now() >= open ? '计划对应的开盘时间已过' : '计划或时间信息缺失'
         value.stale = true

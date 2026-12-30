@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from app.services.execution_research import FX, CapitalPolicy, load_arrays, simulate
-from app.services.paired_desk import CAL, CORE, RULES, execute, plan, read
+from app.services.paired_desk import CAL, CORE, execute, plan, read
 from app.services.market_data import YahooChartProvider
 from app.services.public_history import PublicHistoryProvider
 from app.services.research_cockpit import benchmark_frame, input_frame
@@ -57,28 +57,7 @@ def replay(name, days, bars, slots, proxies, first):
     return curve
 
 
-def mark_holds(prices, days, previous):
-    """Carry component values forward at adjusted close, without rebalancing."""
-    prior = previous["cutoff"]
-    ledger = previous.get("holds", {prior: {}})
-    start = days.index(prior)+1
-    for i in range(start, len(days)):
-        last = ledger[days[i-1]]
-        today = {}
-        for name, key in (("B3", "classic"), ("B4", "equal")):
-            today[name] = {}
-            for s, weight in HOLDS[key].items():
-                frame = prices[s]
-                if last:
-                    units = last[name][s]/frame.close.iloc[i-1]
-                else:
-                    units = CAPITAL*weight/(frame.open.iloc[i]*1.001)
-                today[name][s] = float(units*frame.close.iloc[i])
-        ledger[days[i]] = today
-    return ledger
-
-
-def histories(fetch=external, previous=None):
+def histories(fetch=external):
     data = load_arrays()
     end = data["dates"][-1]
     start = end-pd.DateOffset(years=5)
@@ -98,20 +77,19 @@ def histories(fetch=external, previous=None):
             bar[s] = tuple(map(float, row))
     proxy = fetch("SOXX", dates).close
     proxies = [proxy.iloc[max(0, i-124):i+1] for i in range(len(days))]
-    prices = {**frames, "UDOW": fetch("UDOW", dates), "QLD": checked(benchmark_frame("QLD"), dates)}
+    prices = {**frames, "QLD": checked(benchmark_frame("QLD"), dates)}
     windows = {}
     for n in range(1, 6):
         first = int(dates.searchsorted(end-pd.DateOffset(years=n)))
         control = simulate(data, RULE, start=days[first], detail=True,
                            capital=CapitalPolicy(initial_usd=CAPITAL, reserve_hkd=0))
-        curves = {k: replay(k, days, bars, slots, proxies, first) for k in RULES}
+        curves = {k: replay(k, days, bars, slots, proxies, first) for k in ("A5",)}
         curves["legacy"] = [x["equity_hkd"]/FX for x in control["daily"]]
-        curves.update({k: passive(w, prices, first) for k, w in HOLDS.items()})
+        curves.update({k: passive(w, prices, first) for k, w in HOLDS.items() if k == "classic"})
         if any(len(c) != len(days)-first or not np.all(np.isfinite(c)) or min(c) <= 0 for c in curves.values()):
             raise ValueError("Invalid simulation output")
         windows[str(n)] = dict(dates=days[first:], curves={k: np.round(c, 2).tolist() for k,c in curves.items()})
-    holds = mark_holds(prices, days, previous) if previous else {days[-1]: {}}
-    return dict(cutoff=days[-1], initial=CAPITAL, windows=windows, holds=holds)
+    return dict(cutoff=days[-1], initial=CAPITAL, windows=windows)
 
 
 def refresh(root, day):
@@ -121,7 +99,7 @@ def refresh(root, day):
         previous = read(path) if path.exists() else None
         if previous and previous["cutoff"] == day:
             return
-        result = histories(previous=previous)
+        result = histories()
         if result["cutoff"] != day:
             raise ValueError("Cutoff mismatch")
         path.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False), encoding="utf8")

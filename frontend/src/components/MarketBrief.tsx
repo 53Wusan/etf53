@@ -25,7 +25,6 @@ export default function MarketBrief({ revision }: { revision: number }) {
     if (!brief) return
     setCopying(true)
     setCopyState('')
-    let reminder=''
     let account: Account | null = null
     try {
       if (staticDesk) {
@@ -34,11 +33,11 @@ export default function MarketBrief({ revision }: { revision: number }) {
         const main: Account & {opening:string;primary:string;reminder?:string} = await r.json()
         if(main.primary!=='X125') throw Error()
         if (!(Date.now()<Date.parse(main.opening)) || main.data_date!==brief.market_date) main.next_open_plan=null
-        if(main.next_open_plan && main.reminder) reminder=main.reminder+'\n\n以下为独立起步的 X125 模拟，有旧仓勿叠加。\n'
+        if(!main.next_open_plan) main.reminder=''
         account=main
       } else account = await api<Account>('/account')
     } catch { /* Explicitly marked as unavailable in copied text. */ }
-    const text = (staticDesk?'X125 主模拟\n'+reminder:'')+morningReportText(brief, account)
+    const text = (staticDesk?'X125 主模拟\n':'')+morningReportText(brief, account)
     try {
       await navigator.clipboard.writeText(text)
       setCopyState('已复制，直接粘贴给凌分析')

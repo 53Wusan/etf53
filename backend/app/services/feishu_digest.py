@@ -69,6 +69,8 @@ def daily_text(catalog: dict, account: dict, brief: dict, now: datetime, site: s
             lines.append("当日：" + "｜".join(quotes))
     else:
         lines.append("市场环境待核验；模拟账户计划已核验。")
+    if account.get("reminder"):
+        return "\n".join([*lines, "", account["reminder"], site])
     lines.append("\n下一开盘模拟计划（未成交）：")
     if not plan.get("actions"):
         lines.append("今日无买卖计划。")
@@ -121,12 +123,11 @@ def run(root: Path, *, failure: bool = False, now: datetime | None = None) -> st
         raise DeliveryError(f"{PRIMARY} 计划与行情不同步")
     if now >= datetime.fromisoformat(paired["opening"]):
         return "skipped: 已开盘，计划失效"
-    account = dict(account, buy_budget_usd=None,
+    account = dict(account, buy_budget_usd=None, reminder=paired.get("reminder"),
                    next_open_plan=dict(account["next_open_plan"], actions=paired["views"][PRIMARY]["actions"]))
     text = daily_text(catalog, account, brief, now, site).replace("ETF日报", f"ETF日报 · {PRIMARY} 主模拟")
     if not paired.get("reminder"):
         raise DeliveryError("缺少换仓核对，停止发送")
-    text = text.replace("下一开盘模拟计划（未成交）：", paired["reminder"]+"\n\n独立起步的 X125 模拟（有旧仓勿叠加）：")
     send(url, secret, text)
     receipt.parent.mkdir(parents=True, exist_ok=True)
     receipt.write_text(json.dumps({"data_date": catalog["cutoff"], "sent_at_utc": now.isoformat(), "run_id": os.environ.get("GITHUB_RUN_ID"), "message_sha256": hashlib.sha256(text.encode()).hexdigest()}, indent=2), encoding="utf8")

@@ -9,7 +9,13 @@ import pandas_market_calendars as mcal
 root = Path(__file__).resolve().parents[1]
 path = root / "account/config.json"
 config = json.loads(path.read_text(encoding="utf8"))
-if not config.get("activation_date"):
+if (root/"research/output/forward_data/switch_v1").is_dir():
+    # The deployed desk now runs only the inherited X125 book. Leave the
+    # encrypted legacy account and its historical observations untouched.
+    config["active_strategy"] = "X125"
+    path.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf8")
+    print("X125 transition ledger active")
+elif not config.get("activation_date"):
     now = datetime.now(timezone.utc)
     local = now.astimezone(ZoneInfo("America/New_York"))
     from datetime import timedelta

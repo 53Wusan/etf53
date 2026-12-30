@@ -78,3 +78,13 @@
 .pd-market p b{font-size:16px}
 .pd-quotes small{font-size:11px}
 }
+
+.pd-balances{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.pd-balances div{padding:12px;background:#fff;border:1px solid #dfe5f1;border-radius:12px}
+.pd-balances b{font-size:clamp(15px,2.5vw,21px);color:#24438e}
+@media(max-width:520px){
+.pd-balances{grid-template-columns:1fr;gap:6px}
+.pd-balances div{display:flex;justify-content:space-between;align-items:center;padding:9px}
+.pd-plan h2{font-size:clamp(17px,4.7vw,22px)}
+.pd-line>div{min-width:0;overflow-wrap:anywhere}
+}
